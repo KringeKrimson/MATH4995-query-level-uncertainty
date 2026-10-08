@@ -1,0 +1,11 @@
+{
+  "status": "CPU_PIPELINE_PASS_ONLY",
+  "numerical_contracts": "PASS",
+  "example_pairs": 10,
+  "mode_runs": 20,
+  "pretrained_gpu_verified": false,
+  "difference_sign": "REFERENCE minus CURRENT",
+  "suspicious_examples": [],
+  "interpretation": "Flags request review, not failure. Scores need not agree. No AUROC or correctness claim.",
+  "heatmap_missing_column": "Current mode has no -3 token; averages and differences keep it N/A."
+}

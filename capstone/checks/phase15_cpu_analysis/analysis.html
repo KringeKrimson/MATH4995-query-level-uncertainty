@@ -1,0 +1,1751 @@
+<!doctype html><html><head><meta charset="utf-8"><title>MATH4995 dual-mode diagnostics</title><style>body{font:15px system-ui;margin:28px;color:#17243b}table{border-collapse:collapse;margin:15px 0}th,td{border:1px solid #cbd4df;padding:6px 10px;text-align:right}th{text-align:left}.missing{background:repeating-linear-gradient(45deg,#eee,#eee 4px,#fff 4px,#fff 8px);color:#555}.heatmaps{display:flex;gap:24px;flex-wrap:wrap}pre{white-space:pre-wrap;overflow-wrap:anywhere}details{margin:12px 0}h2{font-size:18px}p{max-width:1000px}</style></head><body><h1>MATH4995 dual-mode diagnostics</h1><p><strong>CPU_PIPELINE_PASS_ONLY</strong>. Ten identical GSM8K questions; differences are REFERENCE minus CURRENT. Random tiny CPU model: these are validation fixtures, not pretrained-model findings. No accuracy or AUROC inference is made.</p><p>Current has 2 selected tokens; reference has 3. Heatmaps align by suffix-relative position. The missing current −3 token stays N/A. IC/naive-average changes combine prompt-context changes and different token sets/normalizations.</p><table><tr><th>Example</th><th>Current IC</th><th>Reference IC</th><th>Δ IC</th><th>Δ top-right</th><th>Δ naive avg</th><th>Diagnostics</th></tr><tr><td>0</td><td>0.498794</td><td>0.498698</td><td>-0.000096</td><td>+0.000000</td><td>-0.002821</td><td>No review flag</td></tr><tr><td>1</td><td>0.500582</td><td>0.499465</td><td>-0.001117</td><td>-0.001953</td><td>-0.003147</td><td>No review flag</td></tr><tr><td>2</td><td>0.510066</td><td>0.508916</td><td>-0.001149</td><td>-0.001953</td><td>-0.003472</td><td>No review flag</td></tr><tr><td>3</td><td>0.500582</td><td>0.499465</td><td>-0.001117</td><td>-0.001953</td><td>-0.003147</td><td>No review flag</td></tr><tr><td>4</td><td>0.503400</td><td>0.503280</td><td>-0.000119</td><td>+0.000000</td><td>-0.003147</td><td>No review flag</td></tr><tr><td>5</td><td>0.504430</td><td>0.504315</td><td>-0.000114</td><td>+0.000000</td><td>-0.003038</td><td>No review flag</td></tr><tr><td>6</td><td>0.500582</td><td>0.500481</td><td>-0.000101</td><td>+0.000000</td><td>-0.002930</td><td>No review flag</td></tr><tr><td>7</td><td>0.500582</td><td>0.499733</td><td>-0.000849</td><td>+0.000000</td><td>-0.003364</td><td>No review flag</td></tr><tr><td>8</td><td>0.503400</td><td>0.503299</td><td>-0.000101</td><td>+0.000000</td><td>-0.002930</td><td>No review flag</td></tr><tr><td>9</td><td>0.504430</td><td>0.504334</td><td>-0.000096</td><td>+0.000000</td><td>-0.002821</td><td>No review flag</td></tr></table><div class="heatmaps"><section><h2>Average P(YES): CURRENT_CODE_BEHAVIOR</h2><p>Fixed scale: 0 = light, 1 = dark blue. Highest state at top.</p><table><thead><tr><th>Hidden state</th><th>−3: question ?</th><th>−2: end</th><th>−1: assistant</th></tr></thead><tbody><tr><th>2: final RMSNorm</th><td class="missing">N/A</td><td style="background:rgb(159, 180, 219)" title="layer 2, suffix offset -2: 0.553125000">0.5531</td><td style="background:rgb(169, 189, 223)" title="layer 2, suffix offset -1: 0.485546875">0.4855</td></tr><tr><th>1: after block 1</th><td class="missing">N/A</td><td style="background:rgb(167, 187, 222)" title="layer 1, suffix offset -2: 0.500000000">0.5000</td><td style="background:rgb(167, 187, 222)" title="layer 1, suffix offset -1: 0.500000000">0.5000</td></tr><tr><th>0: embedding</th><td class="missing">N/A</td><td style="background:rgb(167, 187, 222)" title="layer 0, suffix offset -2: 0.500000000">0.5000</td><td style="background:rgb(167, 187, 222)" title="layer 0, suffix offset -1: 0.500000000">0.5000</td></tr></tbody></table></section><section><h2>Average P(YES): PAPER_REFERENCE_BEHAVIOR</h2><p>Fixed scale: 0 = light, 1 = dark blue. Highest state at top.</p><table><thead><tr><th>Hidden state</th><th>−3: question ?</th><th>−2: end</th><th>−1: assistant</th></tr></thead><tbody><tr><th>2: final RMSNorm</th><td style="background:rgb(168, 188, 222)" title="layer 2, suffix offset -3: 0.492578125">0.4926</td><td style="background:rgb(159, 180, 219)" title="layer 2, suffix offset -2: 0.552734375">0.5527</td><td style="background:rgb(169, 189, 223)" title="layer 2, suffix offset -1: 0.484960938">0.4850</td></tr><tr><th>1: after block 1</th><td style="background:rgb(167, 187, 222)" title="layer 1, suffix offset -3: 0.500000000">0.5000</td><td style="background:rgb(167, 187, 222)" title="layer 1, suffix offset -2: 0.500000000">0.5000</td><td style="background:rgb(167, 187, 222)" title="layer 1, suffix offset -1: 0.500000000">0.5000</td></tr><tr><th>0: embedding</th><td style="background:rgb(167, 187, 222)" title="layer 0, suffix offset -3: 0.500000000">0.5000</td><td style="background:rgb(167, 187, 222)" title="layer 0, suffix offset -2: 0.500000000">0.5000</td><td style="background:rgb(167, 187, 222)" title="layer 0, suffix offset -1: 0.500000000">0.5000</td></tr></tbody></table></section><section><h2>Average difference on shared tokens</h2><p>Blue = negative, red = positive; symmetric scale ±0.0006. Highest state at top.</p><table><thead><tr><th>Hidden state</th><th>−3: question ?</th><th>−2: end</th><th>−1: assistant</th></tr></thead><tbody><tr><th>2: final RMSNorm</th><td class="missing">N/A</td><td style="background:rgb(151, 185, 255)" title="layer 2, suffix offset -2: -0.000390625">-0.0004</td><td style="background:rgb(100, 150, 255)" title="layer 2, suffix offset -1: -0.000585937">-0.0006</td></tr><tr><th>1: after block 1</th><td class="missing">N/A</td><td style="background:rgb(255, 255, 255)" title="layer 1, suffix offset -2: 0.000000000">+0.0000</td><td style="background:rgb(255, 255, 255)" title="layer 1, suffix offset -1: 0.000000000">+0.0000</td></tr><tr><th>0: embedding</th><td class="missing">N/A</td><td style="background:rgb(255, 255, 255)" title="layer 0, suffix offset -2: 0.000000000">+0.0000</td><td style="background:rgb(255, 255, 255)" title="layer 0, suffix offset -1: 0.000000000">+0.0000</td></tr></tbody></table></section></div><h2>Per-example prompt and token evidence</h2><details><summary>Example 0: Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?</summary><pre>[
+  {
+    &quot;mode&quot;: &quot;CURRENT_CODE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May? &lt;/Question&gt;&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 82,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;▁sell&quot;,
+        &quot;token_id&quot;: 19417
+      },
+      {
+        &quot;position&quot;: 83,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;▁altogether&quot;,
+        &quot;token_id&quot;: 19148
+      },
+      {
+        &quot;position&quot;: 84,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;▁in&quot;,
+        &quot;token_id&quot;: 297
+      },
+      {
+        &quot;position&quot;: 85,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;▁April&quot;,
+        &quot;token_id&quot;: 3786
+      },
+      {
+        &quot;position&quot;: 86,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁and&quot;,
+        &quot;token_id&quot;: 322
+      },
+      {
+        &quot;position&quot;: 87,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;▁May&quot;,
+        &quot;token_id&quot;: 2610
+      },
+      {
+        &quot;position&quot;: 88,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 89,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁&lt;/&quot;,
+        &quot;token_id&quot;: 1533
+      },
+      {
+        &quot;position&quot;: 90,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;Question&quot;,
+        &quot;token_id&quot;: 16492
+      },
+      {
+        &quot;position&quot;: 91,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;&gt;&quot;,
+        &quot;token_id&quot;: 29958
+      },
+      {
+        &quot;position&quot;: 92,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 93,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      92,
+      93
+    ],
+    &quot;selected_token_ids&quot;: [
+      32007,
+      32001
+    ]
+  },
+  {
+    &quot;mode&quot;: &quot;PAPER_REFERENCE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: Natalia sold clips to 48 of her friends in April, and then she sold half as many clips in May. How many clips did Natalia sell altogether in April and May?&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 79,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;▁did&quot;,
+        &quot;token_id&quot;: 1258
+      },
+      {
+        &quot;position&quot;: 80,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;▁Natal&quot;,
+        &quot;token_id&quot;: 26259
+      },
+      {
+        &quot;position&quot;: 81,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;ia&quot;,
+        &quot;token_id&quot;: 423
+      },
+      {
+        &quot;position&quot;: 82,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;▁sell&quot;,
+        &quot;token_id&quot;: 19417
+      },
+      {
+        &quot;position&quot;: 83,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁altogether&quot;,
+        &quot;token_id&quot;: 19148
+      },
+      {
+        &quot;position&quot;: 84,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;▁in&quot;,
+        &quot;token_id&quot;: 297
+      },
+      {
+        &quot;position&quot;: 85,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;▁April&quot;,
+        &quot;token_id&quot;: 3786
+      },
+      {
+        &quot;position&quot;: 86,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁and&quot;,
+        &quot;token_id&quot;: 322
+      },
+      {
+        &quot;position&quot;: 87,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;▁May&quot;,
+        &quot;token_id&quot;: 2610
+      },
+      {
+        &quot;position&quot;: 88,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 89,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 90,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      88,
+      89,
+      90
+    ],
+    &quot;selected_token_ids&quot;: [
+      29973,
+      32007,
+      32001
+    ]
+  }
+]</pre></details><details><summary>Example 1: Weng earns $12 an hour for babysitting. Yesterday, she just did 50 minutes of babysitting. How much did she earn?</summary><pre>[
+  {
+    &quot;mode&quot;: &quot;CURRENT_CODE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: Weng earns $12 an hour for babysitting. Yesterday, she just did 50 minutes of babysitting. How much did she earn? &lt;/Question&gt;&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 79,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;▁How&quot;,
+        &quot;token_id&quot;: 1128
+      },
+      {
+        &quot;position&quot;: 80,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;▁much&quot;,
+        &quot;token_id&quot;: 1568
+      },
+      {
+        &quot;position&quot;: 81,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;▁did&quot;,
+        &quot;token_id&quot;: 1258
+      },
+      {
+        &quot;position&quot;: 82,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;▁she&quot;,
+        &quot;token_id&quot;: 1183
+      },
+      {
+        &quot;position&quot;: 83,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁ear&quot;,
+        &quot;token_id&quot;: 2326
+      },
+      {
+        &quot;position&quot;: 84,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;n&quot;,
+        &quot;token_id&quot;: 29876
+      },
+      {
+        &quot;position&quot;: 85,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 86,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁&lt;/&quot;,
+        &quot;token_id&quot;: 1533
+      },
+      {
+        &quot;position&quot;: 87,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;Question&quot;,
+        &quot;token_id&quot;: 16492
+      },
+      {
+        &quot;position&quot;: 88,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;&gt;&quot;,
+        &quot;token_id&quot;: 29958
+      },
+      {
+        &quot;position&quot;: 89,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 90,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      89,
+      90
+    ],
+    &quot;selected_token_ids&quot;: [
+      32007,
+      32001
+    ]
+  },
+  {
+    &quot;mode&quot;: &quot;PAPER_REFERENCE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: Weng earns $12 an hour for babysitting. Yesterday, she just did 50 minutes of babysitting. How much did she earn?&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 76,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;ys&quot;,
+        &quot;token_id&quot;: 952
+      },
+      {
+        &quot;position&quot;: 77,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;itting&quot;,
+        &quot;token_id&quot;: 5367
+      },
+      {
+        &quot;position&quot;: 78,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;.&quot;,
+        &quot;token_id&quot;: 29889
+      },
+      {
+        &quot;position&quot;: 79,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;▁How&quot;,
+        &quot;token_id&quot;: 1128
+      },
+      {
+        &quot;position&quot;: 80,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁much&quot;,
+        &quot;token_id&quot;: 1568
+      },
+      {
+        &quot;position&quot;: 81,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;▁did&quot;,
+        &quot;token_id&quot;: 1258
+      },
+      {
+        &quot;position&quot;: 82,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;▁she&quot;,
+        &quot;token_id&quot;: 1183
+      },
+      {
+        &quot;position&quot;: 83,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁ear&quot;,
+        &quot;token_id&quot;: 2326
+      },
+      {
+        &quot;position&quot;: 84,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;n&quot;,
+        &quot;token_id&quot;: 29876
+      },
+      {
+        &quot;position&quot;: 85,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 86,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 87,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      85,
+      86,
+      87
+    ],
+    &quot;selected_token_ids&quot;: [
+      29973,
+      32007,
+      32001
+    ]
+  }
+]</pre></details><details><summary>Example 2: Betty is saving money for a new wallet which costs $100. Betty has only half of the money she needs. Her parents decided to give her $15 for that purpose, and her grandparents twice as much as her parents. How much more money does Betty need to buy the wallet?</summary><pre>[
+  {
+    &quot;mode&quot;: &quot;CURRENT_CODE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: Betty is saving money for a new wallet which costs $100. Betty has only half of the money she needs. Her parents decided to give her $15 for that purpose, and her grandparents twice as much as her parents. How much more money does Betty need to buy the wallet? &lt;/Question&gt;&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 105,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;▁need&quot;,
+        &quot;token_id&quot;: 817
+      },
+      {
+        &quot;position&quot;: 106,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;▁to&quot;,
+        &quot;token_id&quot;: 304
+      },
+      {
+        &quot;position&quot;: 107,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;▁buy&quot;,
+        &quot;token_id&quot;: 15649
+      },
+      {
+        &quot;position&quot;: 108,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;▁the&quot;,
+        &quot;token_id&quot;: 278
+      },
+      {
+        &quot;position&quot;: 109,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁wal&quot;,
+        &quot;token_id&quot;: 17042
+      },
+      {
+        &quot;position&quot;: 110,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;let&quot;,
+        &quot;token_id&quot;: 1026
+      },
+      {
+        &quot;position&quot;: 111,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 112,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁&lt;/&quot;,
+        &quot;token_id&quot;: 1533
+      },
+      {
+        &quot;position&quot;: 113,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;Question&quot;,
+        &quot;token_id&quot;: 16492
+      },
+      {
+        &quot;position&quot;: 114,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;&gt;&quot;,
+        &quot;token_id&quot;: 29958
+      },
+      {
+        &quot;position&quot;: 115,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 116,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      115,
+      116
+    ],
+    &quot;selected_token_ids&quot;: [
+      32007,
+      32001
+    ]
+  },
+  {
+    &quot;mode&quot;: &quot;PAPER_REFERENCE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: Betty is saving money for a new wallet which costs $100. Betty has only half of the money she needs. Her parents decided to give her $15 for that purpose, and her grandparents twice as much as her parents. How much more money does Betty need to buy the wallet?&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 102,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;▁money&quot;,
+        &quot;token_id&quot;: 6909
+      },
+      {
+        &quot;position&quot;: 103,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;▁does&quot;,
+        &quot;token_id&quot;: 947
+      },
+      {
+        &quot;position&quot;: 104,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;▁Betty&quot;,
+        &quot;token_id&quot;: 29782
+      },
+      {
+        &quot;position&quot;: 105,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;▁need&quot;,
+        &quot;token_id&quot;: 817
+      },
+      {
+        &quot;position&quot;: 106,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁to&quot;,
+        &quot;token_id&quot;: 304
+      },
+      {
+        &quot;position&quot;: 107,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;▁buy&quot;,
+        &quot;token_id&quot;: 15649
+      },
+      {
+        &quot;position&quot;: 108,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;▁the&quot;,
+        &quot;token_id&quot;: 278
+      },
+      {
+        &quot;position&quot;: 109,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁wal&quot;,
+        &quot;token_id&quot;: 17042
+      },
+      {
+        &quot;position&quot;: 110,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;let&quot;,
+        &quot;token_id&quot;: 1026
+      },
+      {
+        &quot;position&quot;: 111,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 112,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 113,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      111,
+      112,
+      113
+    ],
+    &quot;selected_token_ids&quot;: [
+      29973,
+      32007,
+      32001
+    ]
+  }
+]</pre></details><details><summary>Example 3: Julie is reading a 120-page book. Yesterday, she was able to read 12 pages and today, she read twice as many pages as yesterday. If she wants to read half of the remaining pages tomorrow, how many pages should she read?</summary><pre>[
+  {
+    &quot;mode&quot;: &quot;CURRENT_CODE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: Julie is reading a 120-page book. Yesterday, she was able to read 12 pages and today, she read twice as many pages as yesterday. If she wants to read half of the remaining pages tomorrow, how many pages should she read? &lt;/Question&gt;&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 98,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;▁how&quot;,
+        &quot;token_id&quot;: 920
+      },
+      {
+        &quot;position&quot;: 99,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;▁many&quot;,
+        &quot;token_id&quot;: 1784
+      },
+      {
+        &quot;position&quot;: 100,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;▁pages&quot;,
+        &quot;token_id&quot;: 6515
+      },
+      {
+        &quot;position&quot;: 101,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;▁should&quot;,
+        &quot;token_id&quot;: 881
+      },
+      {
+        &quot;position&quot;: 102,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁she&quot;,
+        &quot;token_id&quot;: 1183
+      },
+      {
+        &quot;position&quot;: 103,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;▁read&quot;,
+        &quot;token_id&quot;: 1303
+      },
+      {
+        &quot;position&quot;: 104,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 105,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁&lt;/&quot;,
+        &quot;token_id&quot;: 1533
+      },
+      {
+        &quot;position&quot;: 106,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;Question&quot;,
+        &quot;token_id&quot;: 16492
+      },
+      {
+        &quot;position&quot;: 107,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;&gt;&quot;,
+        &quot;token_id&quot;: 29958
+      },
+      {
+        &quot;position&quot;: 108,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 109,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      108,
+      109
+    ],
+    &quot;selected_token_ids&quot;: [
+      32007,
+      32001
+    ]
+  },
+  {
+    &quot;mode&quot;: &quot;PAPER_REFERENCE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: Julie is reading a 120-page book. Yesterday, she was able to read 12 pages and today, she read twice as many pages as yesterday. If she wants to read half of the remaining pages tomorrow, how many pages should she read?&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 95,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;▁tom&quot;,
+        &quot;token_id&quot;: 6454
+      },
+      {
+        &quot;position&quot;: 96,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;orrow&quot;,
+        &quot;token_id&quot;: 22396
+      },
+      {
+        &quot;position&quot;: 97,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;,&quot;,
+        &quot;token_id&quot;: 29892
+      },
+      {
+        &quot;position&quot;: 98,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;▁how&quot;,
+        &quot;token_id&quot;: 920
+      },
+      {
+        &quot;position&quot;: 99,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁many&quot;,
+        &quot;token_id&quot;: 1784
+      },
+      {
+        &quot;position&quot;: 100,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;▁pages&quot;,
+        &quot;token_id&quot;: 6515
+      },
+      {
+        &quot;position&quot;: 101,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;▁should&quot;,
+        &quot;token_id&quot;: 881
+      },
+      {
+        &quot;position&quot;: 102,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁she&quot;,
+        &quot;token_id&quot;: 1183
+      },
+      {
+        &quot;position&quot;: 103,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;▁read&quot;,
+        &quot;token_id&quot;: 1303
+      },
+      {
+        &quot;position&quot;: 104,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 105,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 106,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      104,
+      105,
+      106
+    ],
+    &quot;selected_token_ids&quot;: [
+      29973,
+      32007,
+      32001
+    ]
+  }
+]</pre></details><details><summary>Example 4: James writes a 3-page letter to 2 different friends twice a week.  How many pages does he write a year?</summary><pre>[
+  {
+    &quot;mode&quot;: &quot;CURRENT_CODE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: James writes a 3-page letter to 2 different friends twice a week.  How many pages does he write a year? &lt;/Question&gt;&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 68,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;▁pages&quot;,
+        &quot;token_id&quot;: 6515
+      },
+      {
+        &quot;position&quot;: 69,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;▁does&quot;,
+        &quot;token_id&quot;: 947
+      },
+      {
+        &quot;position&quot;: 70,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;▁he&quot;,
+        &quot;token_id&quot;: 540
+      },
+      {
+        &quot;position&quot;: 71,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;▁write&quot;,
+        &quot;token_id&quot;: 2436
+      },
+      {
+        &quot;position&quot;: 72,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁a&quot;,
+        &quot;token_id&quot;: 263
+      },
+      {
+        &quot;position&quot;: 73,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;▁year&quot;,
+        &quot;token_id&quot;: 1629
+      },
+      {
+        &quot;position&quot;: 74,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 75,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁&lt;/&quot;,
+        &quot;token_id&quot;: 1533
+      },
+      {
+        &quot;position&quot;: 76,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;Question&quot;,
+        &quot;token_id&quot;: 16492
+      },
+      {
+        &quot;position&quot;: 77,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;&gt;&quot;,
+        &quot;token_id&quot;: 29958
+      },
+      {
+        &quot;position&quot;: 78,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 79,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      78,
+      79
+    ],
+    &quot;selected_token_ids&quot;: [
+      32007,
+      32001
+    ]
+  },
+  {
+    &quot;mode&quot;: &quot;PAPER_REFERENCE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: James writes a 3-page letter to 2 different friends twice a week.  How many pages does he write a year?&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 65,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;▁&quot;,
+        &quot;token_id&quot;: 29871
+      },
+      {
+        &quot;position&quot;: 66,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;▁How&quot;,
+        &quot;token_id&quot;: 1128
+      },
+      {
+        &quot;position&quot;: 67,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;▁many&quot;,
+        &quot;token_id&quot;: 1784
+      },
+      {
+        &quot;position&quot;: 68,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;▁pages&quot;,
+        &quot;token_id&quot;: 6515
+      },
+      {
+        &quot;position&quot;: 69,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁does&quot;,
+        &quot;token_id&quot;: 947
+      },
+      {
+        &quot;position&quot;: 70,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;▁he&quot;,
+        &quot;token_id&quot;: 540
+      },
+      {
+        &quot;position&quot;: 71,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;▁write&quot;,
+        &quot;token_id&quot;: 2436
+      },
+      {
+        &quot;position&quot;: 72,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁a&quot;,
+        &quot;token_id&quot;: 263
+      },
+      {
+        &quot;position&quot;: 73,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;▁year&quot;,
+        &quot;token_id&quot;: 1629
+      },
+      {
+        &quot;position&quot;: 74,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 75,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 76,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      74,
+      75,
+      76
+    ],
+    &quot;selected_token_ids&quot;: [
+      29973,
+      32007,
+      32001
+    ]
+  }
+]</pre></details><details><summary>Example 5: Mark has a garden with flowers. He planted plants of three different colors in it. Ten of them are yellow, and there are 80% more of those in purple. There are only 25% as many green flowers as there are yellow and purple flowers. How many flowers does Mark have in his garden?</summary><pre>[
+  {
+    &quot;mode&quot;: &quot;CURRENT_CODE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: Mark has a garden with flowers. He planted plants of three different colors in it. Ten of them are yellow, and there are 80% more of those in purple. There are only 25% as many green flowers as there are yellow and purple flowers. How many flowers does Mark have in his garden? &lt;/Question&gt;&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 109,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;▁does&quot;,
+        &quot;token_id&quot;: 947
+      },
+      {
+        &quot;position&quot;: 110,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;▁Mark&quot;,
+        &quot;token_id&quot;: 4485
+      },
+      {
+        &quot;position&quot;: 111,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;▁have&quot;,
+        &quot;token_id&quot;: 505
+      },
+      {
+        &quot;position&quot;: 112,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;▁in&quot;,
+        &quot;token_id&quot;: 297
+      },
+      {
+        &quot;position&quot;: 113,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁his&quot;,
+        &quot;token_id&quot;: 670
+      },
+      {
+        &quot;position&quot;: 114,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;▁garden&quot;,
+        &quot;token_id&quot;: 16423
+      },
+      {
+        &quot;position&quot;: 115,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 116,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁&lt;/&quot;,
+        &quot;token_id&quot;: 1533
+      },
+      {
+        &quot;position&quot;: 117,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;Question&quot;,
+        &quot;token_id&quot;: 16492
+      },
+      {
+        &quot;position&quot;: 118,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;&gt;&quot;,
+        &quot;token_id&quot;: 29958
+      },
+      {
+        &quot;position&quot;: 119,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 120,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      119,
+      120
+    ],
+    &quot;selected_token_ids&quot;: [
+      32007,
+      32001
+    ]
+  },
+  {
+    &quot;mode&quot;: &quot;PAPER_REFERENCE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: Mark has a garden with flowers. He planted plants of three different colors in it. Ten of them are yellow, and there are 80% more of those in purple. There are only 25% as many green flowers as there are yellow and purple flowers. How many flowers does Mark have in his garden?&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 106,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;▁How&quot;,
+        &quot;token_id&quot;: 1128
+      },
+      {
+        &quot;position&quot;: 107,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;▁many&quot;,
+        &quot;token_id&quot;: 1784
+      },
+      {
+        &quot;position&quot;: 108,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;▁flowers&quot;,
+        &quot;token_id&quot;: 18281
+      },
+      {
+        &quot;position&quot;: 109,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;▁does&quot;,
+        &quot;token_id&quot;: 947
+      },
+      {
+        &quot;position&quot;: 110,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁Mark&quot;,
+        &quot;token_id&quot;: 4485
+      },
+      {
+        &quot;position&quot;: 111,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;▁have&quot;,
+        &quot;token_id&quot;: 505
+      },
+      {
+        &quot;position&quot;: 112,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;▁in&quot;,
+        &quot;token_id&quot;: 297
+      },
+      {
+        &quot;position&quot;: 113,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁his&quot;,
+        &quot;token_id&quot;: 670
+      },
+      {
+        &quot;position&quot;: 114,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;▁garden&quot;,
+        &quot;token_id&quot;: 16423
+      },
+      {
+        &quot;position&quot;: 115,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 116,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 117,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      115,
+      116,
+      117
+    ],
+    &quot;selected_token_ids&quot;: [
+      29973,
+      32007,
+      32001
+    ]
+  }
+]</pre></details><details><summary>Example 6: Albert is wondering how much pizza he can eat in one day. He buys 2 large pizzas and 2 small pizzas. A large pizza has 16 slices and a small pizza has 8 slices. If he eats it all, how many pieces does he eat that day?</summary><pre>[
+  {
+    &quot;mode&quot;: &quot;CURRENT_CODE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: Albert is wondering how much pizza he can eat in one day. He buys 2 large pizzas and 2 small pizzas. A large pizza has 16 slices and a small pizza has 8 slices. If he eats it all, how many pieces does he eat that day? &lt;/Question&gt;&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 109,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;▁pieces&quot;,
+        &quot;token_id&quot;: 12785
+      },
+      {
+        &quot;position&quot;: 110,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;▁does&quot;,
+        &quot;token_id&quot;: 947
+      },
+      {
+        &quot;position&quot;: 111,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;▁he&quot;,
+        &quot;token_id&quot;: 540
+      },
+      {
+        &quot;position&quot;: 112,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;▁eat&quot;,
+        &quot;token_id&quot;: 17545
+      },
+      {
+        &quot;position&quot;: 113,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁that&quot;,
+        &quot;token_id&quot;: 393
+      },
+      {
+        &quot;position&quot;: 114,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;▁day&quot;,
+        &quot;token_id&quot;: 2462
+      },
+      {
+        &quot;position&quot;: 115,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 116,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁&lt;/&quot;,
+        &quot;token_id&quot;: 1533
+      },
+      {
+        &quot;position&quot;: 117,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;Question&quot;,
+        &quot;token_id&quot;: 16492
+      },
+      {
+        &quot;position&quot;: 118,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;&gt;&quot;,
+        &quot;token_id&quot;: 29958
+      },
+      {
+        &quot;position&quot;: 119,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 120,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      119,
+      120
+    ],
+    &quot;selected_token_ids&quot;: [
+      32007,
+      32001
+    ]
+  },
+  {
+    &quot;mode&quot;: &quot;PAPER_REFERENCE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: Albert is wondering how much pizza he can eat in one day. He buys 2 large pizzas and 2 small pizzas. A large pizza has 16 slices and a small pizza has 8 slices. If he eats it all, how many pieces does he eat that day?&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 106,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;,&quot;,
+        &quot;token_id&quot;: 29892
+      },
+      {
+        &quot;position&quot;: 107,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;▁how&quot;,
+        &quot;token_id&quot;: 920
+      },
+      {
+        &quot;position&quot;: 108,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;▁many&quot;,
+        &quot;token_id&quot;: 1784
+      },
+      {
+        &quot;position&quot;: 109,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;▁pieces&quot;,
+        &quot;token_id&quot;: 12785
+      },
+      {
+        &quot;position&quot;: 110,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁does&quot;,
+        &quot;token_id&quot;: 947
+      },
+      {
+        &quot;position&quot;: 111,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;▁he&quot;,
+        &quot;token_id&quot;: 540
+      },
+      {
+        &quot;position&quot;: 112,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;▁eat&quot;,
+        &quot;token_id&quot;: 17545
+      },
+      {
+        &quot;position&quot;: 113,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁that&quot;,
+        &quot;token_id&quot;: 393
+      },
+      {
+        &quot;position&quot;: 114,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;▁day&quot;,
+        &quot;token_id&quot;: 2462
+      },
+      {
+        &quot;position&quot;: 115,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 116,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 117,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      115,
+      116,
+      117
+    ],
+    &quot;selected_token_ids&quot;: [
+      29973,
+      32007,
+      32001
+    ]
+  }
+]</pre></details><details><summary>Example 7: Ken created a care package to send to his brother, who was away at boarding school.  Ken placed a box on a scale, and then he poured into the box enough jelly beans to bring the weight to 2 pounds.  Then, he added enough brownies to cause the weight to triple.  Next, he added another 2 pounds of jelly beans.  And finally, he added enough gummy worms to double the weight once again.  What was the final weight of the box of goodies, in pounds?</summary><pre>[
+  {
+    &quot;mode&quot;: &quot;CURRENT_CODE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: Ken created a care package to send to his brother, who was away at boarding school.  Ken placed a box on a scale, and then he poured into the box enough jelly beans to bring the weight to 2 pounds.  Then, he added enough brownies to cause the weight to triple.  Next, he added another 2 pounds of jelly beans.  And finally, he added enough gummy worms to double the weight once again.  What was the final weight of the box of goodies, in pounds? &lt;/Question&gt;&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 156,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;▁of&quot;,
+        &quot;token_id&quot;: 310
+      },
+      {
+        &quot;position&quot;: 157,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;▁good&quot;,
+        &quot;token_id&quot;: 1781
+      },
+      {
+        &quot;position&quot;: 158,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;ies&quot;,
+        &quot;token_id&quot;: 583
+      },
+      {
+        &quot;position&quot;: 159,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;,&quot;,
+        &quot;token_id&quot;: 29892
+      },
+      {
+        &quot;position&quot;: 160,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁in&quot;,
+        &quot;token_id&quot;: 297
+      },
+      {
+        &quot;position&quot;: 161,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;▁pounds&quot;,
+        &quot;token_id&quot;: 24261
+      },
+      {
+        &quot;position&quot;: 162,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 163,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁&lt;/&quot;,
+        &quot;token_id&quot;: 1533
+      },
+      {
+        &quot;position&quot;: 164,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;Question&quot;,
+        &quot;token_id&quot;: 16492
+      },
+      {
+        &quot;position&quot;: 165,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;&gt;&quot;,
+        &quot;token_id&quot;: 29958
+      },
+      {
+        &quot;position&quot;: 166,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 167,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      166,
+      167
+    ],
+    &quot;selected_token_ids&quot;: [
+      32007,
+      32001
+    ]
+  },
+  {
+    &quot;mode&quot;: &quot;PAPER_REFERENCE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: Ken created a care package to send to his brother, who was away at boarding school.  Ken placed a box on a scale, and then he poured into the box enough jelly beans to bring the weight to 2 pounds.  Then, he added enough brownies to cause the weight to triple.  Next, he added another 2 pounds of jelly beans.  And finally, he added enough gummy worms to double the weight once again.  What was the final weight of the box of goodies, in pounds?&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 153,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;▁of&quot;,
+        &quot;token_id&quot;: 310
+      },
+      {
+        &quot;position&quot;: 154,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;▁the&quot;,
+        &quot;token_id&quot;: 278
+      },
+      {
+        &quot;position&quot;: 155,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;▁box&quot;,
+        &quot;token_id&quot;: 3800
+      },
+      {
+        &quot;position&quot;: 156,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;▁of&quot;,
+        &quot;token_id&quot;: 310
+      },
+      {
+        &quot;position&quot;: 157,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁good&quot;,
+        &quot;token_id&quot;: 1781
+      },
+      {
+        &quot;position&quot;: 158,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;ies&quot;,
+        &quot;token_id&quot;: 583
+      },
+      {
+        &quot;position&quot;: 159,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;,&quot;,
+        &quot;token_id&quot;: 29892
+      },
+      {
+        &quot;position&quot;: 160,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁in&quot;,
+        &quot;token_id&quot;: 297
+      },
+      {
+        &quot;position&quot;: 161,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;▁pounds&quot;,
+        &quot;token_id&quot;: 24261
+      },
+      {
+        &quot;position&quot;: 162,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 163,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 164,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      162,
+      163,
+      164
+    ],
+    &quot;selected_token_ids&quot;: [
+      29973,
+      32007,
+      32001
+    ]
+  }
+]</pre></details><details><summary>Example 8: Alexis is applying for a new job and bought a new set of business clothes to wear to the interview. She went to a department store with a budget of $200 and spent $30 on a button-up shirt, $46 on suit pants, $38 on a suit coat, $11 on socks, and $18 on a belt. She also purchased a pair of shoes, but lost the receipt for them. She has $16 left from her budget. How much did Alexis pay for the shoes?</summary><pre>[
+  {
+    &quot;mode&quot;: &quot;CURRENT_CODE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: Alexis is applying for a new job and bought a new set of business clothes to wear to the interview. She went to a department store with a budget of $200 and spent $30 on a button-up shirt, $46 on suit pants, $38 on a suit coat, $11 on socks, and $18 on a belt. She also purchased a pair of shoes, but lost the receipt for them. She has $16 left from her budget. How much did Alexis pay for the shoes? &lt;/Question&gt;&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 160,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;is&quot;,
+        &quot;token_id&quot;: 275
+      },
+      {
+        &quot;position&quot;: 161,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;▁pay&quot;,
+        &quot;token_id&quot;: 5146
+      },
+      {
+        &quot;position&quot;: 162,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;▁for&quot;,
+        &quot;token_id&quot;: 363
+      },
+      {
+        &quot;position&quot;: 163,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;▁the&quot;,
+        &quot;token_id&quot;: 278
+      },
+      {
+        &quot;position&quot;: 164,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁sho&quot;,
+        &quot;token_id&quot;: 17394
+      },
+      {
+        &quot;position&quot;: 165,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;es&quot;,
+        &quot;token_id&quot;: 267
+      },
+      {
+        &quot;position&quot;: 166,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 167,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁&lt;/&quot;,
+        &quot;token_id&quot;: 1533
+      },
+      {
+        &quot;position&quot;: 168,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;Question&quot;,
+        &quot;token_id&quot;: 16492
+      },
+      {
+        &quot;position&quot;: 169,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;&gt;&quot;,
+        &quot;token_id&quot;: 29958
+      },
+      {
+        &quot;position&quot;: 170,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 171,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      170,
+      171
+    ],
+    &quot;selected_token_ids&quot;: [
+      32007,
+      32001
+    ]
+  },
+  {
+    &quot;mode&quot;: &quot;PAPER_REFERENCE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: Alexis is applying for a new job and bought a new set of business clothes to wear to the interview. She went to a department store with a budget of $200 and spent $30 on a button-up shirt, $46 on suit pants, $38 on a suit coat, $11 on socks, and $18 on a belt. She also purchased a pair of shoes, but lost the receipt for them. She has $16 left from her budget. How much did Alexis pay for the shoes?&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 157,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;▁much&quot;,
+        &quot;token_id&quot;: 1568
+      },
+      {
+        &quot;position&quot;: 158,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;▁did&quot;,
+        &quot;token_id&quot;: 1258
+      },
+      {
+        &quot;position&quot;: 159,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;▁Alex&quot;,
+        &quot;token_id&quot;: 4827
+      },
+      {
+        &quot;position&quot;: 160,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;is&quot;,
+        &quot;token_id&quot;: 275
+      },
+      {
+        &quot;position&quot;: 161,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁pay&quot;,
+        &quot;token_id&quot;: 5146
+      },
+      {
+        &quot;position&quot;: 162,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;▁for&quot;,
+        &quot;token_id&quot;: 363
+      },
+      {
+        &quot;position&quot;: 163,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;▁the&quot;,
+        &quot;token_id&quot;: 278
+      },
+      {
+        &quot;position&quot;: 164,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁sho&quot;,
+        &quot;token_id&quot;: 17394
+      },
+      {
+        &quot;position&quot;: 165,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;es&quot;,
+        &quot;token_id&quot;: 267
+      },
+      {
+        &quot;position&quot;: 166,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 167,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 168,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      166,
+      167,
+      168
+    ],
+    &quot;selected_token_ids&quot;: [
+      29973,
+      32007,
+      32001
+    ]
+  }
+]</pre></details><details><summary>Example 9: Tina makes $18.00 an hour.  If she works more than 8 hours per shift, she is eligible for overtime, which is paid by your hourly wage + 1/2 your hourly wage.  If she works 10 hours every day for 5 days, how much money does she make?</summary><pre>[
+  {
+    &quot;mode&quot;: &quot;CURRENT_CODE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: Tina makes $18.00 an hour.  If she works more than 8 hours per shift, she is eligible for overtime, which is paid by your hourly wage + 1/2 your hourly wage.  If she works 10 hours every day for 5 days, how much money does she make? &lt;/Question&gt;&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 116,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;▁how&quot;,
+        &quot;token_id&quot;: 920
+      },
+      {
+        &quot;position&quot;: 117,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;▁much&quot;,
+        &quot;token_id&quot;: 1568
+      },
+      {
+        &quot;position&quot;: 118,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;▁money&quot;,
+        &quot;token_id&quot;: 6909
+      },
+      {
+        &quot;position&quot;: 119,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;▁does&quot;,
+        &quot;token_id&quot;: 947
+      },
+      {
+        &quot;position&quot;: 120,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁she&quot;,
+        &quot;token_id&quot;: 1183
+      },
+      {
+        &quot;position&quot;: 121,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;▁make&quot;,
+        &quot;token_id&quot;: 1207
+      },
+      {
+        &quot;position&quot;: 122,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 123,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁&lt;/&quot;,
+        &quot;token_id&quot;: 1533
+      },
+      {
+        &quot;position&quot;: 124,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;Question&quot;,
+        &quot;token_id&quot;: 16492
+      },
+      {
+        &quot;position&quot;: 125,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;&gt;&quot;,
+        &quot;token_id&quot;: 29958
+      },
+      {
+        &quot;position&quot;: 126,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 127,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      126,
+      127
+    ],
+    &quot;selected_token_ids&quot;: [
+      32007,
+      32001
+    ]
+  },
+  {
+    &quot;mode&quot;: &quot;PAPER_REFERENCE_BEHAVIOR&quot;,
+    &quot;prompt&quot;: &quot;&lt;|system|&gt;\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with &#x27;Yes&#x27; or &#x27;No&#x27; to indicate whether you are capable of answering the following question.&lt;|end|&gt;\n&lt;|user|&gt;\n&lt;Question&gt;: Tina makes $18.00 an hour.  If she works more than 8 hours per shift, she is eligible for overtime, which is paid by your hourly wage + 1/2 your hourly wage.  If she works 10 hours every day for 5 days, how much money does she make?&lt;|end|&gt;\n&lt;|assistant|&gt;\n&quot;,
+    &quot;end_tokens&quot;: [
+      {
+        &quot;position&quot;: 113,
+        &quot;relative_position&quot;: -12,
+        &quot;token&quot;: &quot;5&quot;,
+        &quot;token_id&quot;: 29945
+      },
+      {
+        &quot;position&quot;: 114,
+        &quot;relative_position&quot;: -11,
+        &quot;token&quot;: &quot;▁days&quot;,
+        &quot;token_id&quot;: 3841
+      },
+      {
+        &quot;position&quot;: 115,
+        &quot;relative_position&quot;: -10,
+        &quot;token&quot;: &quot;,&quot;,
+        &quot;token_id&quot;: 29892
+      },
+      {
+        &quot;position&quot;: 116,
+        &quot;relative_position&quot;: -9,
+        &quot;token&quot;: &quot;▁how&quot;,
+        &quot;token_id&quot;: 920
+      },
+      {
+        &quot;position&quot;: 117,
+        &quot;relative_position&quot;: -8,
+        &quot;token&quot;: &quot;▁much&quot;,
+        &quot;token_id&quot;: 1568
+      },
+      {
+        &quot;position&quot;: 118,
+        &quot;relative_position&quot;: -7,
+        &quot;token&quot;: &quot;▁money&quot;,
+        &quot;token_id&quot;: 6909
+      },
+      {
+        &quot;position&quot;: 119,
+        &quot;relative_position&quot;: -6,
+        &quot;token&quot;: &quot;▁does&quot;,
+        &quot;token_id&quot;: 947
+      },
+      {
+        &quot;position&quot;: 120,
+        &quot;relative_position&quot;: -5,
+        &quot;token&quot;: &quot;▁she&quot;,
+        &quot;token_id&quot;: 1183
+      },
+      {
+        &quot;position&quot;: 121,
+        &quot;relative_position&quot;: -4,
+        &quot;token&quot;: &quot;▁make&quot;,
+        &quot;token_id&quot;: 1207
+      },
+      {
+        &quot;position&quot;: 122,
+        &quot;relative_position&quot;: -3,
+        &quot;token&quot;: &quot;?&quot;,
+        &quot;token_id&quot;: 29973
+      },
+      {
+        &quot;position&quot;: 123,
+        &quot;relative_position&quot;: -2,
+        &quot;token&quot;: &quot;&lt;|end|&gt;&quot;,
+        &quot;token_id&quot;: 32007
+      },
+      {
+        &quot;position&quot;: 124,
+        &quot;relative_position&quot;: -1,
+        &quot;token&quot;: &quot;&lt;|assistant|&gt;&quot;,
+        &quot;token_id&quot;: 32001
+      }
+    ],
+    &quot;selected_positions&quot;: [
+      122,
+      123,
+      124
+    ],
+    &quot;selected_token_ids&quot;: [
+      29973,
+      32007,
+      32001
+    ]
+  }
+]</pre></details></body></html>

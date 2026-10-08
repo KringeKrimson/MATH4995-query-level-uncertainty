@@ -1,0 +1,29 @@
+{
+  "status": "CPU_PIPELINE_PASS_ONLY",
+  "pretrained_model_inference": false,
+  "sample_pairs": 10,
+  "mode_runs": 20,
+  "single_model_allocation": true,
+  "current_mode_matches_phase1_tiny_scores": true,
+  "reference_token_sequences_match_all_ten_saved_sequences": true,
+  "negative_controls_rejected": [
+    "out_of_range_probability",
+    "weight_normalization",
+    "layer_count",
+    "matrix_dimension",
+    "yes_no_decode",
+    "ic_reconstruction",
+    "selected_position",
+    "paired_question_mismatch"
+  ],
+  "authors_method_unchanged": true,
+  "independent_ic_tolerance": 1e-12,
+  "preparation_used_cached_tokenizer_and_data_only": true,
+  "complete_resume_passed": true,
+  "partial_resume_recomputed_one_mode_and_retained_other_19": true,
+  "analysis_resume_matches_uninterrupted": true,
+  "notebook_code_cells_compile": true,
+  "strict_probability_range_negative_control": true,
+  "html_heatmap_structure_checked": true,
+  "code_syntax_checked": true
+}
