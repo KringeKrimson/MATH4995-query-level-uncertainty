@@ -1,0 +1,15 @@
+{
+  "upstream_commit": "5c15b32a6f9f36688098d0a749cb68bad11e9f23",
+  "checkpoint_commit": "fd97b88",
+  "model_name": "microsoft/Phi-3-mini-4k-instruct",
+  "model_revision": "f39ac1d28e925b323eae81227eaba4464caced4e",
+  "dataset_name": "Lihuchen/query-level-uncertainty",
+  "dataset_revision": "450e7712dd880b165a0de4e20d8bb5476d28e4d2",
+  "dataset_file": "label/updated_gsm8k_phi-3-mini-4k-instruct.json",
+  "last_k_token": 3,
+  "locality_w": 1.0,
+  "examples": [],
+  "dtype": "float16",
+  "attn_implementation": "eager",
+  "max_samples": 20
+}

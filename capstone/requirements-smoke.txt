@@ -1,0 +1,7 @@
+# CUDA PyTorch is supplied by Colab. Local validation used torch==2.6.0.
+# Explicit dependencies: upstream pyproject stores them under tool.setuptools.
+transformers==4.49.0
+accelerate==1.4.0
+numpy==1.26.4
+sentencepiece==0.2.0
+protobuf==5.29.3

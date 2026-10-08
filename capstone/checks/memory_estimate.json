@@ -1,0 +1,42 @@
+{
+  "parameters": 3821079552,
+  "fp16_weight_gib": 7.117315292358398,
+  "prompt_lengths_first20": [
+    94,
+    91,
+    117,
+    110,
+    80,
+    121,
+    121,
+    168,
+    172,
+    128,
+    138,
+    163,
+    98,
+    134,
+    83,
+    127,
+    111,
+    147,
+    123,
+    125
+  ],
+  "last_layer_weights": [
+    8.11755497786411e-08,
+    8.901979954091776e-05,
+    0.013211709672545702,
+    0.26536428244635235,
+    0.7213349068959932
+  ],
+  "actual_two_token_weights": [
+    0.2689414213699951,
+    0.7310585786300049
+  ],
+  "estimated_peak_vram_gib": [
+    9,
+    12
+  ],
+  "measurement_note": "Analytical estimate, full pretrained model not executed locally."
+}
