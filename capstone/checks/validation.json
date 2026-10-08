@@ -1,0 +1,14 @@
+{
+  "local_validation": true,
+  "pretrained_cuda_inference_run": false,
+  "tiny_random_model_samples": 10,
+  "reference_replay_samples": 10,
+  "partial_resume_skipped": 5,
+  "partial_resume_completed": 5,
+  "complete_resume_passed": true,
+  "resume_configuration_mismatch_rejected": true,
+  "artifact_tensor_shapes_verified": true,
+  "authors_tracked_code_unchanged": true,
+  "notebook_cells_compile": true,
+  "dependency_check": "passed"
+}
