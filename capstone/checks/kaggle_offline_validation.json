@@ -22,6 +22,12 @@
     "only_cell5_calls_gpu_wrapper": true,
     "one_gpu_visibility_pinned": true,
     "authors_source_unchanged": true,
-    "tested_pipeline_config_and_colab_byte_identical": true
-  }
+    "tested_pipeline_config_and_colab_byte_identical": true,
+    "delivered_notebook_and_nested_preflights_compile": true,
+    "delivered_notebook_unexecuted": true,
+    "source_pin_contains_all_runtime_files": true,
+    "offline_dependency_dry_run_satisfied": true
+  },
+  "delivered_notebook_sha256": "96a5693b2786ba0bf1d1c8f82e7bfee3431ae6d6f8d5c0399b02caedef5bfab0",
+  "notebook_source_ref": "b3bb0cd133c0326aea44bde20b5640f1eb737b03"
 }
