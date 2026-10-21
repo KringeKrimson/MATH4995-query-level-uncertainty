@@ -1,0 +1,27 @@
+{
+  "status": "CPU_PREPARATION_PASS",
+  "pretrained_inference_executed": false,
+  "kaggle_job_launched": false,
+  "extension_G_implemented": false,
+  "checks": {
+    "twenty_tiny_cpu_mode_runs": true,
+    "not_a_pretrained_gpu_pass": true,
+    "one_model_allocation": true,
+    "same_scores_as_prior_phase15": true,
+    "complete_rerun_skips_all_inference": true,
+    "attached_input_restores_and_recomputes_only_one_mode": true,
+    "resumed_scores_match_uninterrupted": true,
+    "ambiguous_input_requires_explicit_choice": true,
+    "failure_preserves_archive_without_gpu_pass": true,
+    "archive_excludes_checkout_cache_and_credentials": true,
+    "failed_manifest_mismatch_does_not_trigger_inference": true,
+    "compact_context_preserves_exact_rows_norm_and_dtype_casts": true,
+    "context_reusable_without_model_cache": true,
+    "different_context_revision_rejected": true,
+    "seven_notebook_code_cells_compile": true,
+    "only_cell5_calls_gpu_wrapper": true,
+    "one_gpu_visibility_pinned": true,
+    "authors_source_unchanged": true,
+    "tested_pipeline_config_and_colab_byte_identical": true
+  }
+}

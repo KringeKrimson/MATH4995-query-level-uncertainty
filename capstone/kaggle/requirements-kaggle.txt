@@ -1,0 +1,6 @@
+# Same scientific dependency pins as the Colab fallback, plus exact cache clients.
+# CUDA PyTorch is inherited from the selected Kaggle image and recorded at runtime.
+-r ../requirements-smoke.txt
+tokenizers==0.21.4
+huggingface-hub==0.36.2
+safetensors==0.8.0

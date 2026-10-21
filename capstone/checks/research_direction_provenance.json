@@ -1,0 +1,18 @@
+{
+  "checked_date": "2026-10-22",
+  "timezone": "Asia/Hong_Kong",
+  "source_path": "/Users/sushobhanrai/Documents/ChatGPT/MATH4995/RESEARCH_DIRECTIONS_EXPANDED.md",
+  "source_explicit_cutoff": "2026-10-14",
+  "source_file_modified_hong_kong": "2026-10-14T16:31:42+08:00",
+  "sha256": "df13927eb48d6325c826b462dc12d89083affa2f60a41385745fb0015571fd52",
+  "preserved_copy": "capstone/research/2026-10-14_RESEARCH_DIRECTIONS_EXPANDED.md",
+  "newer_research_decision_found": false,
+  "search_scope": "Workspace planning documents and notes, capstone source and fetched origin branches; no claim about unshared decisions",
+  "origin_tip_before_preparation": "2659a012d04b6c94b64d5de34e1f62346c92df1c",
+  "direction": {
+    "primary": "G",
+    "fallback": "D",
+    "secondary": "E"
+  },
+  "extension_implemented": false
+}

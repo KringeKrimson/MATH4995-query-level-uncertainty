@@ -1,0 +1,50 @@
+# Research direction and implementation boundary
+
+Checked 22 October 2026, Hong Kong time, before preparing Kaggle execution.
+
+## Latest authoritative material found
+
+| Source | Date / provenance | Status |
+|---|---|---|
+| Current user instruction in this chat | 22 October 2026 | Confirms G primary, D conservative fallback, E secondary; authorizes execution preparation only |
+| `/Users/sushobhanrai/Documents/ChatGPT/MATH4995/RESEARCH_DIRECTIONS_EXPANDED.md` | Explicit research cutoff 14 October 2026; file modification 14 October 16:31:42 +08:00 | Latest detailed research design found; explicitly supersedes the earlier B/A recommendation |
+| `/Users/sushobhanrai/Documents/ChatGPT/MATH4995/RESEARCH_EXTENSION_EVALUATION.md` | Research date 14 October; file modification 15:54:29 +08:00 | Earlier B-primary/A-fallback evaluation; superseded by the expanded report |
+| `/Users/sushobhanrai/Documents/ChatGPT/MATH4995/REPRODUCIBILITY_AUDIT.md` | Audit 13 October 2026 | Later than Phase 1.5: reports CPU replay of 27 IC-related and 45 conventional-baseline per-dataset AUROCs, without verifying original generation/labeling or GPU inference |
+| `capstone/PHASE1_REPORT.md`, `capstone/PHASE15_REPORT.md` | Implementation work 8 October 2026 | CPU-validated smoke-test plumbing; not the later research specification |
+| Private GitHub repository after fetch | Only branch `codex/phase1-environment`, tip `2659a01` dated 8 October before this change | No newer remote research decision or implementation was found |
+
+The local workspace planning files, output notes/reports, implementation files and fetched private-repository branches were inspected. No later Extension G decision was found in those sources. This is a bounded search of the accessible workspace/repository, not a claim about unshared mentor discussions or external documents. File times corroborate the order; the expanded report's explicit supersession and the current user's instruction establish authority.
+
+A byte-identical copy of the latest detailed plan is preserved at `capstone/research/2026-10-14_RESEARCH_DIRECTIONS_EXPANDED.md`; its hash and original path/date are recorded in `capstone/checks/research_direction_provenance.json`. This copy adds the previously untracked parent-workspace plan to the capstone repository without rewriting its scientific definitions.
+
+## Confirmed definitions and controls
+
+- **Primary G:** controlled analysis of normalization and scale in intermediate IC readouts, not a claim to invent normalization or recover true knowledge.
+- **R0:** raw direct output-head projection of returned entries.
+- **R1:** scalar RMS-only normalization on nonfinal entries.
+- **R2:** existing full final RMSNorm on nonfinal entries, including learned channel gains; primary comparison is R2 versus R0.
+- **R3:** fixed positive layer temperatures computed without labels from the reference partition. `s_l = sqrt(mean(d^2))`, `T_l = max(s_l,1e-6)/max(s_L,1e-6)`, with `T_L=1`; no temperature search against labels.
+- **Final returned state unchanged in all four variants.** It already passed final RMSNorm. No double normalization; top-right P(YES) is an invariant control across readouts for a fixed prompt/state cache.
+- **Scientific study:** pinned Phi–TriviaQA; 3,000 fresh, deduplicated, prospectively reserved queries; 500 unlabeled reference / 500 development / 2,000 sealed test. Preserve official aliases, one frozen answer-generation/labeling procedure and fixed answers/labels across variants.
+- **Self-assessment:** freeze the eventual baseline prompt and two examples, YES/NO IDs and the same last three positions. Keep final-token/final-layer center and locality 1; no center/bandwidth tuning.
+- **Arithmetic:** use one stable float32 projection/sigmoid definition for the scientific R0–R3 comparison; separately retain original-dtype reproduction readouts. This is not permission to change the present FP16 smoke computation.
+- **Primary outcome:** paired held-out AUROC difference, R2 minus R0, with a 95% interval and a one-percentage-point practical margin; changes in either direction are relevant. Do not choose the best variant after seeing test results.
+- **Fallback D:** selective prediction with independent threshold construction/calibration and sealed evaluation, as fully specified in the copied plan; not a PRR repair or threshold fitting on test labels.
+- **Secondary E:** prompt/suffix robustness, ranked second in the expanded report but not chosen as the low-compute fallback. The present two-mode extractor diagnostic is not the proposed E experiment.
+
+## Differences from Phase 1.5 and present scope
+
+| Present smoke test | Future baseline / G study |
+|---|---|
+| Ten already used/debugged GSM8K questions | Fresh held-out TriviaQA cohort |
+| Two self-assessment prompt serializations; no examples | One frozen verified baseline prompt, two examples |
+| Original-dtype raw readout only | R0–R3 under common float32 readout controls after baseline verification |
+| 2 or 3 selected tokens according to mode | One fixed scientific 3-token window |
+| Existing authors' GSM8K labels as provenance | Frozen, specified TriviaQA answers/aliases/labels |
+| Checks and score differences; no inference about accuracy | Predeclared paired research evaluation |
+
+The two smoke modes have different prompt contexts; G fixes hidden states across its readout variants. They must not be pooled as if they were G variants. GSM8K smoke questions must not enter the future confirmation cohort. Original probability grids cannot recover state norms or normalized margins, so the existing selected hidden states/logits are retained. The Kaggle output additionally copies the pinned final RMSNorm weights, epsilon, relevant YES/NO head rows, model/tokenizer config, source files and runtime versions. These permit later authorized replay at the saved positions without altering the current computation. No RMS-only/full-norm readout, temperatures, normalized margins or G statistics are implemented or evaluated here.
+
+## Current milestone
+
+Saved-score reproduction has additional positive CPU evidence in the October 13 audit. The direct 10-query model-to-IC pipeline is CPU-validated with a random tiny model and is prepared for Kaggle; **pretrained GPU inference remains unverified**. The next execution is the ten-question, twenty-mode-run GSM8K smoke test on one T4. A separate baseline verification decision is needed before Phi–TriviaQA reproduction or Extension G.
