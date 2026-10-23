@@ -35,4 +35,4 @@ The scientific question and October 14 G definitions remain unchanged: common st
 
 ## Execution status
 
-All fifteen CPU validation groups passed; the [receipt](evidence/cpu_validation.json) alone does not claim a new pretrained GPU PASS. Actual Kaggle and independent-audit results will be recorded separately after the single authorized saved run. The previous Colab workflow and authors' source are untouched.
+All fifteen CPU validation groups passed; the [receipt](evidence/cpu_validation.json) alone does not claim a new pretrained GPU PASS. The subsequent single saved run, Kaggle version **361559028**, completed and passed independent validation; see the [actual Phase 2.2 results and decision report](REPORT_v2.0.md). The preparation receipt retains its original pre-run status as historical evidence. The previous Colab workflow and authors' source are untouched.

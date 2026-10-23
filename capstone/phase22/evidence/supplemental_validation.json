@@ -1,0 +1,332 @@
+{
+  "status": "SUPPLEMENTAL_DIAGNOSTICS_RECORDED_NOT_A_NEW_SCIENTIFIC_TOLERANCE",
+  "saved_code_cells_identical": true,
+  "code_cells": 7,
+  "saved_notebook_errors": 0,
+  "normalized_readout_computed": false,
+  "raw_head_CPU_reprojection_max_probability_abs_difference": 0.00390625,
+  "raw_head_CPU_reprojection_max_IC_abs_difference": 5.551115123125783e-17,
+  "raw_head_CPU_reprojection_cells_over_0_001": 1,
+  "logits_outside_one_adjacent_FP16_step_of_exact_dot_rounding": 6,
+  "diagnostic_note": "Two additional exploratory raw-head CPU replay assertions failed: all probabilities within 0.001 of GPU, and every GPU logit within one FP16 rounding neighbor of exact-dot output. These were not frozen acceptance criteria. The existing 0.001 criterion applies to softmax replay of SAVED GPU logits (max error zero, PASS), not a new CPU matrix multiplication. Record cross-kernel accumulation/rounding differences without changing any tolerance or score; no exact cross-device matrix-multiplication claim. Original IC reconstructed from saved PYES passes at 5.56e-17. Full diagnostic exceptions retained below.",
+  "raw_head_per_example": [
+    {
+      "question_id": "bb_173",
+      "max_probability_abs_difference_CPU_reprojection": 0.00048828125,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.05577845824882388,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "bb_2645",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.057414109352976084,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "bb_3576",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.054025791585445404,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "bb_4956",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.05901692062616348,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "bt_1994",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.05986140854656696,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "bt_2257",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.10915060713887215,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "bt_2936",
+      "max_probability_abs_difference_CPU_reprojection": 0.000244140625,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 2.7755575615628914e-17,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.06028885510750115,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "bt_4034",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.06115037156268954,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": [
+        {
+          "layer": 14,
+          "token": 0,
+          "YesNo_column": 0,
+          "GPU": -0.00690460205078125,
+          "FP64_dot": -0.006897007173392922,
+          "CPU_FP16": -0.00689697265625
+        }
+      ]
+    },
+    {
+      "question_id": "dpql_1984",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 5.551115123125783e-17,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.06148164928890765,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "dpql_2420",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.08706171717494726,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "dpql_3178",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.044336885679513216,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "odql_11232",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.060497015714645386,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "odql_2142",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.05879252590239048,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "odql_6984",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.04547268897294998,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "odql_7868",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.05740340566262603,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "odql_9021",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.056643889751285315,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "qb_554",
+      "max_probability_abs_difference_CPU_reprojection": 0.00048828125,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.06093079480342567,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": [
+        {
+          "layer": 7,
+          "token": 0,
+          "YesNo_column": 0,
+          "GPU": -0.000762939453125,
+          "FP64_dot": -0.0007619588286615908,
+          "CPU_FP16": -0.0007619857788085938
+        },
+        {
+          "layer": 14,
+          "token": 1,
+          "YesNo_column": 1,
+          "GPU": -0.00472259521484375,
+          "FP64_dot": -0.004732165136374533,
+          "CPU_FP16": -0.004734039306640625
+        }
+      ]
+    },
+    {
+      "question_id": "qg_4462",
+      "max_probability_abs_difference_CPU_reprojection": 0.00048828125,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.05881335400044918,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "qw_11083",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 5.551115123125783e-17,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.057751871179789305,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": [
+        {
+          "layer": 14,
+          "token": 1,
+          "YesNo_column": 1,
+          "GPU": 0.005840301513671875,
+          "FP64_dot": 0.005834402749314904,
+          "CPU_FP16": 0.005832672119140625
+        }
+      ]
+    },
+    {
+      "question_id": "qw_16643",
+      "max_probability_abs_difference_CPU_reprojection": 0.00042724609375,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.06264680018648505,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "qw_3979",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 5.551115123125783e-17,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.05252324836328626,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "qw_6803",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.056725770235061646,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "sfq_10140",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.06095794029533863,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "sfq_10699",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.06060317298397422,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "sfq_17876",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.0603836071677506,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "sfq_22270",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.06168384477496147,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "sfq_24892",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.04479322046972811,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": [
+        {
+          "layer": 14,
+          "token": 1,
+          "YesNo_column": 1,
+          "GPU": -0.006031036376953125,
+          "FP64_dot": -0.0060401409573387355,
+          "CPU_FP16": -0.006038665771484375
+        }
+      ]
+    },
+    {
+      "question_id": "sfq_8399",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.09249047376215458,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "tb_2010",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.03820950700901449,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": [
+        {
+          "layer": 12,
+          "token": 0,
+          "YesNo_column": 0,
+          "GPU": 0.0035724639892578125,
+          "FP64_dot": 0.0035780509933829308,
+          "CPU_FP16": 0.00357818603515625
+        }
+      ]
+    },
+    {
+      "question_id": "tc_1685",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.1121783647686243,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "tc_980",
+      "max_probability_abs_difference_CPU_reprojection": 0.00390625,
+      "cells_over_0_001": 1,
+      "ic_abs_difference_CPU_reprojection": 5.551115123125783e-17,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.05681654158979654,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    },
+    {
+      "question_id": "wh_480",
+      "max_probability_abs_difference_CPU_reprojection": 0.0,
+      "cells_over_0_001": 0,
+      "ic_abs_difference_CPU_reprojection": 0.0,
+      "max_abs_logit_GPU_minus_FP64_dot": 0.061347035923972726,
+      "outside_one_adjacent_FP16_step_of_exact_dot_rounding": []
+    }
+  ],
+  "questions_at_least_64_tokens": [
+    "bb_3576",
+    "bt_1994",
+    "qw_6803"
+  ],
+  "all_stopped_on_eos": true,
+  "empty_answers": 0,
+  "cap_rate_one_sided_95_binomial_upper": 0.0893681989862648,
+  "saved_kaggle_wall_seconds": 309.2
+}

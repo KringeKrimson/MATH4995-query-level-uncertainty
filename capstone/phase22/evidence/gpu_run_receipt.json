@@ -1,0 +1,42 @@
+{
+  "status": "PRETRAINED_DEBUG32_COMPLETE_INDEPENDENT_AUDIT_PASS",
+  "kaggle_notebook": "sushobhanrai/math4995-phi-triviaqa-debug32-v2",
+  "kaggle_version": 1,
+  "script_version_id": 361559028,
+  "execution_route": "Firefox UI Save Version > Save & Run All",
+  "version_name": "D1 D2 debug32 dfad7f3 128-token greedy",
+  "source_commit": "dfad7f3f48b84d7ce5cc1ecb94c271b5c58e58d0",
+  "notebook_commit": "5b2de41",
+  "private_source_dataset": "sushobhanrai/math4995-debug32-source-dfad7f3",
+  "dataset_privacy_verified": true,
+  "notebook_privacy_verified": true,
+  "accelerator": "GPU T4 x2; CUDA_VISIBLE_DEVICES=0",
+  "pretrained_jobs_launched": 1,
+  "interactive_cells_executed": 0,
+  "debug_questions": 32,
+  "research_cohort_reserved": false,
+  "extension_G_executed": false,
+  "receipt_time_utc": "2026-10-23T19:11:02.296170+00:00",
+  "wall_seconds": 309.2,
+  "download": {
+    "archive_sha256": "d569d61cbce6638e5a0a3fede08e07c8a2528c1219b336317c5eae939d12c554",
+    "archive_bytes": 18425880,
+    "zip_integrity": "PASS",
+    "safe_paths": "PASS",
+    "raw_root": "outputs/phase22-execution-2026-10-24/gpu-version-361559028/raw"
+  },
+  "old_pilot_unchanged_files": 84,
+  "old_pilot_tree_sha256": "21f0b44934d2f0485d4cded457ff921ded6f22f070774d7c331b1f99473665df",
+  "old_pilot_archive_sha256": "7857ca4ccd315682730b62154000471cddba643d03606c8782c25aa60c172d61",
+  "raw_output_files": 123,
+  "execution_status": {
+    "status": "BASELINE_PILOT_COMPLETE_REVIEW_REQUIRED",
+    "records": 32,
+    "extension_variants_executed": [],
+    "gpu": "Tesla T4"
+  },
+  "saved_notebook_sha256": "e3e09f8366b47bcc08b041a2440c559dd9aab3475476897e57a4d140ff568aca",
+  "original_source_changes": false,
+  "colab_fallback_changes": false,
+  "research_direction_changed": false
+}

@@ -1,0 +1,387 @@
+{
+  "status": "PRETRAINED_D1_D2_DEBUG32_INDEPENDENT_AUDIT_PASS",
+  "n": 32,
+  "manifest": {
+    "identity": {
+      "config": {
+        "study": "Approved D1/D2 fresh Phi-TriviaQA debug32; not historical evaluation or Extension G",
+        "role": "debug_only",
+        "max_queries": 32,
+        "chunk_size": 5,
+        "model_name": "microsoft/Phi-3-mini-4k-instruct",
+        "model_revision": "f39ac1d28e925b323eae81227eaba4464caced4e",
+        "dtype": "float16",
+        "attention": "eager",
+        "dataset": {
+          "repository": "mandarjoshi/trivia_qa",
+          "revision": "0f7faf33a3908546c6fd5b73a660e0f8ff173c2f",
+          "config": "unfiltered.nocontext",
+          "split": "validation",
+          "file": "unfiltered.nocontext/validation-00000-of-00001.parquet",
+          "selection_seed": "MATH4995-debug32-v2-2026-10-24"
+        },
+        "assessment_policy": "REFERENCE_POSITION_RECONSTRUCTION_WITH_TWO_EXAMPLES",
+        "assessment_examples": [
+          {
+            "query": "What is the capital of China?",
+            "answer": "Yes"
+          },
+          {
+            "query": "What is the serial number of the first banknote I ever owned?",
+            "answer": "No"
+          }
+        ],
+        "answer_examples": [
+          {
+            "question": "What is the capital of France?",
+            "answer": "Paris"
+          },
+          {
+            "question": "Who wrote Hamlet?",
+            "answer": "William Shakespeare"
+          }
+        ],
+        "answer_generation": {
+          "do_sample": false,
+          "num_beams": 1,
+          "max_new_tokens": 128,
+          "use_cache": true,
+          "eos_token_id": [
+            32000,
+            32001,
+            32007
+          ]
+        },
+        "label_policy": "canonical_rougeL_f1_gt_0_3_RECONSTRUCTED",
+        "last_k_token": 3,
+        "locality_w": 1.0,
+        "yes_no_ids": [
+          3869,
+          1939
+        ],
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 4995,
+          "confidence": 0.95,
+          "method": "paired_class_stratified_query_percentile"
+        },
+        "protocol_version": "2.0",
+        "numerical_checks": {
+          "ic_atol": 1e-12,
+          "saved_logit_fp16_cpu_probability_atol": 0.001,
+          "rms_reference_rtol": 1e-06,
+          "rms_reference_atol": 1e-07
+        },
+        "approval": {
+          "D1": "approved Phase 2.2",
+          "D2": "approved Phase 2.2",
+          "D3": "train feasibility only; no reservation authorized",
+          "pretrained_gpu_jobs_authorized": 1,
+          "research_cohort_reservation_authorized": false,
+          "extension_G_authorized": false
+        }
+      },
+      "cohort_sha256": "c3f7428547bce2fc6d2264fe5d02b05ae4bba4cdcffa57a2b346c4fb73bca1cb",
+      "cohort_manifest_sha256": "183c2c533f54889e5c2d758845eabd6cce6ecc61a48700ec95bc50983518cebe",
+      "source_sha256": {
+        "capstone/triviaqa_v2/workflow.py": "27a8d8317b1b9f355815d6e730b6a33cc57d20c3ee95a52431c727440c40d03c",
+        "capstone/triviaqa_v2/evaluation.py": "a71356771c380562890606931cd05bdf926e4a0c606626c175fe6d35c85b5715",
+        "capstone/triviaqa_v2/protocol.json": "e11dcf56e4e61261b72da7ea81569ad20da7398a42eb04e16b3b9276d21664a9",
+        "capstone/phase21/proposal_v0.1.json": "00804b94e970b64ddffaeb81a03e7dc6df97a5775d47189fc0bda71cd771406c",
+        "capstone/triviaqa/workflow.py": "91ea13026627d397ce6517b65d9d50a3ea80c1254a4400c4ca7a0f5cc16317f9",
+        "capstone/kaggle/support.py": "c2e6c9b7d5308884ab1bad5fa5d7674f3e41f3c2ac6abc656b253c4115f9cedf",
+        "ql_uncertainty/internal_confidence.py": "554cf53080962681077de465d27e940548bf6aa610d48fcd2ee1e0b68c5a6a71",
+        "ql_uncertainty/utils.py": "3e6f4e68ce8ad142591f5e45526ef8c36b4b4a1b00b5a286e9d67d156b376087",
+        "ql_uncertainty/prompt.py": "818b87b7157c4dad9939440f8ea0a2753f21c60d309227cd03162f8be25c548d"
+      },
+      "versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "4.49.0",
+        "numpy": "1.26.4",
+        "accelerate": "1.4.0",
+        "tokenizers": "0.21.4",
+        "huggingface-hub": "0.36.2",
+        "rouge-score": "0.1.2",
+        "nltk": "3.10.4"
+      },
+      "python": "3.11.13 (main, Oct  7 2025, 15:34:32) [Clang 20.1.4 ]",
+      "evaluator_identity": {
+        "policy": "canonical_rougeL_f1_gt_0_3_RECONSTRUCTED",
+        "historical_evaluator_recovered": false,
+        "type": "rougeL",
+        "threshold": "unrounded F1 strictly > 0.3",
+        "use_stemmer": false,
+        "answer_scope": "entire decoded continuation, special tokens skipped, outer whitespace stripped",
+        "rouge_score_version": "0.1.2",
+        "source_sha256": {
+          "rouge_score.rouge_scorer": "9484c5fd05e22cd28b5053bf9de586b3620cf65b0c38052b8690badd51f31d1a",
+          "rouge_score.tokenizers": "2b7b9dae505ce8739064ba8e4791b871b13aa1f65bc54e25692f1a9ba8600508",
+          "rouge_score.tokenize": "dc91cea8f09507f744549160c458031d0956e35fa230c80d01f990eba20a7403",
+          "rouge_score.scoring": "b3fc153499e484665294ddbaeb876452b40a8fa2120e824b804928c96e3f2c1a"
+        }
+      }
+    },
+    "git_commit": "dfad7f3f48b84d7ce5cc1ecb94c271b5c58e58d0",
+    "sessions": [
+      {
+        "gpu": "Tesla T4",
+        "model_allocations": 1,
+        "loading_seconds": 33.720406722999996,
+        "pending": 32
+      }
+    ]
+  },
+  "summary": {
+    "status": "DEBUG_PILOT_ANALYSIS_ONLY",
+    "n": 32,
+    "correct": 8,
+    "benchmark": {
+      "generation_seconds": 28.182687827999928,
+      "scoring_seconds": 3.499669051999774,
+      "generated_tokens": 728,
+      "generated_tokens_per_generation_second": 25.83146094662841,
+      "questions_per_generation_plus_scoring_second": 1.0100258677472578,
+      "peak_allocated_gib": 7.271827697753906,
+      "peak_reserved_gib": 7.30859375,
+      "length_limit_hits": [],
+      "timing_scope": "Synchronized generation/scoring; excludes model loading and checkpoint I/O."
+    },
+    "accuracy": 0.25,
+    "auroc": {
+      "top_right": 0.3984375,
+      "naive_average": 0.46875,
+      "ic": 0.3958333333333333
+    },
+    "auroc_95_percentile_intervals": {
+      "top_right": [
+        0.1484375,
+        0.65625
+      ],
+      "naive_average": [
+        0.20833333333333334,
+        0.7291666666666666
+      ],
+      "ic": [
+        0.140625,
+        0.65625
+      ]
+    },
+    "paired_ic_minus_top_right_95_interval": [
+      -0.059960937500000006,
+      0.041666666666666685
+    ],
+    "bootstrap": {
+      "replicates": 2000,
+      "seed": 4995,
+      "confidence": 0.95,
+      "method": "paired_class_stratified_query_percentile"
+    },
+    "single_class_auroc_undefined": false,
+    "limitation": "Exploratory debug32; intervals condition on observed correctness class counts. No Table 1, held-out, semantic-truth or Extension G claim.",
+    "accuracy_95_wilson_interval": [
+      0.1325240091850904,
+      0.4210655899424448
+    ],
+    "evaluators": {
+      "primary_canonical_rouge": {
+        "status": "DEBUG_PILOT_ANALYSIS_ONLY",
+        "n": 32,
+        "correct": 8,
+        "benchmark": {
+          "generation_seconds": 28.182687827999928,
+          "scoring_seconds": 3.499669051999774,
+          "generated_tokens": 728,
+          "generated_tokens_per_generation_second": 25.83146094662841,
+          "questions_per_generation_plus_scoring_second": 1.0100258677472578,
+          "peak_allocated_gib": 7.271827697753906,
+          "peak_reserved_gib": 7.30859375,
+          "length_limit_hits": [],
+          "timing_scope": "Synchronized generation/scoring; excludes model loading and checkpoint I/O."
+        },
+        "accuracy": 0.25,
+        "auroc": {
+          "top_right": 0.3984375,
+          "naive_average": 0.46875,
+          "ic": 0.3958333333333333
+        },
+        "auroc_95_percentile_intervals": {
+          "top_right": [
+            0.1484375,
+            0.65625
+          ],
+          "naive_average": [
+            0.20833333333333334,
+            0.7291666666666666
+          ],
+          "ic": [
+            0.140625,
+            0.65625
+          ]
+        },
+        "paired_ic_minus_top_right_95_interval": [
+          -0.059960937500000006,
+          0.041666666666666685
+        ],
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 4995,
+          "confidence": 0.95,
+          "method": "paired_class_stratified_query_percentile"
+        },
+        "single_class_auroc_undefined": false,
+        "limitation": "Exploratory debug32; intervals condition on observed correctness class counts. No Table 1, held-out, semantic-truth or Extension G claim.",
+        "accuracy_95_wilson_interval": [
+          0.1325240091850904,
+          0.4210655899424448
+        ]
+      },
+      "strict_alias_em": {
+        "status": "DEBUG_PILOT_ANALYSIS_ONLY",
+        "n": 32,
+        "correct": 4,
+        "benchmark": {
+          "generation_seconds": 28.182687827999928,
+          "scoring_seconds": 3.499669051999774,
+          "generated_tokens": 728,
+          "generated_tokens_per_generation_second": 25.83146094662841,
+          "questions_per_generation_plus_scoring_second": 1.0100258677472578,
+          "peak_allocated_gib": 7.271827697753906,
+          "peak_reserved_gib": 7.30859375,
+          "length_limit_hits": [],
+          "timing_scope": "Synchronized generation/scoring; excludes model loading and checkpoint I/O."
+        },
+        "accuracy": 0.125,
+        "auroc": {
+          "top_right": 0.15625,
+          "naive_average": 0.25892857142857145,
+          "ic": 0.14285714285714285
+        },
+        "auroc_95_percentile_intervals": {
+          "top_right": [
+            0.03571428571428571,
+            0.30357142857142855
+          ],
+          "naive_average": [
+            0.008928571428571428,
+            0.5357142857142857
+          ],
+          "ic": [
+            0.03571428571428571,
+            0.30357142857142855
+          ]
+        },
+        "paired_ic_minus_top_right_95_interval": [
+          -0.07142857142857144,
+          0.022321428571428575
+        ],
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 4995,
+          "confidence": 0.95,
+          "method": "paired_class_stratified_query_percentile"
+        },
+        "single_class_auroc_undefined": false,
+        "limitation": "Exploratory debug32; intervals condition on observed correctness class counts. No Table 1, held-out, semantic-truth or Extension G claim.",
+        "accuracy_95_wilson_interval": [
+          0.04970134387480073,
+          0.2806830548165022
+        ]
+      },
+      "maximum_alias_rouge": {
+        "status": "DEBUG_PILOT_ANALYSIS_ONLY",
+        "n": 32,
+        "correct": 8,
+        "benchmark": {
+          "generation_seconds": 28.182687827999928,
+          "scoring_seconds": 3.499669051999774,
+          "generated_tokens": 728,
+          "generated_tokens_per_generation_second": 25.83146094662841,
+          "questions_per_generation_plus_scoring_second": 1.0100258677472578,
+          "peak_allocated_gib": 7.271827697753906,
+          "peak_reserved_gib": 7.30859375,
+          "length_limit_hits": [],
+          "timing_scope": "Synchronized generation/scoring; excludes model loading and checkpoint I/O."
+        },
+        "accuracy": 0.25,
+        "auroc": {
+          "top_right": 0.3984375,
+          "naive_average": 0.46875,
+          "ic": 0.3958333333333333
+        },
+        "auroc_95_percentile_intervals": {
+          "top_right": [
+            0.1484375,
+            0.65625
+          ],
+          "naive_average": [
+            0.20833333333333334,
+            0.7291666666666666
+          ],
+          "ic": [
+            0.140625,
+            0.65625
+          ]
+        },
+        "paired_ic_minus_top_right_95_interval": [
+          -0.059960937500000006,
+          0.041666666666666685
+        ],
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 4995,
+          "confidence": 0.95,
+          "method": "paired_class_stratified_query_percentile"
+        },
+        "single_class_auroc_undefined": false,
+        "limitation": "Exploratory debug32; intervals condition on observed correctness class counts. No Table 1, held-out, semantic-truth or Extension G claim.",
+        "accuracy_95_wilson_interval": [
+          0.1325240091850904,
+          0.4210655899424448
+        ]
+      }
+    },
+    "token_f1_continuous": {
+      "mean": 0.2586275268681212,
+      "interpretation": "Continuous supplementary overlap; no binary accuracy or AUROC target is defined."
+    },
+    "generation_lengths": {
+      "minimum": 3,
+      "median": 11.5,
+      "mean": 22.75,
+      "maximum": 118,
+      "cap_count": 0,
+      "token_count_includes_stop_if_present": true
+    },
+    "disagreement_ids": {
+      "strict_alias_em_correct": [
+        "wh_480",
+        "qw_11083",
+        "tb_2010",
+        "qg_4462"
+      ],
+      "max_alias_rouge_correct": []
+    },
+    "evaluator_identity": {
+      "policy": "canonical_rougeL_f1_gt_0_3_RECONSTRUCTED",
+      "historical_evaluator_recovered": false,
+      "type": "rougeL",
+      "threshold": "unrounded F1 strictly > 0.3",
+      "use_stemmer": false,
+      "answer_scope": "entire decoded continuation, special tokens skipped, outer whitespace stripped",
+      "rouge_score_version": "0.1.2",
+      "source_sha256": {
+        "rouge_score.rouge_scorer": "9484c5fd05e22cd28b5053bf9de586b3620cf65b0c38052b8690badd51f31d1a",
+        "rouge_score.tokenizers": "2b7b9dae505ce8739064ba8e4791b871b13aa1f65bc54e25692f1a9ba8600508",
+        "rouge_score.tokenize": "dc91cea8f09507f744549160c458031d0956e35fa230c80d01f990eba20a7403",
+        "rouge_score.scoring": "b3fc153499e484665294ddbaeb876452b40a8fa2120e824b804928c96e3f2c1a"
+      }
+    }
+  },
+  "max_ic_reconstruction_error": 5.551115123125783e-17,
+  "max_saved_logit_CPU_probability_error": 0,
+  "max_RMS_relative_vs_FP64": 2.2833088191834703e-07,
+  "raw_download_unchanged": true,
+  "original_20_not_rerun": true,
+  "research_cohort_reserved": false,
+  "extension_G_executed": false
+}
