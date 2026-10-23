@@ -63,6 +63,15 @@ def main():
     expected_rms = (tensors['hidden_selected'].float().square().mean(-1)+model.config.rms_norm_eps).sqrt()
     assert torch.equal(tensors['selected_state_rms_with_epsilon_fp32'], expected_rms)
     checks['random_tiny_cpu_readout_exact_parity_with_unmodified_authors_ic'] = True
+    record = {**plans[0], **measured}
+    w.validate_record(record,tensors,model.config.rms_norm_eps,layers=3,width=32)
+    corrupted = dict(record, ic=record['ic']+.01)
+    try:
+        w.validate_record(corrupted,tensors,model.config.rms_norm_eps,layers=3,width=32)
+        raise AssertionError('Altered saved IC accepted')
+    except ValueError:
+        pass
+    checks['independent_saved_tensor_score_token_and_rms_audit_rejects_altered_ic'] = True
     generation = dict(cfg['answer_generation'], max_new_tokens=2)
     inputs = tokenizer(plans[0]['answer_prompt'], return_tensors='pt')
     with torch.inference_mode():

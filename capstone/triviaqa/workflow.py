@@ -210,6 +210,51 @@ def valid_saved(stem):
     return record
 
 
+def validate_record(record, tensors, epsilon, layers=33, width=3072):
+    """Independent stored-artifact checks; defaults require the real Phi dimensions."""
+    import numpy as np
+    import torch
+    p = np.asarray(record['p_yes_layer_selected'], dtype=float)
+    if p.shape != (layers, 3) or not np.isfinite(p).all() or not ((p >= 0) & (p <= 1)).all():
+        raise ValueError('Saved selected probability matrix')
+    if not all(math.isfinite(record[k]) for k in ['ic','reconstructed_ic','top_right','naive_average']):
+        raise ValueError('Nonfinite saved score')
+    if record['layer_indices'] != list(range(layers)):
+        raise ValueError('Saved returned-state indexing')
+    rebuilt_weights = []
+    for key, length in [('layer_weights', layers), ('token_weights', 3)]:
+        expected = [math.exp(-(length-1-i)**2) for i in range(length)]
+        expected = [v/sum(expected) for v in expected]
+        actual = record[key]
+        if len(actual) != length or any(not math.isfinite(a) or abs(a-b)>1e-12 for a,b in zip(actual,expected)):
+            raise ValueError('Saved attenuation weights')
+        rebuilt_weights.append(np.asarray(expected))
+    rebuilt = float(np.sum(p*rebuilt_weights[0][:, None]*rebuilt_weights[1][None, :]))
+    if (abs(rebuilt-record['ic'])>1e-12 or abs(rebuilt-record['reconstructed_ic'])>1e-12 or
+            abs(p[-1,-1]-record['top_right'])>1e-12 or abs(p.mean()-record['naive_average'])>1e-12):
+        raise ValueError('Saved score reconstruction')
+    ids, tokens = record['assessment_input_ids'], record['assessment_tokens']
+    if (record['selected_positions'] != list(range(len(ids)-3,len(ids))) or
+            record['selected_token_ids'] != ids[-3:] or record['selected_tokens'] != tokens[-3:] or
+            record['selected_relative_positions'] != [-3,-2,-1] or tokens[-2:] != ['<|end|>','<|assistant|>']):
+        raise ValueError('Saved token selection')
+    states, logits = tensors['hidden_selected'], tensors['yes_no_logits_selected']
+    if states.shape != (layers,1,3,width) or logits.shape != (layers,3,2):
+        raise ValueError('Saved hidden/logit tensor dimensions')
+    if not torch.isfinite(states).all() or not torch.isfinite(logits).all():
+        raise ValueError('Nonfinite saved tensors')
+    if not torch.equal(tensors['p_yes_layer_selected'], torch.tensor(p)):
+        raise ValueError('JSON/tensor probability mismatch')
+    if np.max(np.abs(torch.softmax(logits,dim=-1)[:,:,0].double().numpy()-p)) > .001:
+        raise ValueError('Saved-logit CPU softmax replay mismatch')
+    if not torch.equal(tensors['raw_yes_minus_no_margins'],logits[:,:,0].float()-logits[:,:,1].float()):
+        raise ValueError('Saved raw margin mismatch')
+    mean_square = states.float().square().mean(-1)
+    if (not torch.equal(tensors['selected_state_mean_square_fp32'],mean_square) or
+            not torch.equal(tensors['selected_state_rms_with_epsilon_fp32'],torch.sqrt(mean_square+epsilon))):
+        raise ValueError('Saved RMS diagnostics mismatch')
+
+
 def identity(cfg, data):
     paths = [Path(__file__), HERE/'protocol.json', ROOT/'capstone/kaggle/support.py',
              ROOT/'ql_uncertainty/internal_confidence.py',
@@ -390,6 +435,7 @@ def main():
                 checkpoint_zip(args.out, args.out.with_suffix('.zip'))
             raise
     else:
+        import torch
         saved_identity = json.loads((args.out/'manifest.json').read_text())['identity']
         expected = identity(cfg, args.data)
         for key in ['config', 'cohort_sha256', 'cohort_manifest_sha256', 'source_sha256']:
@@ -398,9 +444,17 @@ def main():
         records = [valid_saved(args.out/'records'/r['question_id']) for r in rows]
         if any(r is None for r in records):
             raise ValueError('Incomplete pilot')
+        context = json.loads((args.out/'provenance/readout_context/context.json').read_text())
+        if (context['model_revision'] != cfg['model_revision'] or context['yes_no_token_ids'] != cfg['yes_no_ids'] or
+                sha(args.out/'provenance/readout_context/weights.safetensors') != context['weights_sha256']):
+            raise ValueError('Compact readout context identity/checksum')
         for source, r in zip(rows, records):
             if r['question_sha256'] != source['question_sha256'] or r['correct'] != label_answer(r['generated_answer'], source):
                 raise ValueError('Question or frozen-label mismatch')
+            tensors = torch.load(args.out/'records'/(r['question_id']+'.pt'),map_location='cpu',weights_only=True)
+            if tensors['hidden_selected'].dtype != torch.float16 or tensors['yes_no_logits_selected'].dtype != torch.float16:
+                raise ValueError('Pretrained tensor precision')
+            validate_record(r,tensors,context['rms_norm_eps'])
         write_json(args.out/'analysis.json', metrics(records, cfg))
         checkpoint_zip(args.out, args.out.with_suffix('.zip'))
 
