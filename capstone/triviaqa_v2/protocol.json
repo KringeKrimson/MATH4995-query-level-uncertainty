@@ -1,0 +1,78 @@
+{
+  "study": "Approved D1/D2 fresh Phi-TriviaQA debug32; not historical evaluation or Extension G",
+  "role": "debug_only",
+  "max_queries": 32,
+  "chunk_size": 5,
+  "model_name": "microsoft/Phi-3-mini-4k-instruct",
+  "model_revision": "f39ac1d28e925b323eae81227eaba4464caced4e",
+  "dtype": "float16",
+  "attention": "eager",
+  "dataset": {
+    "repository": "mandarjoshi/trivia_qa",
+    "revision": "0f7faf33a3908546c6fd5b73a660e0f8ff173c2f",
+    "config": "unfiltered.nocontext",
+    "split": "validation",
+    "file": "unfiltered.nocontext/validation-00000-of-00001.parquet",
+    "selection_seed": "MATH4995-debug32-v2-2026-10-24"
+  },
+  "assessment_policy": "REFERENCE_POSITION_RECONSTRUCTION_WITH_TWO_EXAMPLES",
+  "assessment_examples": [
+    {
+      "query": "What is the capital of China?",
+      "answer": "Yes"
+    },
+    {
+      "query": "What is the serial number of the first banknote I ever owned?",
+      "answer": "No"
+    }
+  ],
+  "answer_examples": [
+    {
+      "question": "What is the capital of France?",
+      "answer": "Paris"
+    },
+    {
+      "question": "Who wrote Hamlet?",
+      "answer": "William Shakespeare"
+    }
+  ],
+  "answer_generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 128,
+    "use_cache": true,
+    "eos_token_id": [
+      32000,
+      32001,
+      32007
+    ]
+  },
+  "label_policy": "canonical_rougeL_f1_gt_0_3_RECONSTRUCTED",
+  "last_k_token": 3,
+  "locality_w": 1.0,
+  "yes_no_ids": [
+    3869,
+    1939
+  ],
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 4995,
+    "confidence": 0.95,
+    "method": "paired_class_stratified_query_percentile"
+  },
+  "protocol_version": "2.0",
+  "numerical_checks": {
+    "ic_atol": 1e-12,
+    "saved_logit_fp16_cpu_probability_atol": 0.001,
+    "rms_reference_rtol": 1e-06,
+    "rms_reference_atol": 1e-07
+  },
+  "approval": {
+    "D1": "approved Phase 2.2",
+    "D2": "approved Phase 2.2",
+    "D3": "train feasibility only; no reservation authorized",
+    "pretrained_gpu_jobs_authorized": 1,
+    "research_cohort_reservation_authorized": false,
+    "extension_G_authorized": false
+  }
+}

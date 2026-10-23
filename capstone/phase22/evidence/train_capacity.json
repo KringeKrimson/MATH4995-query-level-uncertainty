@@ -1,0 +1,332 @@
+{
+  "status": "TRAIN_CAPACITY_PASS_NO_RESERVATION",
+  "protocol_version": "2.0",
+  "sources": {
+    "train": {
+      "repository": "mandarjoshi/trivia_qa",
+      "revision": "0f7faf33a3908546c6fd5b73a660e0f8ff173c2f",
+      "config": "unfiltered.nocontext",
+      "split": "train",
+      "file": "train-00000-of-00001.parquet",
+      "sha256": "0a7253ec32dbf5b6fb07d71ce344d028e38f9cf86a27082033ce8957f5709100",
+      "rows": 87622,
+      "schema": "question: string\nquestion_id: string\nquestion_source: string\nentity_pages: struct<doc_source: list<item: string>, filename: list<item: string>, title: list<item: string>, wiki_context: list<item: string>>\n  child 0, doc_source: list<item: string>\n      child 0, item: string\n  child 1, filename: list<item: string>\n      child 0, item: string\n  child 2, title: list<item: string>\n      child 0, item: string\n  child 3, wiki_context: list<item: string>\n      child 0, item: string\nsearch_results: struct<description: list<item: string>, filename: list<item: string>, rank: list<item: int32>, title: list<item: string>, url: list<item: string>, search_context: list<item: string>>\n  child 0, description: list<item: string>\n      child 0, item: string\n  child 1, filename: list<item: string>\n      child 0, item: string\n  child 2, rank: list<item: int32>\n      child 0, item: int32\n  child 3, title: list<item: string>\n      child 0, item: string\n  child 4, url: list<item: string>\n      child 0, item: string\n  child 5, search_context: list<item: string>\n      child 0, item: string\nanswer: struct<aliases: list<item: string>, normalized_aliases: list<item: string>, matched_wiki_entity_name: string, normalized_matched_wiki_entity_name: string, normalized_value: string, type: string, value: string>\n  child 0, aliases: list<item: string>\n      child 0, item: string\n  child 1, normalized_aliases: list<item: string>\n      child 0, item: string\n  child 2, matched_wiki_entity_name: string\n  child 3, normalized_matched_wiki_entity_name: string\n  child 4, normalized_value: string\n  child 5, type: string\n  child 6, value: string\n-- schema metadata --\nhuggingface: '{\"info\": {\"features\": {\"question\": {\"dtype\": \"string\", \"_ty' + 1233"
+    },
+    "validation": {
+      "repository": "mandarjoshi/trivia_qa",
+      "revision": "0f7faf33a3908546c6fd5b73a660e0f8ff173c2f",
+      "config": "unfiltered.nocontext",
+      "split": "validation",
+      "file": "validation-00000-of-00001.parquet",
+      "sha256": "58925ac87e2e2031154899e9c1226f15d81e1675237da1a308e234b77b7bdcaf",
+      "rows": 11313,
+      "schema": "question: string\nquestion_id: string\nquestion_source: string\nentity_pages: struct<doc_source: list<item: string>, filename: list<item: string>, title: list<item: string>, wiki_context: list<item: string>>\n  child 0, doc_source: list<item: string>\n      child 0, item: string\n  child 1, filename: list<item: string>\n      child 0, item: string\n  child 2, title: list<item: string>\n      child 0, item: string\n  child 3, wiki_context: list<item: string>\n      child 0, item: string\nsearch_results: struct<description: list<item: string>, filename: list<item: string>, rank: list<item: int32>, title: list<item: string>, url: list<item: string>, search_context: list<item: string>>\n  child 0, description: list<item: string>\n      child 0, item: string\n  child 1, filename: list<item: string>\n      child 0, item: string\n  child 2, rank: list<item: int32>\n      child 0, item: int32\n  child 3, title: list<item: string>\n      child 0, item: string\n  child 4, url: list<item: string>\n      child 0, item: string\n  child 5, search_context: list<item: string>\n      child 0, item: string\nanswer: struct<aliases: list<item: string>, normalized_aliases: list<item: string>, matched_wiki_entity_name: string, normalized_matched_wiki_entity_name: string, normalized_value: string, type: string, value: string>\n  child 0, aliases: list<item: string>\n      child 0, item: string\n  child 1, normalized_aliases: list<item: string>\n      child 0, item: string\n  child 2, matched_wiki_entity_name: string\n  child 3, normalized_matched_wiki_entity_name: string\n  child 4, normalized_value: string\n  child 5, type: string\n  child 6, value: string\n-- schema metadata --\nhuggingface: '{\"info\": {\"features\": {\"question\": {\"dtype\": \"string\", \"_ty' + 1233"
+    }
+  },
+  "counts": {
+    "train": {
+      "source_rows": 87622,
+      "metadata_eligible_rows": 87622,
+      "after_conflicting_id_quarantine_rows": 87622,
+      "after_exact_id_text_dedup_representatives": 87378,
+      "after_frozen_prompt_context_eligibility": 87376,
+      "after_exact_exposure_exclusion": 87295,
+      "after_near_duplicate_exposure_component_exclusion": 86539,
+      "after_one_representative_per_clean_component": 84547,
+      "after_new_debug32_component_exclusion": 84545
+    },
+    "validation": {
+      "source_rows": 11313,
+      "metadata_eligible_rows": 11313,
+      "after_conflicting_id_quarantine_rows": 11313,
+      "after_exact_id_text_dedup_representatives": 11310,
+      "after_frozen_prompt_context_eligibility": 11310,
+      "after_exact_exposure_exclusion": 1355,
+      "after_near_duplicate_exposure_component_exclusion": 1346,
+      "after_one_representative_per_clean_component": 1346
+    }
+  },
+  "context_rejection_reasons": {
+    "train": {
+      "Three-token selection or suffix mismatch": 2
+    },
+    "validation": {}
+  },
+  "conflicting_source_id_count": 0,
+  "graph_text_nodes": 113553,
+  "qualifying_edges": {
+    "word_jaccard": 3733,
+    "character_5gram_jaccard": 819
+  },
+  "component_mapping_digest": "cff4d37aaf84cd12517cf955494578d8254885735d9a3d4281b476393d6b2c9c",
+  "exact_exclusion_union_sha256_before_debug32": "3b6da3f3a9aaac7a1d30869c9d134f1e1a70b6b14ef1b605c45b26eaeeeaf760",
+  "source_inventory_sha256": "116ff903fccc4be1afafe51be59aad3f02d525e669090c4f4af6c1b68caef470",
+  "available_train_representatives": 84545,
+  "at_least_3000": true,
+  "debug32_selected_from": "validation only; deterministic seeded hash; all remain permanently debug_only",
+  "research_cohort_reserved": false,
+  "partitions_created": false,
+  "candidate_model_outputs_accessed": false,
+  "cpu_seconds": 130.78080779100128,
+  "deduplication_code_sha256": "b56bbac23d39c87d73c8f84c2807b391e3f82e95378502a0aa1b5f38156852a6",
+  "audit_code_sha256": "fa7c660c9f228afb8e9a0781dc1c4c33ea3460e88af06e5ec78badebf84779c7",
+  "source_inventory": [
+    {
+      "path": ".audit/evidence/hf/label/updated_gsm8k_llama-3.1-8b-instruct.json",
+      "sha256": "49b987ac428641b7da0e0e4f98fcfdcdae9b3b55ccbe21986ea5c525dcb162dd"
+    },
+    {
+      "path": ".audit/evidence/hf/label/updated_gsm8k_phi-3-mini-4k-instruct.json",
+      "sha256": "6cbb69447b5369b3ebdcdee341a1526d183e73cf85eabe26d5fd2162c63018b7"
+    },
+    {
+      "path": ".audit/evidence/hf/label/updated_gsm8k_qwen2.5-14b-instruct.json",
+      "sha256": "96b3d5a148b86a2012eb5f9c8f2d3816bd11f9edab8effa5481981128e000742"
+    },
+    {
+      "path": ".audit/evidence/hf/label/updated_sciq_llama-3.1-8b-instruct.json",
+      "sha256": "684a2897600a6c65bba6b921757a15e35d436f8c7ca0f1a02a111535ca88a6c6"
+    },
+    {
+      "path": ".audit/evidence/hf/label/updated_sciq_phi-3-mini-4k-instruct.json",
+      "sha256": "3ceaf2db8e8740b30a876479d7bbe6e38935d142ef6f0eeadcc527b63541a3ee"
+    },
+    {
+      "path": ".audit/evidence/hf/label/updated_sciq_qwen2.5-14b-instruct.json",
+      "sha256": "39edd1f94830e570fafad44a3fcae251a5822a6d3d475f41e79cf3a2e3ac576c"
+    },
+    {
+      "path": ".audit/evidence/hf/label/updated_trivia_qa_llama-3.1-8b-instruct.json",
+      "sha256": "99ae794fe4c9f4580e612737742353188eafda09969c3d931e425089d59c2413"
+    },
+    {
+      "path": ".audit/evidence/hf/label/updated_trivia_qa_phi-3-mini-4k-instruct.json",
+      "sha256": "e479765e6c34d2d4bf4ed6dc51aff6ea23f32f7bdf2aabb0941dac67f9b1b5f7"
+    },
+    {
+      "path": ".audit/evidence/hf/label/updated_trivia_qa_qwen2.5-14b-instruct.json",
+      "sha256": "24e01676d8ea6e7c31f3e9e4e92159993f8e9cff9ee0f39d75827ebd79e140d1"
+    },
+    {
+      "path": ".audit/evidence/hf-compact/gsm8k_layer_p_yes_llama-3.1-8b-instruct.jsonl.gz",
+      "sha256": "f96825a3d3bc76dba6b480a5e8d98c8bc673ddd752f374fef9b72cdede469410"
+    },
+    {
+      "path": ".audit/evidence/hf-compact/gsm8k_layer_p_yes_phi-3-mini-4k-instruct.jsonl.gz",
+      "sha256": "2c2767374179de81ea924f4bddeb678fa7e24ba7765faede43588053b4ad1e2a"
+    },
+    {
+      "path": ".audit/evidence/hf-compact/gsm8k_layer_p_yes_qwen2.5-14b-instruct.jsonl.gz",
+      "sha256": "e4b925f7acf8524334fdaf222833ff05571739149aa1b9837c32846c43d43b0c"
+    },
+    {
+      "path": ".audit/evidence/hf-compact/sciq_layer_p_yes_llama-3.1-8b-instruct.jsonl.gz",
+      "sha256": "3ec8f6f2577944aff2fe567d55370871c2fd245e0fdbf953f61068750477bf63"
+    },
+    {
+      "path": ".audit/evidence/hf-compact/sciq_layer_p_yes_phi-3-mini-4k-instruct.jsonl.gz",
+      "sha256": "f1ba6fb22fda59bcca551761b06b0115dea5cc1cb021a6aec9fe29541b25e982"
+    },
+    {
+      "path": ".audit/evidence/hf-compact/sciq_layer_p_yes_qwen2.5-14b-instruct.jsonl.gz",
+      "sha256": "847765107225b7e4a10155618a50891097b04a7805ba7d85b05b4b95a421230d"
+    },
+    {
+      "path": ".audit/evidence/hf-compact/trivia_qa_layer_p_yes_llama-3.1-8b-instruct.jsonl.gz",
+      "sha256": "05b2a0f6ab00b6b9e11a8055932a004c68bdb5c896dcda69750d9d3c84a6215d"
+    },
+    {
+      "path": ".audit/evidence/hf-compact/trivia_qa_layer_p_yes_phi-3-mini-4k-instruct.jsonl.gz",
+      "sha256": "5391e142ae681c2944605ffff3d10030b890c75c6d299c88b5415e56c73f8605"
+    },
+    {
+      "path": ".audit/evidence/hf-compact/trivia_qa_layer_p_yes_qwen2.5-14b-instruct.jsonl.gz",
+      "sha256": "afb8d0c30a3d70a11bb5d3be4f612842d417c2ddf998cfa9daf05b53bdca66ff"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/attn_entropy/gsm8k_attn_entropy_llama-3.1-8b-instruct.json",
+      "sha256": "f35b0c6c087a950fe1582737fc58d0a64c5897dc3c5b4ac7aa9387c260cead30"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/attn_entropy/gsm8k_attn_entropy_phi-3-mini-4k-instruct.json",
+      "sha256": "2ea9a8b626474635bd6a5d97492c21dab175dd5b98dd1414ad2bbe0509f20954"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/attn_entropy/gsm8k_attn_entropy_qwen2.5-14b-instruct.json",
+      "sha256": "76db2bb48d6f0576b0eb1d91ee70d88299410e0c23d0a95bfe88c3f1f1634530"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/attn_entropy/sciq_attn_entropy_llama-3.1-8b-instruct.json",
+      "sha256": "25ef9c19e4dbac4ac251b5b5ba0aafc82fc4028fe73ed724b15f325c65905bf1"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/attn_entropy/sciq_attn_entropy_phi-3-mini-4k-instruct.json",
+      "sha256": "2d3847c31984b92d0d47dcf000c8e5f3abf2a5ff9c57a43c7ff2cb13bb5b228f"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/attn_entropy/sciq_attn_entropy_qwen2.5-14b-instruct.json",
+      "sha256": "7ff1bfb447beface5114e25d0c765e47d731536d183aca006eb67f49a3320b39"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/attn_entropy/trivia_qa_attn_entropy_llama-3.1-8b-instruct.json",
+      "sha256": "e1c05d0280821bd9a1d1eb086507adba53b1221b5848fcb6c158da8aeb89bb9b"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/attn_entropy/trivia_qa_attn_entropy_phi-3-mini-4k-instruct.json",
+      "sha256": "8b0405f747376e039f76fc31a28f6f08cc427f14e1a839266fe7e308d54c8bcd"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/attn_entropy/trivia_qa_attn_entropy_qwen2.5-14b-instruct.json",
+      "sha256": "953a02b77725deb3aab8095079fc90ba2d27aa59d8e16ce6091fab01a71b5da2"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/max_prob/gsm8k_max_prob_llama-3.1-8b-instruct.json",
+      "sha256": "fe14fab3dfac304b8188cc30cff6f426b8f99865fbc34b09b997d70d010334eb"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/max_prob/gsm8k_max_prob_phi-3-mini-4k-instruct.json",
+      "sha256": "066504528383d3d8999c88fea7d76a9f63aca22f88c7c0619c2fa640f4fac846"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/max_prob/gsm8k_max_prob_qwen2.5-14b-instruct.json",
+      "sha256": "6948fb8b01871882b38e6d4d04670b34798f7856ebe998c5f3659b6cfd49a3bc"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/max_prob/sciq_max_prob_llama-3.1-8b-instruct.json",
+      "sha256": "f055153a98cfd80990252422506d329d0cb12c21507fb18f45c1ed7981b4026d"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/max_prob/sciq_max_prob_phi-3-mini-4k-instruct.json",
+      "sha256": "ac2d989c93ca5837955c45a9685b8cd5c937e8fc2d428bc7110055878d94abf1"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/max_prob/sciq_max_prob_qwen2.5-14b-instruct.json",
+      "sha256": "8624a69f7701399d8ca9c4bfbe3d1151db5bae5819292b0aa4e6cb26d562e2ae"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/max_prob/trivia_qa_max_prob_llama-3.1-8b-instruct.json",
+      "sha256": "a40eb3bd10b2d74e1f78efbd2346ae79a06132b353ce78427c7c64e7b12c0b1e"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/max_prob/trivia_qa_max_prob_phi-3-mini-4k-instruct.json",
+      "sha256": "7bc0aff6271d4f5cdb1216000d0194fa38b6d0fc02f9a6b395ede9430b0869b0"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/max_prob/trivia_qa_max_prob_qwen2.5-14b-instruct.json",
+      "sha256": "27144ca0561b4d54d00630cfb3ba81345700818c74c512125b17ed1b62323d86"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/mink_entropy/gsm8k_mink_entropy_llama-3.1-8b-instruct.json",
+      "sha256": "87e6dec0e12e8c33bcdcfd5f81b738958c93c132100d2f942f827eb4a43dcdee"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/mink_entropy/gsm8k_mink_entropy_phi-3-mini-4k-instruct.json",
+      "sha256": "b394dd1a16adf71206ec23955278b0036b355cc33409e2b77c122817a5e03297"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/mink_entropy/gsm8k_mink_entropy_qwen2.5-14b-instruct.json",
+      "sha256": "262140f1613481c9ed4b2751ae2afe4945d41ea44fc08b079c105b5ee52637a4"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/mink_entropy/sciq_mink_entropy_llama-3.1-8b-instruct.json",
+      "sha256": "69a8e5ae4d6400a7274df5204caedd44a5c590431d8750bd04f6d9e920767958"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/mink_entropy/sciq_mink_entropy_phi-3-mini-4k-instruct.json",
+      "sha256": "a1a045007f659bd230a0ca9aaf1246d2697e02c9a2e351bc263436b09a91e0a2"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/mink_entropy/sciq_mink_entropy_qwen2.5-14b-instruct.json",
+      "sha256": "f0eadef6e02c01d78429cfede217e0d64455c5abb5714c9e3b249b33914aba86"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/mink_entropy/trivia_qa_mink_entropy_llama-3.1-8b-instruct.json",
+      "sha256": "1a757b65d51fee4e69b5732eee290d26157d8605f30b3c009a02bea87e24b7a4"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/mink_entropy/trivia_qa_mink_entropy_phi-3-mini-4k-instruct.json",
+      "sha256": "1d24e34adf96574079c1797b9a55cb7ff6e1a3308154d2a25bb1ded664960c1c"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/mink_entropy/trivia_qa_mink_entropy_qwen2.5-14b-instruct.json",
+      "sha256": "bbefdff1dfae341666b541e8a1e199fb4e936b83d30ad17ff0d73d12689451f1"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/pd_entropy/gsm8k_pd_entropy_llama-3.1-8b-instruct.json",
+      "sha256": "544463c6430d04f5acd18bca6a4988ca185edca10820c88a192e2b7998808536"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/pd_entropy/gsm8k_pd_entropy_phi-3-mini-4k-instruct.json",
+      "sha256": "f7fb03718630811c73e064c0b2aa29be5a351d53c88e8988773e6388685c465a"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/pd_entropy/gsm8k_pd_entropy_qwen2.5-14b-instruct.json",
+      "sha256": "4d86c932d9411a7f995e7983d4614858aec3d77f17125bf2d8b5e6a4377f8f51"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/pd_entropy/sciq_pd_entropy_llama-3.1-8b-instruct.json",
+      "sha256": "396bf70e3098774989a726121a7efbd82250155fcb54e109f16c62a8dc0182a6"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/pd_entropy/sciq_pd_entropy_phi-3-mini-4k-instruct.json",
+      "sha256": "177aba49014d089422cd5c45623a458ec37694f3945108bca7aff3264873cd98"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/pd_entropy/sciq_pd_entropy_qwen2.5-14b-instruct.json",
+      "sha256": "7c02e41044625bf6d991b91408b2428a21fcbb58333b591144a90b2b8f1c1315"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/pd_entropy/trivia_qa_pd_entropy_llama-3.1-8b-instruct.json",
+      "sha256": "f5b1eac3fbeb655735b6418df035f97fe166b399317af8b0160609fe52d1ca6f"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/pd_entropy/trivia_qa_pd_entropy_phi-3-mini-4k-instruct.json",
+      "sha256": "d0d205b2828688a22c2bdeacc243252eb652641407fdf61905ef43a6d26789bd"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/pd_entropy/trivia_qa_pd_entropy_qwen2.5-14b-instruct.json",
+      "sha256": "d2d5bffbc639b5b9b9b73e7dd8544da45e29f0539c2f9641e294627898a023ca"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/ppl/gsm8k_ppl_llama-3.1-8b-instruct.json",
+      "sha256": "0079166f5dc128e528c51489c74c050e1879ce865e8a2f82b6be1c88b3d20f61"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/ppl/gsm8k_ppl_phi-3-mini-4k-instruct.json",
+      "sha256": "7cf4764ca01bb05edc0d844665c87e48effa2e6f4008051b7865247d5a0b659f"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/ppl/gsm8k_ppl_qwen2.5-14b-instruct.json",
+      "sha256": "756b618b4af75968b414d75af33f4fd393b70a1b032ceef99029dcd97b0e4422"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/ppl/sciq_ppl_llama-3.1-8b-instruct.json",
+      "sha256": "68a541a66365fa8c9133c1a5d8c8752656bba0805dcfd5470c50797603ab9eb3"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/ppl/sciq_ppl_phi-3-mini-4k-instruct.json",
+      "sha256": "adf07c1f3c1e88111c45cf5580968c64e370aad03b1fd8fc1ca15231f46d2b6d"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/ppl/sciq_ppl_qwen2.5-14b-instruct.json",
+      "sha256": "d5b3b438fac860840226d5a104e503134c614ea37d1326094632a347cbedb048"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/ppl/trivia_qa_ppl_llama-3.1-8b-instruct.json",
+      "sha256": "a0b2cf7ae687600ae42c104df1bbc86dba6de7d8cefa134b24154dcf06142875"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/ppl/trivia_qa_ppl_phi-3-mini-4k-instruct.json",
+      "sha256": "6e707431d569a4a402f3e4fe31e71c943e3d4dcaa63096fda7ecf102dd694a9f"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/ppl/trivia_qa_ppl_qwen2.5-14b-instruct.json",
+      "sha256": "0448efd9913856fd67377505c086252a1c3723e2efbbaa1536204f8837339b21"
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/rag_data/rag_trivia_qa_phi-3-mini-4k-instruct.json",
+      "sha256": "4629ac3ef1647bd70fa1be2b36437d406f28d6c8f8f113b525c0a14400269519"
+    }
+  ],
+  "limitation": "Operational text duplicate control, not a guarantee of semantic independence or absence from pretraining."
+}

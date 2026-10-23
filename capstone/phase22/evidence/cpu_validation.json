@@ -1,0 +1,23 @@
+{
+  "status": "CPU_APPROVED_DEBUG32_VALIDATION_PASS",
+  "checks": {
+    "strict_official_normalization_alias_match_no_substring": true,
+    "frozen_fresh_debug32_identity": true,
+    "all_32_pinned_tokenizer_prompt_plans_and_two_examples": true,
+    "random_tiny_cpu_readout_exact_parity_with_unmodified_authors_ic": true,
+    "independent_saved_tensor_score_token_and_rms_audit_rejects_altered_ic": true,
+    "tiny_cpu_greedy_generate_api_prefix_and_continuation_boundary": true,
+    "known_auc_ties_single_class_and_paired_bootstrap": true,
+    "complete_record_detection_and_corrupt_checkpoint_rejection": true,
+    "gpu_execution_requires_explicit_cli_switch": true,
+    "approved_primary_supplementary_independent_LCS_token_F1_and_strict_threshold": true,
+    "original_IC_capture_and_prompt_functions_reused_without_modification": true,
+    "exact_near_duplicate_retrieval_boundaries_short_strings_and_transitive_graph": true,
+    "train_capacity_and_new_debug32_bound_to_same_exposure_graph_and_no_reservation": true,
+    "portable_RMS_reference_corruption_rejection_complete_checkpoint_no_model_load_and_identity_gate": true,
+    "source_provenance_copies_and_checksums": true
+  },
+  "pretrained_triviaqa_inference_executed": false,
+  "extension_G_implemented": false,
+  "untested": "The new pretrained debug32 job is not established by CPU tests."
+}
