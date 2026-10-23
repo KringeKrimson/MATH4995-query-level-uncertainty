@@ -29,6 +29,11 @@ def read_rows(path):
         yield from (json.loads(line) for line in stream if line.strip())
 
 
+def verify_inventory(actual, expected):
+    if actual != expected:
+        raise ValueError('Historical exposure inventory missing, added or changed; preserve and investigate')
+
+
 def main():
     from rouge_score.rouge_scorer import RougeScorer
     import pyarrow.parquet as pq
@@ -93,6 +98,12 @@ def main():
     paths = sorted(set(list((evidence/'hf/label').glob('*.json')) +
                        list((evidence/'hf-compact').glob('*.jsonl.gz')) +
                        list((ROOT/'eval_ql_uncertainty').rglob('*.json'))))
+    # This phase's checked-in receipt freezes the complete available inventory.
+    # A missing redundant file must not silently weaken the exclusion claim.
+    frozen = json.loads((Path(__file__).parent/'evidence/cpu_validation.json').read_text())
+    expected_inventory = {r['path']:r['sha256'] for r in frozen['author_source_inventory']}
+    actual_inventory = {str(path.relative_to(ROOT.parent)):digest(path) for path in paths}
+    verify_inventory(actual_inventory, expected_inventory)
     author_keys, trivia_keys, inventory = set(), set(), []
     for path in paths:
         keys = set(); count = 0

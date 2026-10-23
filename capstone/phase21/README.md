@@ -14,7 +14,7 @@ Key findings: four evaluator disagreements concern three sufficient entity answe
 
 Recommended decisions: primary reconstructed canonical ROUGE-L F1 >0.3 plus fixed supplementary evaluators; unchanged prompts with a 128-token generation cap for new runs; prospective train-source reservation after all debugging and author exclusions. The October 14 R0–R3 definitions, 500/500/2,000 split, shared states/labels and unchanged final returned state remain intact. The next proposed GPU milestone is **32 fresh debugging questions**, roughly **5–10 minutes on one T4** (allow 15), and requires separate authorization. No test set has been selected or examined.
 
-To reproduce the CPU-only evidence, use the existing environment with `rouge-score==0.1.2`, `pyarrow==19.0.1` and the cached pinned tokenizer. Historical author downloads in the parent `.audit/evidence`, repository author records and the downloaded pilot directory are required. Missing inputs cause failure; the script does not fetch substitutes.
+To reproduce the CPU-only evidence, use the existing environment with `rouge-score==0.1.2`, `pyarrow==19.0.1` and the cached pinned tokenizer. Historical author downloads in the parent `.audit/evidence`, repository author records and the downloaded pilot directory are required. The frozen 64-file exposure inventory rejects missing, added or changed historical evidence; the script does not fetch substitutes.
 
 ```bash
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 .venv/bin/python \

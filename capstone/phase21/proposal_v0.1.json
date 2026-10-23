@@ -127,7 +127,8 @@
       "rouge_score.tokenizers": "2b7b9dae505ce8739064ba8e4791b871b13aa1f65bc54e25692f1a9ba8600508",
       "rouge_score.tokenize": "dc91cea8f09507f744549160c458031d0956e35fa230c80d01f990eba20a7403",
       "rouge_score.scoring": "b3fc153499e484665294ddbaeb876452b40a8fa2120e824b804928c96e3f2c1a"
-    }
+    },
+    "supplementary_token_f1_definition": "max over canonical+original+normalized official aliases; existing TriviaQA normalization; multiset token overlap C; 0 if C=0, else 2*C/(prediction token count + reference token count); continuous only"
   },
   "confidence": {
     "assessment_policy": "REFERENCE_POSITION_RECONSTRUCTION_WITH_TWO_EXAMPLES",
