@@ -1,0 +1,441 @@
+{
+  "status": "PHASE21_CPU_EVIDENCE_PASS_PROTOCOL_NOT_APPROVED",
+  "date_hong_kong": "2026-10-24",
+  "gpu_inference_executed": false,
+  "extension_G_implemented": false,
+  "future_cohort_selected": false,
+  "frozen_pilot_file_count": 84,
+  "frozen_pilot_unchanged": true,
+  "frozen_pilot_tree_sha256": "21f0b44934d2f0485d4cded457ff921ded6f22f070774d7c331b1f99473665df",
+  "raw_archive_sha256": "7857ca4ccd315682730b62154000471cddba643d03606c8782c25aa60c172d61",
+  "pilot_questions": 20,
+  "all_twenty_existing_automatic_labels_and_rouge_scores_reproduced": true,
+  "generation": {
+    "cap_hits": 2,
+    "cap_fraction": 0.1,
+    "token_total_including_stop_if_present": 291,
+    "median_tokens": 6.0,
+    "maximum_tokens": 64,
+    "noncapped_mean_tokens": 9.055555555555555
+  },
+  "synthetic_lexical_counterexamples": {
+    "correct_year_not_in_single_range_reference": 0.0,
+    "negation_still_passes_lexical_threshold": 0.6666666666666666,
+    "wrong_death_year_still_passes_threshold": 0.5
+  },
+  "tokenizer_only_audit": {
+    "all_20_prompt_plans_identical_to_frozen_pilot": true,
+    "assessment_token_range": [
+      97,
+      146
+    ],
+    "maximum_answer_input_tokens": 135,
+    "all_20_answer_inputs_fit_proposed_128_token_budget": true,
+    "future_source_context_fit_verified": false,
+    "tokenizer_config_sha256": "32f66c2bab499baaa8341819ad9a13342f957501ce1e989bcb90853a01336cc0"
+  },
+  "exposure": {
+    "source_validation_rows": 11313,
+    "unique_validation_question_hashes": 11310,
+    "all_author_unique_question_hashes": 24901,
+    "trivia_author_unique_question_hashes": 9952,
+    "trivia_author_plus_pilot_remaining_upper_bound": 1355,
+    "remaining_after_all_local_exact_exclusions_before_near_dedup": 1355,
+    "pilot_overlap_with_trivia_author_hashes": 16,
+    "all_exclusion_hash_count": 24909,
+    "all_exclusion_set_sha256": "3b6da3f3a9aaac7a1d30869c9d134f1e1a70b6b14ef1b605c45b26eaeeeaf760",
+    "candidate_labels_or_scores_inspected": false,
+    "near_duplicate_filter_executed": false
+  },
+  "author_source_inventory": [
+    {
+      "path": ".audit/evidence/hf/label/updated_gsm8k_llama-3.1-8b-instruct.json",
+      "sha256": "49b987ac428641b7da0e0e4f98fcfdcdae9b3b55ccbe21986ea5c525dcb162dd",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": ".audit/evidence/hf/label/updated_gsm8k_phi-3-mini-4k-instruct.json",
+      "sha256": "6cbb69447b5369b3ebdcdee341a1526d183e73cf85eabe26d5fd2162c63018b7",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": ".audit/evidence/hf/label/updated_gsm8k_qwen2.5-14b-instruct.json",
+      "sha256": "96b3d5a148b86a2012eb5f9c8f2d3816bd11f9edab8effa5481981128e000742",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": ".audit/evidence/hf/label/updated_sciq_llama-3.1-8b-instruct.json",
+      "sha256": "684a2897600a6c65bba6b921757a15e35d436f8c7ca0f1a02a111535ca88a6c6",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": ".audit/evidence/hf/label/updated_sciq_phi-3-mini-4k-instruct.json",
+      "sha256": "3ceaf2db8e8740b30a876479d7bbe6e38935d142ef6f0eeadcc527b63541a3ee",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": ".audit/evidence/hf/label/updated_sciq_qwen2.5-14b-instruct.json",
+      "sha256": "39edd1f94830e570fafad44a3fcae251a5822a6d3d475f41e79cf3a2e3ac576c",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": ".audit/evidence/hf/label/updated_trivia_qa_llama-3.1-8b-instruct.json",
+      "sha256": "99ae794fe4c9f4580e612737742353188eafda09969c3d931e425089d59c2413",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": ".audit/evidence/hf/label/updated_trivia_qa_phi-3-mini-4k-instruct.json",
+      "sha256": "e479765e6c34d2d4bf4ed6dc51aff6ea23f32f7bdf2aabb0941dac67f9b1b5f7",
+      "rows": 11000,
+      "unique_question_hashes": 9952
+    },
+    {
+      "path": ".audit/evidence/hf/label/updated_trivia_qa_qwen2.5-14b-instruct.json",
+      "sha256": "24e01676d8ea6e7c31f3e9e4e92159993f8e9cff9ee0f39d75827ebd79e140d1",
+      "rows": 11000,
+      "unique_question_hashes": 9952
+    },
+    {
+      "path": ".audit/evidence/hf-compact/gsm8k_layer_p_yes_llama-3.1-8b-instruct.jsonl.gz",
+      "sha256": "f96825a3d3bc76dba6b480a5e8d98c8bc673ddd752f374fef9b72cdede469410",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": ".audit/evidence/hf-compact/gsm8k_layer_p_yes_phi-3-mini-4k-instruct.jsonl.gz",
+      "sha256": "2c2767374179de81ea924f4bddeb678fa7e24ba7765faede43588053b4ad1e2a",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": ".audit/evidence/hf-compact/gsm8k_layer_p_yes_qwen2.5-14b-instruct.jsonl.gz",
+      "sha256": "e4b925f7acf8524334fdaf222833ff05571739149aa1b9837c32846c43d43b0c",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": ".audit/evidence/hf-compact/sciq_layer_p_yes_llama-3.1-8b-instruct.jsonl.gz",
+      "sha256": "3ec8f6f2577944aff2fe567d55370871c2fd245e0fdbf953f61068750477bf63",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": ".audit/evidence/hf-compact/sciq_layer_p_yes_phi-3-mini-4k-instruct.jsonl.gz",
+      "sha256": "f1ba6fb22fda59bcca551761b06b0115dea5cc1cb021a6aec9fe29541b25e982",
+      "rows": 1250,
+      "unique_question_hashes": 1249
+    },
+    {
+      "path": ".audit/evidence/hf-compact/sciq_layer_p_yes_qwen2.5-14b-instruct.jsonl.gz",
+      "sha256": "847765107225b7e4a10155618a50891097b04a7805ba7d85b05b4b95a421230d",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": ".audit/evidence/hf-compact/trivia_qa_layer_p_yes_llama-3.1-8b-instruct.jsonl.gz",
+      "sha256": "05b2a0f6ab00b6b9e11a8055932a004c68bdb5c896dcda69750d9d3c84a6215d",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": ".audit/evidence/hf-compact/trivia_qa_layer_p_yes_phi-3-mini-4k-instruct.jsonl.gz",
+      "sha256": "5391e142ae681c2944605ffff3d10030b890c75c6d299c88b5415e56c73f8605",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": ".audit/evidence/hf-compact/trivia_qa_layer_p_yes_qwen2.5-14b-instruct.jsonl.gz",
+      "sha256": "afb8d0c30a3d70a11bb5d3be4f612842d417c2ddf998cfa9daf05b53bdca66ff",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/attn_entropy/gsm8k_attn_entropy_llama-3.1-8b-instruct.json",
+      "sha256": "f35b0c6c087a950fe1582737fc58d0a64c5897dc3c5b4ac7aa9387c260cead30",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/attn_entropy/gsm8k_attn_entropy_phi-3-mini-4k-instruct.json",
+      "sha256": "2ea9a8b626474635bd6a5d97492c21dab175dd5b98dd1414ad2bbe0509f20954",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/attn_entropy/gsm8k_attn_entropy_qwen2.5-14b-instruct.json",
+      "sha256": "76db2bb48d6f0576b0eb1d91ee70d88299410e0c23d0a95bfe88c3f1f1634530",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/attn_entropy/sciq_attn_entropy_llama-3.1-8b-instruct.json",
+      "sha256": "25ef9c19e4dbac4ac251b5b5ba0aafc82fc4028fe73ed724b15f325c65905bf1",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/attn_entropy/sciq_attn_entropy_phi-3-mini-4k-instruct.json",
+      "sha256": "2d3847c31984b92d0d47dcf000c8e5f3abf2a5ff9c57a43c7ff2cb13bb5b228f",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/attn_entropy/sciq_attn_entropy_qwen2.5-14b-instruct.json",
+      "sha256": "7ff1bfb447beface5114e25d0c765e47d731536d183aca006eb67f49a3320b39",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/attn_entropy/trivia_qa_attn_entropy_llama-3.1-8b-instruct.json",
+      "sha256": "e1c05d0280821bd9a1d1eb086507adba53b1221b5848fcb6c158da8aeb89bb9b",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/attn_entropy/trivia_qa_attn_entropy_phi-3-mini-4k-instruct.json",
+      "sha256": "8b0405f747376e039f76fc31a28f6f08cc427f14e1a839266fe7e308d54c8bcd",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/attn_entropy/trivia_qa_attn_entropy_qwen2.5-14b-instruct.json",
+      "sha256": "953a02b77725deb3aab8095079fc90ba2d27aa59d8e16ce6091fab01a71b5da2",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/max_prob/gsm8k_max_prob_llama-3.1-8b-instruct.json",
+      "sha256": "fe14fab3dfac304b8188cc30cff6f426b8f99865fbc34b09b997d70d010334eb",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/max_prob/gsm8k_max_prob_phi-3-mini-4k-instruct.json",
+      "sha256": "066504528383d3d8999c88fea7d76a9f63aca22f88c7c0619c2fa640f4fac846",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/max_prob/gsm8k_max_prob_qwen2.5-14b-instruct.json",
+      "sha256": "6948fb8b01871882b38e6d4d04670b34798f7856ebe998c5f3659b6cfd49a3bc",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/max_prob/sciq_max_prob_llama-3.1-8b-instruct.json",
+      "sha256": "f055153a98cfd80990252422506d329d0cb12c21507fb18f45c1ed7981b4026d",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/max_prob/sciq_max_prob_phi-3-mini-4k-instruct.json",
+      "sha256": "ac2d989c93ca5837955c45a9685b8cd5c937e8fc2d428bc7110055878d94abf1",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/max_prob/sciq_max_prob_qwen2.5-14b-instruct.json",
+      "sha256": "8624a69f7701399d8ca9c4bfbe3d1151db5bae5819292b0aa4e6cb26d562e2ae",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/max_prob/trivia_qa_max_prob_llama-3.1-8b-instruct.json",
+      "sha256": "a40eb3bd10b2d74e1f78efbd2346ae79a06132b353ce78427c7c64e7b12c0b1e",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/max_prob/trivia_qa_max_prob_phi-3-mini-4k-instruct.json",
+      "sha256": "7bc0aff6271d4f5cdb1216000d0194fa38b6d0fc02f9a6b395ede9430b0869b0",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/max_prob/trivia_qa_max_prob_qwen2.5-14b-instruct.json",
+      "sha256": "27144ca0561b4d54d00630cfb3ba81345700818c74c512125b17ed1b62323d86",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/mink_entropy/gsm8k_mink_entropy_llama-3.1-8b-instruct.json",
+      "sha256": "87e6dec0e12e8c33bcdcfd5f81b738958c93c132100d2f942f827eb4a43dcdee",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/mink_entropy/gsm8k_mink_entropy_phi-3-mini-4k-instruct.json",
+      "sha256": "b394dd1a16adf71206ec23955278b0036b355cc33409e2b77c122817a5e03297",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/mink_entropy/gsm8k_mink_entropy_qwen2.5-14b-instruct.json",
+      "sha256": "262140f1613481c9ed4b2751ae2afe4945d41ea44fc08b079c105b5ee52637a4",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/mink_entropy/sciq_mink_entropy_llama-3.1-8b-instruct.json",
+      "sha256": "69a8e5ae4d6400a7274df5204caedd44a5c590431d8750bd04f6d9e920767958",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/mink_entropy/sciq_mink_entropy_phi-3-mini-4k-instruct.json",
+      "sha256": "a1a045007f659bd230a0ca9aaf1246d2697e02c9a2e351bc263436b09a91e0a2",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/mink_entropy/sciq_mink_entropy_qwen2.5-14b-instruct.json",
+      "sha256": "f0eadef6e02c01d78429cfede217e0d64455c5abb5714c9e3b249b33914aba86",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/mink_entropy/trivia_qa_mink_entropy_llama-3.1-8b-instruct.json",
+      "sha256": "1a757b65d51fee4e69b5732eee290d26157d8605f30b3c009a02bea87e24b7a4",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/mink_entropy/trivia_qa_mink_entropy_phi-3-mini-4k-instruct.json",
+      "sha256": "1d24e34adf96574079c1797b9a55cb7ff6e1a3308154d2a25bb1ded664960c1c",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/mink_entropy/trivia_qa_mink_entropy_qwen2.5-14b-instruct.json",
+      "sha256": "bbefdff1dfae341666b541e8a1e199fb4e936b83d30ad17ff0d73d12689451f1",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/pd_entropy/gsm8k_pd_entropy_llama-3.1-8b-instruct.json",
+      "sha256": "544463c6430d04f5acd18bca6a4988ca185edca10820c88a192e2b7998808536",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/pd_entropy/gsm8k_pd_entropy_phi-3-mini-4k-instruct.json",
+      "sha256": "f7fb03718630811c73e064c0b2aa29be5a351d53c88e8988773e6388685c465a",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/pd_entropy/gsm8k_pd_entropy_qwen2.5-14b-instruct.json",
+      "sha256": "4d86c932d9411a7f995e7983d4614858aec3d77f17125bf2d8b5e6a4377f8f51",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/pd_entropy/sciq_pd_entropy_llama-3.1-8b-instruct.json",
+      "sha256": "396bf70e3098774989a726121a7efbd82250155fcb54e109f16c62a8dc0182a6",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/pd_entropy/sciq_pd_entropy_phi-3-mini-4k-instruct.json",
+      "sha256": "177aba49014d089422cd5c45623a458ec37694f3945108bca7aff3264873cd98",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/pd_entropy/sciq_pd_entropy_qwen2.5-14b-instruct.json",
+      "sha256": "7c02e41044625bf6d991b91408b2428a21fcbb58333b591144a90b2b8f1c1315",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/pd_entropy/trivia_qa_pd_entropy_llama-3.1-8b-instruct.json",
+      "sha256": "f5b1eac3fbeb655735b6418df035f97fe166b399317af8b0160609fe52d1ca6f",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/pd_entropy/trivia_qa_pd_entropy_phi-3-mini-4k-instruct.json",
+      "sha256": "d0d205b2828688a22c2bdeacc243252eb652641407fdf61905ef43a6d26789bd",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/pd_entropy/trivia_qa_pd_entropy_qwen2.5-14b-instruct.json",
+      "sha256": "d2d5bffbc639b5b9b9b73e7dd8544da45e29f0539c2f9641e294627898a023ca",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/ppl/gsm8k_ppl_llama-3.1-8b-instruct.json",
+      "sha256": "0079166f5dc128e528c51489c74c050e1879ce865e8a2f82b6be1c88b3d20f61",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/ppl/gsm8k_ppl_phi-3-mini-4k-instruct.json",
+      "sha256": "7cf4764ca01bb05edc0d844665c87e48effa2e6f4008051b7865247d5a0b659f",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/ppl/gsm8k_ppl_qwen2.5-14b-instruct.json",
+      "sha256": "756b618b4af75968b414d75af33f4fd393b70a1b032ceef99029dcd97b0e4422",
+      "rows": 5000,
+      "unique_question_hashes": 5000
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/ppl/sciq_ppl_llama-3.1-8b-instruct.json",
+      "sha256": "68a541a66365fa8c9133c1a5d8c8752656bba0805dcfd5470c50797603ab9eb3",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/ppl/sciq_ppl_phi-3-mini-4k-instruct.json",
+      "sha256": "adf07c1f3c1e88111c45cf5580968c64e370aad03b1fd8fc1ca15231f46d2b6d",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/ppl/sciq_ppl_qwen2.5-14b-instruct.json",
+      "sha256": "d5b3b438fac860840226d5a104e503134c614ea37d1326094632a347cbedb048",
+      "rows": 10000,
+      "unique_question_hashes": 9949
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/ppl/trivia_qa_ppl_llama-3.1-8b-instruct.json",
+      "sha256": "a0b2cf7ae687600ae42c104df1bbc86dba6de7d8cefa134b24154dcf06142875",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/ppl/trivia_qa_ppl_phi-3-mini-4k-instruct.json",
+      "sha256": "6e707431d569a4a402f3e4fe31e71c943e3d4dcaa63096fda7ecf102dd694a9f",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/baseline_data/ppl/trivia_qa_ppl_qwen2.5-14b-instruct.json",
+      "sha256": "0448efd9913856fd67377505c086252a1c3723e2efbbaa1536204f8837339b21",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    },
+    {
+      "path": "query_level_uncertainty/eval_ql_uncertainty/rag_data/rag_trivia_qa_phi-3-mini-4k-instruct.json",
+      "sha256": "4629ac3ef1647bd70fa1be2b36437d406f28d6c8f8f113b525c0a14400269519",
+      "rows": 10000,
+      "unique_question_hashes": 9951
+    }
+  ],
+  "package_versions": {
+    "rouge-score": "0.1.2",
+    "pyarrow": "19.0.1"
+  },
+  "limitation": "Counts establish validation-split infeasibility, not clean train eligibility or complete semantic deduplication."
+}

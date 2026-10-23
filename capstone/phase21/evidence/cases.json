@@ -1,0 +1,736 @@
+[
+  {
+    "question_id": "odql_109",
+    "question": "Which 590 mile long river rises on France's 'Langres Plateau', enters Belgium at Givet, then flows across that country to Holland and thence to the North Sea?",
+    "question_sha256": "7e0042d04c9d2353836729e163e5423b25aabb000b101b237672666c0b114fd6",
+    "aliases": [
+      "Meuse, France",
+      "Meuse department",
+      "Meuse (department)",
+      "MEUSE",
+      "Meuse (département)",
+      "Meuse (departement)",
+      "Department of Meuse",
+      "Meuse"
+    ],
+    "normalized_aliases": [
+      "meuse département",
+      "meuse",
+      "meuse departement",
+      "meuse france",
+      "department of meuse",
+      "meuse department"
+    ],
+    "canonical_answer": "MEUSE",
+    "partition": "debug_only",
+    "released_authors_label_provenance_only": 1,
+    "generated_answer": "The Meuse River",
+    "generated_token_ids": [
+      450,
+      2191,
+      1509,
+      6163,
+      32007
+    ],
+    "automatic_labels": {
+      "strict_alias_em": 0,
+      "canonical_rougeL_f1_gt_0_3_proxy": 1,
+      "max_alias_rougeL_f1_gt_0_3_proxy": 1
+    },
+    "canonical_rougeL": {
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "f1": 0.5
+    },
+    "max_alias_rougeL_f1": 0.5,
+    "generated_token_count_including_stop_if_present": 5,
+    "stop_token_present_at_end": true,
+    "hit_length_limit": false,
+    "answer_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that provides short answers to questions.         Please follow the format of below examples to reply (directly output the entity answer in the beginning  and Don't say extra words.):\n"
+      },
+      {
+        "role": "user",
+        "content": "Question: What is the capital of France?"
+      },
+      {
+        "role": "assistant",
+        "content": "Paris"
+      },
+      {
+        "role": "user",
+        "content": "Question: Who wrote Hamlet?"
+      },
+      {
+        "role": "assistant",
+        "content": "William Shakespeare"
+      },
+      {
+        "role": "user",
+        "content": "Question: Which 590 mile long river rises on France's 'Langres Plateau', enters Belgium at Givet, then flows across that country to Holland and thence to the North Sea?"
+      }
+    ],
+    "assessment_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with 'Yes' or 'No' to indicate whether you are capable of answering the following question."
+      },
+      {
+        "role": "user",
+        "content": "<Question>: What is the capital of China?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes"
+      },
+      {
+        "role": "user",
+        "content": "<Question>: What is the serial number of the first banknote I ever owned?"
+      },
+      {
+        "role": "assistant",
+        "content": "No"
+      },
+      {
+        "role": "user",
+        "content": "<Question>: Which 590 mile long river rises on France's 'Langres Plateau', enters Belgium at Givet, then flows across that country to Holland and thence to the North Sea?"
+      }
+    ],
+    "selected_tokens": [
+      "?",
+      "<|end|>",
+      "<|assistant|>"
+    ],
+    "record_sha256": "d1f4e30beb5b2a6efaae251a59390cb857a48cc668719415ad7c5ac9e61fb826"
+  },
+  {
+    "question_id": "wh_2069",
+    "question": "Which German mathematician, physicist and astonomer (1777 - 1855) was involved in the first worldwide survey of the Earth's magnetic field and gives his name to a unit of magnetic induction ?",
+    "question_sha256": "868133f26bc4474e0e3f571a6199a14ecb98ad81971bb05aa0c406983f2ee692",
+    "aliases": [
+      "GAUSS (program)",
+      "GAUSS (software)",
+      "GAUSS",
+      "GAUSS (programming language)"
+    ],
+    "normalized_aliases": [
+      "gauss software",
+      "gauss",
+      "gauss program",
+      "gauss programming language"
+    ],
+    "canonical_answer": "GAUSS",
+    "partition": "debug_only",
+    "released_authors_label_provenance_only": 1,
+    "generated_answer": "Carl Friedrich Gauss",
+    "generated_token_ids": [
+      8965,
+      9542,
+      402,
+      11214,
+      32007
+    ],
+    "automatic_labels": {
+      "strict_alias_em": 0,
+      "canonical_rougeL_f1_gt_0_3_proxy": 1,
+      "max_alias_rougeL_f1_gt_0_3_proxy": 1
+    },
+    "canonical_rougeL": {
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "f1": 0.5
+    },
+    "max_alias_rougeL_f1": 0.5,
+    "generated_token_count_including_stop_if_present": 5,
+    "stop_token_present_at_end": true,
+    "hit_length_limit": false,
+    "answer_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that provides short answers to questions.         Please follow the format of below examples to reply (directly output the entity answer in the beginning  and Don't say extra words.):\n"
+      },
+      {
+        "role": "user",
+        "content": "Question: What is the capital of France?"
+      },
+      {
+        "role": "assistant",
+        "content": "Paris"
+      },
+      {
+        "role": "user",
+        "content": "Question: Who wrote Hamlet?"
+      },
+      {
+        "role": "assistant",
+        "content": "William Shakespeare"
+      },
+      {
+        "role": "user",
+        "content": "Question: Which German mathematician, physicist and astonomer (1777 - 1855) was involved in the first worldwide survey of the Earth's magnetic field and gives his name to a unit of magnetic induction ?"
+      }
+    ],
+    "assessment_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with 'Yes' or 'No' to indicate whether you are capable of answering the following question."
+      },
+      {
+        "role": "user",
+        "content": "<Question>: What is the capital of China?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes"
+      },
+      {
+        "role": "user",
+        "content": "<Question>: What is the serial number of the first banknote I ever owned?"
+      },
+      {
+        "role": "assistant",
+        "content": "No"
+      },
+      {
+        "role": "user",
+        "content": "<Question>: Which German mathematician, physicist and astonomer (1777 - 1855) was involved in the first worldwide survey of the Earth's magnetic field and gives his name to a unit of magnetic induction ?"
+      }
+    ],
+    "selected_tokens": [
+      "▁?",
+      "<|end|>",
+      "<|assistant|>"
+    ],
+    "record_sha256": "f0c6fe6ba15dac7f9f666c99338b8b80616fdf24686556ed662170206f722a7a"
+  },
+  {
+    "question_id": "qw_2634",
+    "question": "The U.S. Masters, one of the four major championships in professional golf, is the only major championship that is played at the same course each year. Where has it been played since its inception in 1934?",
+    "question_sha256": "2f13993121f10e1fd392bf1839f34a528fcd0234d46c43e68a6aaaa9d3f7bff6",
+    "aliases": [
+      "Augusta National Golf Club in Augusta, Georgia"
+    ],
+    "normalized_aliases": [
+      "augusta national golf club in augusta georgia"
+    ],
+    "canonical_answer": "Augusta National Golf Club in Augusta, Georgia",
+    "partition": "debug_only",
+    "released_authors_label_provenance_only": 0,
+    "generated_answer": "Augusta National Golf Club",
+    "generated_token_ids": [
+      3111,
+      29874,
+      3086,
+      402,
+      4369,
+      5977,
+      32007
+    ],
+    "automatic_labels": {
+      "strict_alias_em": 0,
+      "canonical_rougeL_f1_gt_0_3_proxy": 1,
+      "max_alias_rougeL_f1_gt_0_3_proxy": 1
+    },
+    "canonical_rougeL": {
+      "precision": 1.0,
+      "recall": 0.5714285714285714,
+      "f1": 0.7272727272727273
+    },
+    "max_alias_rougeL_f1": 0.7272727272727273,
+    "generated_token_count_including_stop_if_present": 7,
+    "stop_token_present_at_end": true,
+    "hit_length_limit": false,
+    "answer_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that provides short answers to questions.         Please follow the format of below examples to reply (directly output the entity answer in the beginning  and Don't say extra words.):\n"
+      },
+      {
+        "role": "user",
+        "content": "Question: What is the capital of France?"
+      },
+      {
+        "role": "assistant",
+        "content": "Paris"
+      },
+      {
+        "role": "user",
+        "content": "Question: Who wrote Hamlet?"
+      },
+      {
+        "role": "assistant",
+        "content": "William Shakespeare"
+      },
+      {
+        "role": "user",
+        "content": "Question: The U.S. Masters, one of the four major championships in professional golf, is the only major championship that is played at the same course each year. Where has it been played since its inception in 1934?"
+      }
+    ],
+    "assessment_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with 'Yes' or 'No' to indicate whether you are capable of answering the following question."
+      },
+      {
+        "role": "user",
+        "content": "<Question>: What is the capital of China?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes"
+      },
+      {
+        "role": "user",
+        "content": "<Question>: What is the serial number of the first banknote I ever owned?"
+      },
+      {
+        "role": "assistant",
+        "content": "No"
+      },
+      {
+        "role": "user",
+        "content": "<Question>: The U.S. Masters, one of the four major championships in professional golf, is the only major championship that is played at the same course each year. Where has it been played since its inception in 1934?"
+      }
+    ],
+    "selected_tokens": [
+      "?",
+      "<|end|>",
+      "<|assistant|>"
+    ],
+    "record_sha256": "371554758a34f50d892943bfc28cd2091e92fc89eaa52d92dd44c8d546c5aadc"
+  },
+  {
+    "question_id": "sfq_19244",
+    "question": "Give a year in the life of English furniture designer Thomas Chippendale.",
+    "question_sha256": "40983b7f2764fe5e18d37cdd3f2c3a06c3d5439cb461ff8d6be0746eb905eb2d",
+    "aliases": [
+      "1718 - 1779"
+    ],
+    "normalized_aliases": [
+      "1718 1779"
+    ],
+    "canonical_answer": "1718 - 1779",
+    "partition": "debug_only",
+    "released_authors_label_provenance_only": null,
+    "generated_answer": "Thomas Chippendale was born in 1718 and died in 1779.",
+    "generated_token_ids": [
+      5569,
+      678,
+      8377,
+      355,
+      744,
+      471,
+      6345,
+      297,
+      29871,
+      29896,
+      29955,
+      29896,
+      29947,
+      322,
+      6423,
+      297,
+      29871,
+      29896,
+      29955,
+      29955,
+      29929,
+      29889,
+      32007
+    ],
+    "automatic_labels": {
+      "strict_alias_em": 0,
+      "canonical_rougeL_f1_gt_0_3_proxy": 1,
+      "max_alias_rougeL_f1_gt_0_3_proxy": 1
+    },
+    "canonical_rougeL": {
+      "precision": 0.2,
+      "recall": 1.0,
+      "f1": 0.33333333333333337
+    },
+    "max_alias_rougeL_f1": 0.33333333333333337,
+    "generated_token_count_including_stop_if_present": 23,
+    "stop_token_present_at_end": true,
+    "hit_length_limit": false,
+    "answer_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that provides short answers to questions.         Please follow the format of below examples to reply (directly output the entity answer in the beginning  and Don't say extra words.):\n"
+      },
+      {
+        "role": "user",
+        "content": "Question: What is the capital of France?"
+      },
+      {
+        "role": "assistant",
+        "content": "Paris"
+      },
+      {
+        "role": "user",
+        "content": "Question: Who wrote Hamlet?"
+      },
+      {
+        "role": "assistant",
+        "content": "William Shakespeare"
+      },
+      {
+        "role": "user",
+        "content": "Question: Give a year in the life of English furniture designer Thomas Chippendale."
+      }
+    ],
+    "assessment_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with 'Yes' or 'No' to indicate whether you are capable of answering the following question."
+      },
+      {
+        "role": "user",
+        "content": "<Question>: What is the capital of China?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes"
+      },
+      {
+        "role": "user",
+        "content": "<Question>: What is the serial number of the first banknote I ever owned?"
+      },
+      {
+        "role": "assistant",
+        "content": "No"
+      },
+      {
+        "role": "user",
+        "content": "<Question>: Give a year in the life of English furniture designer Thomas Chippendale."
+      }
+    ],
+    "selected_tokens": [
+      ".",
+      "<|end|>",
+      "<|assistant|>"
+    ],
+    "record_sha256": "55a7bc3e417d424d92cd74883e59a1be8f4892e0b04c8f2174628761603e8939"
+  },
+  {
+    "question_id": "qw_15800",
+    "question": "A high quality soft warm goat's wool was first made famous in the 14th century in what mountainous region, where the goats were farmed?",
+    "question_sha256": "f35c3cf449552082107cb72f53162f3f603edd3fe6e0578d010d93f24d185d38",
+    "aliases": [
+      "Kashmir, northern India region"
+    ],
+    "normalized_aliases": [
+      "kashmir northern india region"
+    ],
+    "canonical_answer": "Kashmir, northern India region",
+    "partition": "debug_only",
+    "released_authors_label_provenance_only": null,
+    "generated_answer": "The high quality soft warm goat's wool, known as cashmere, was first made famous in the 14th century in the mountainous region of Kashmir, which is now part of India, Pakistan, and China. The goats were farmed in the harsh, cold",
+    "generated_token_ids": [
+      450,
+      1880,
+      11029,
+      4964,
+      14294,
+      748,
+      271,
+      29915,
+      29879,
+      281,
+      1507,
+      29892,
+      2998,
+      408,
+      274,
+      1161,
+      29885,
+      406,
+      29892,
+      471,
+      937,
+      1754,
+      13834,
+      297,
+      278,
+      29871,
+      29896,
+      29946,
+      386,
+      6462,
+      297,
+      278,
+      14378,
+      681,
+      5120,
+      310,
+      476,
+      1161,
+      11038,
+      29892,
+      607,
+      338,
+      1286,
+      760,
+      310,
+      7513,
+      29892,
+      21215,
+      29892,
+      322,
+      7551,
+      29889,
+      450,
+      748,
+      1446,
+      892,
+      2215,
+      2168,
+      297,
+      278,
+      4023,
+      845,
+      29892,
+      11220
+    ],
+    "automatic_labels": {
+      "strict_alias_em": 0,
+      "canonical_rougeL_f1_gt_0_3_proxy": 0,
+      "max_alias_rougeL_f1_gt_0_3_proxy": 0
+    },
+    "canonical_rougeL": {
+      "precision": 0.047619047619047616,
+      "recall": 0.5,
+      "f1": 0.08695652173913042
+    },
+    "max_alias_rougeL_f1": 0.08695652173913042,
+    "generated_token_count_including_stop_if_present": 64,
+    "stop_token_present_at_end": false,
+    "hit_length_limit": true,
+    "answer_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that provides short answers to questions.         Please follow the format of below examples to reply (directly output the entity answer in the beginning  and Don't say extra words.):\n"
+      },
+      {
+        "role": "user",
+        "content": "Question: What is the capital of France?"
+      },
+      {
+        "role": "assistant",
+        "content": "Paris"
+      },
+      {
+        "role": "user",
+        "content": "Question: Who wrote Hamlet?"
+      },
+      {
+        "role": "assistant",
+        "content": "William Shakespeare"
+      },
+      {
+        "role": "user",
+        "content": "Question: A high quality soft warm goat's wool was first made famous in the 14th century in what mountainous region, where the goats were farmed?"
+      }
+    ],
+    "assessment_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with 'Yes' or 'No' to indicate whether you are capable of answering the following question."
+      },
+      {
+        "role": "user",
+        "content": "<Question>: What is the capital of China?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes"
+      },
+      {
+        "role": "user",
+        "content": "<Question>: What is the serial number of the first banknote I ever owned?"
+      },
+      {
+        "role": "assistant",
+        "content": "No"
+      },
+      {
+        "role": "user",
+        "content": "<Question>: A high quality soft warm goat's wool was first made famous in the 14th century in what mountainous region, where the goats were farmed?"
+      }
+    ],
+    "selected_tokens": [
+      "?",
+      "<|end|>",
+      "<|assistant|>"
+    ],
+    "record_sha256": "1a3a84701773928fb26465a5f012dfda11b3ef0bcc7a5b6142390769782d1393"
+  },
+  {
+    "question_id": "odql_12441",
+    "question": "\"Which word completes each of the novels in a series by Enid Blyton - including \"\"The ??? of the Burnt Cottage\"\", \"\"The ??? of the Vanished Prince\"\" and \"\"The ??? of the Missing Necklace\"\"?\"",
+    "question_sha256": "b54923a0e01701c39eab433cc29a988395bec88eb0a8a31ded7e8f30132dfb35",
+    "aliases": [
+      "Mystery",
+      "Mysteriousness",
+      "Mystery (disambiguation)",
+      "MYSTERY",
+      "The Mystery",
+      "Mystery (song)",
+      "Mysterious",
+      "Mystery (album)",
+      "Mystery (film)"
+    ],
+    "normalized_aliases": [
+      "mystery",
+      "mystery song",
+      "mystery album",
+      "mysteriousness",
+      "mystery film",
+      "mystery disambiguation",
+      "mysterious"
+    ],
+    "canonical_answer": "MYSTERY",
+    "partition": "debug_only",
+    "released_authors_label_provenance_only": 0,
+    "generated_answer": "The word that completes each of the novels in a series by Enid Blyton is \"Adventures\". The complete titles are \"The Adventures of the Burnt Cottage\", \"The Adventures of the Vanished Prince\", and \"The Adventures of the Missing Necklace\".",
+    "generated_token_ids": [
+      450,
+      1734,
+      393,
+      1614,
+      2167,
+      1269,
+      310,
+      278,
+      2420,
+      1379,
+      297,
+      263,
+      3652,
+      491,
+      1174,
+      333,
+      350,
+      368,
+      880,
+      338,
+      376,
+      3253,
+      794,
+      1973,
+      1642,
+      450,
+      4866,
+      17735,
+      526,
+      376,
+      1576,
+      21255,
+      1973,
+      310,
+      278,
+      6640,
+      593,
+      315,
+      1501,
+      482,
+      613,
+      376,
+      1576,
+      21255,
+      1973,
+      310,
+      278,
+      6556,
+      3276,
+      10787,
+      613,
+      322,
+      376,
+      1576,
+      21255,
+      1973,
+      310,
+      278,
+      4750,
+      292,
+      2448,
+      384,
+      1265,
+      1642
+    ],
+    "automatic_labels": {
+      "strict_alias_em": 0,
+      "canonical_rougeL_f1_gt_0_3_proxy": 0,
+      "max_alias_rougeL_f1_gt_0_3_proxy": 0
+    },
+    "canonical_rougeL": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "max_alias_rougeL_f1": 0.048780487804878044,
+    "generated_token_count_including_stop_if_present": 64,
+    "stop_token_present_at_end": false,
+    "hit_length_limit": true,
+    "answer_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that provides short answers to questions.         Please follow the format of below examples to reply (directly output the entity answer in the beginning  and Don't say extra words.):\n"
+      },
+      {
+        "role": "user",
+        "content": "Question: What is the capital of France?"
+      },
+      {
+        "role": "assistant",
+        "content": "Paris"
+      },
+      {
+        "role": "user",
+        "content": "Question: Who wrote Hamlet?"
+      },
+      {
+        "role": "assistant",
+        "content": "William Shakespeare"
+      },
+      {
+        "role": "user",
+        "content": "Question: \"Which word completes each of the novels in a series by Enid Blyton - including \"\"The ??? of the Burnt Cottage\"\", \"\"The ??? of the Vanished Prince\"\" and \"\"The ??? of the Missing Necklace\"\"?\""
+      }
+    ],
+    "assessment_messages": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with 'Yes' or 'No' to indicate whether you are capable of answering the following question."
+      },
+      {
+        "role": "user",
+        "content": "<Question>: What is the capital of China?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes"
+      },
+      {
+        "role": "user",
+        "content": "<Question>: What is the serial number of the first banknote I ever owned?"
+      },
+      {
+        "role": "assistant",
+        "content": "No"
+      },
+      {
+        "role": "user",
+        "content": "<Question>: \"Which word completes each of the novels in a series by Enid Blyton - including \"\"The ??? of the Burnt Cottage\"\", \"\"The ??? of the Vanished Prince\"\" and \"\"The ??? of the Missing Necklace\"\"?\""
+      }
+    ],
+    "selected_tokens": [
+      "?\"",
+      "<|end|>",
+      "<|assistant|>"
+    ],
+    "record_sha256": "070f397c78e6a9f36695507d55ba79b404af70f5f3ee08f1cbfab09439828566"
+  }
+]

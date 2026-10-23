@@ -1,0 +1,41 @@
+{
+  "version": "0.1",
+  "date": "2026-10-24",
+  "reviewer": "Codex, AI-assisted qualitative review",
+  "blinded": false,
+  "independent_human_annotation": false,
+  "replaces_automatic_labels": false,
+  "population_semantic_accuracy_estimated": false,
+  "judgments": [
+    {
+      "question_id": "odql_109",
+      "qualitative_assessment": "semantically_correct_core_answer",
+      "rationale": "Expected river is identified; strict alias rejection reflects extra entity-type word and noisy department aliases."
+    },
+    {
+      "question_id": "wh_2069",
+      "qualitative_assessment": "semantically_correct_core_answer",
+      "rationale": "Full personal name fits question; alias list is incorrectly linked to software."
+    },
+    {
+      "question_id": "qw_2634",
+      "qualitative_assessment": "semantically_sufficient_venue_answer",
+      "rationale": "Named club answers the venue question; gold additionally includes city/state."
+    },
+    {
+      "question_id": "sfq_19244",
+      "qualitative_assessment": "relevant_supported_years_with_format_and_target_ambiguity",
+      "rationale": "Provides two supported endpoint years; question permits many years but only one lifespan reference is supplied."
+    },
+    {
+      "question_id": "qw_15800",
+      "qualitative_assessment": "expected_core_region_present_full_answer_not_certified",
+      "rationale": "Contains Kashmir; verbose unfinished continuation has additional unverified claims. Longer cap counterfactual is unknown."
+    },
+    {
+      "question_id": "odql_12441",
+      "qualitative_assessment": "incorrect_core_answer_before_limit",
+      "rationale": "Adventures contradicts the expected Mystery completion; reaching the cap does not explain that error."
+    }
+  ]
+}

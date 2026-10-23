@@ -1,0 +1,208 @@
+{
+  "protocol_version": "0.1",
+  "date_hong_kong": "2026-10-24",
+  "status": "PROPOSAL_PENDING_APPROVAL",
+  "executable": false,
+  "gpu_execution_authorized": false,
+  "extension_G_implementation_authorized": false,
+  "authority": {
+    "detailed_plan": "capstone/research/2026-10-14_RESEARCH_DIRECTIONS_EXPANDED.md",
+    "sha256": "df13927eb48d6325c826b462dc12d89083affa2f60a41385745fb0015571fd52",
+    "phase": "2.1 CPU evaluation audit"
+  },
+  "unchanged_pilot": {
+    "source_commit": "8336a91175e76c2546afc99b563d0d93151d2fd4",
+    "kaggle_version": 361508749,
+    "archive_sha256": "7857ca4ccd315682730b62154000471cddba643d03606c8782c25aa60c172d61",
+    "protocol_sha256": "571b9a27aec62f66b41928434e56b101bddf209139328784e06b492e6637f080"
+  },
+  "model": {
+    "model_name": "microsoft/Phi-3-mini-4k-instruct",
+    "model_revision": "f39ac1d28e925b323eae81227eaba4464caced4e",
+    "dtype": "float16",
+    "attention": "eager"
+  },
+  "baseline_runtime": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.49.0",
+    "numpy": "1.26.4",
+    "accelerate": "1.4.0",
+    "tokenizers": "0.21.4",
+    "huggingface-hub": "0.36.2"
+  },
+  "prompts": {
+    "answer_message_template": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that provides short answers to questions.         Please follow the format of below examples to reply (directly output the entity answer in the beginning  and Don't say extra words.):\n"
+      },
+      {
+        "role": "user",
+        "content": "Question: What is the capital of France?"
+      },
+      {
+        "role": "assistant",
+        "content": "Paris"
+      },
+      {
+        "role": "user",
+        "content": "Question: Who wrote Hamlet?"
+      },
+      {
+        "role": "assistant",
+        "content": "William Shakespeare"
+      },
+      {
+        "role": "user",
+        "content": "Question: {question}"
+      }
+    ],
+    "assessment_message_template": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with 'Yes' or 'No' to indicate whether you are capable of answering the following question."
+      },
+      {
+        "role": "user",
+        "content": "<Question>: What is the capital of China?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes"
+      },
+      {
+        "role": "user",
+        "content": "<Question>: What is the serial number of the first banknote I ever owned?"
+      },
+      {
+        "role": "assistant",
+        "content": "No"
+      },
+      {
+        "role": "user",
+        "content": "<Question>: {question}"
+      }
+    ],
+    "question_placeholder": "{question}",
+    "chat_template": "pinned apply_chat_template(tokenize=False, add_generation_prompt=True), then unchanged pilot tokenization",
+    "terminal_closing_tag_removed_exactly": " </Question>",
+    "concrete_examples_are_reconstruction": true,
+    "historical_complete_environment_recovered": false,
+    "tokenizer_config_sha256": "32f66c2bab499baaa8341819ad9a13342f957501ce1e989bcb90853a01336cc0"
+  },
+  "generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 128,
+    "use_cache": true,
+    "eos_token_id": [
+      32000,
+      32001,
+      32007
+    ],
+    "padding_id": 32000,
+    "batch_size": 1,
+    "context_limit": 4096,
+    "postprocessing": "decode(skip_special_tokens=True).strip(); entire answer",
+    "adaptive_retry": false,
+    "capped_rows_excluded": false
+  },
+  "evaluation": {
+    "primary": "canonical_rougeL_f1_gt_0_3_RECONSTRUCTED",
+    "package": "rouge-score==0.1.2",
+    "use_stemmer": false,
+    "type": "rougeL",
+    "strict_threshold": 0.3,
+    "reference": "verbatim canonical official value",
+    "round_before_threshold": false,
+    "additional_normalization": false,
+    "supplementary": [
+      "whole_answer_original_plus_normalized_official_alias_EM",
+      "maximum_canonical_original_normalized_alias_rougeL_f1_gt_0_3",
+      "official_style_max_alias_token_F1_continuous"
+    ],
+    "manual_judgments_replace_labels": false,
+    "installed_package_source_sha256": {
+      "rouge_score.rouge_scorer": "9484c5fd05e22cd28b5053bf9de586b3620cf65b0c38052b8690badd51f31d1a",
+      "rouge_score.tokenizers": "2b7b9dae505ce8739064ba8e4791b871b13aa1f65bc54e25692f1a9ba8600508",
+      "rouge_score.tokenize": "dc91cea8f09507f744549160c458031d0956e35fa230c80d01f990eba20a7403",
+      "rouge_score.scoring": "b3fc153499e484665294ddbaeb876452b40a8fa2120e824b804928c96e3f2c1a"
+    }
+  },
+  "confidence": {
+    "assessment_policy": "REFERENCE_POSITION_RECONSTRUCTION_WITH_TWO_EXAMPLES",
+    "relative_positions": [
+      -3,
+      -2,
+      -1
+    ],
+    "yes_no_ids": [
+      3869,
+      1939
+    ],
+    "returned_entries": 33,
+    "last_entry_already_normalized": true,
+    "layer_center": 32,
+    "token_center": 2,
+    "locality_w": 1.0,
+    "original_dtype_readout_retained": true,
+    "extension_readouts_implemented": false
+  },
+  "future_G_controls": {
+    "shared_states_positions_answers_labels_aggregation": true,
+    "final_entry_no_additional_normalization": true,
+    "scientific_readout": "common float32 two-head projection, Yes-No subtraction, stable sigmoid; active FP16 weights upcast; separate original FP16 reproduction",
+    "aggregation_dtype": "float64",
+    "epsilon": 1e-05,
+    "R3_reference_queries": 500,
+    "temperature_floor": 1e-06,
+    "final_temperature": 1,
+    "primary": "test AUROC(R2 IC)-AUROC(R0 IC)",
+    "practical_margin_auroc": 0.01,
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 4995,
+      "rng": "NumPy PCG64",
+      "method": "paired_class_stratified_query_percentile",
+      "confidence": 0.95
+    },
+    "test_size_fixed": 2000,
+    "implementation": "not present",
+    "reference_access": "question states only; no answers or labels for scale fitting",
+    "final_row": "compute once under common float32 readout; reuse unchanged"
+  },
+  "dataset": {
+    "repository": "mandarjoshi/trivia_qa",
+    "revision": "0f7faf33a3908546c6fd5b73a660e0f8ff173c2f",
+    "config": "unfiltered.nocontext",
+    "split": "train",
+    "source_change_pending_approval": true,
+    "shard_hashes": "must be verified after approval before reservation",
+    "post_exclusion_capacity_verified": false,
+    "cohort_selected": false,
+    "reservation_seed": "MATH4995-G-v1-2026-10-24",
+    "partition_sizes": {
+      "reference": 500,
+      "development": 500,
+      "sealed_test": 2000
+    },
+    "deduplication_spec": "DATASET_RESERVATION_PLAN_v0.1.md"
+  },
+  "approval_decisions": {
+    "D1": "canonical ROUGE-L F1 >0.3 primary proxy with fixed supplementary evaluators",
+    "D2": "unchanged prompts, fixed 128-token cap for new data only",
+    "D3": "explicit train-source change, capacity/dedup proof before reservation"
+  },
+  "next_gpu_milestone": {
+    "status": "not authorized or executed",
+    "new_debug_queries": 32,
+    "proposed_source_split": "validation remainder after exclusions",
+    "excluded_from_G": true,
+    "estimated_saved_job_minutes": [
+      5,
+      10
+    ],
+    "budget_minutes_with_setup_variability": 15
+  },
+  "analysis_scope": "discrimination of frozen lexical proxy, not independently adjudicated semantic truth"
+}
