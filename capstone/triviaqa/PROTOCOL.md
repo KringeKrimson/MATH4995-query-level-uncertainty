@@ -1,8 +1,8 @@
-# Next milestone: 20-question Phi–TriviaQA baseline debugging pilot
+# Protocol: 20-question Phi–TriviaQA baseline debugging pilot
 
-Prepared after the independently verified October 23 GSM8K GPU smoke PASS. **No pretrained TriviaQA inference or Extension G run has been launched.** The concrete proposal is ready for review/approval. It is a baseline implementation check, not a direct replication of Table 1 and not a held-out research experiment.
+Prepared after the independently verified October 23 GSM8K GPU smoke PASS. **Executed once on 23 October; independently audited PASS.** See the [actual pilot report](PILOT_REPORT_2026-10-23.md). This retained protocol describes the completed baseline implementation check and its recovery procedure, not a request to rerun it. It is not a direct replication of Table 1 or a held-out research experiment. Extension G remains unexecuted.
 
-## Frozen proposal
+## Frozen protocol
 
 `protocol.json` fixes the model/revision, FP16/eager attention, 20 unique queries, batch one, a shared model load, greedy generation, prompts, aliases/labels, three selected positions, and final-layer/final-token attenuation centers with locality 1. No search over centers, prompts, bandwidths or temperatures is performed.
 
@@ -10,14 +10,18 @@ The small cohort comes from `mandarjoshi/trivia_qa`, revision `0f7faf33a3908546c
 
 The [dataset card](https://huggingface.co/datasets/mandarjoshi/trivia_qa) specifies the question/ID/answer-alias structure. The pilot keeps both original aliases and normalized aliases, without evidence documents. Labels use the **entire decoded answer** after TriviaQA's official normalization: lowercase, underscores/punctuation to spaces, remove English articles, collapse whitespace, then exact match against an official alias. No substring matcher, LLM judge or first-line heuristic. This follows the [official exact-match evaluator](https://github.com/mandarjoshi90/triviaqa/blob/master/evaluation/triviaqa_evaluation.py). It is a specified new labeling policy; the authors' historical generation/labeling procedure remains unavailable.
 
+**Pre-execution audit, 23 October:** the pinned conference paper (SHA-256 `d6c22bd0579325467b467a50875485d872746aa27bb51e4657c85e3317d0ae7e`), §4.1 p.7, reports **two self-assessment shots for Phi** and factual-QA correctness using **ROUGE-L > 0.3**. Appendix B p.16 supports the system wording, but neither it nor the pinned release identifies the actual Phi exemplars. Thus the two-shot count is paper-supported; the concrete China/banknote examples, answer-generation examples/stopping policy, strict official-alias labels and reference-position wrapper are declared reconstruction choices. They are not an exact historical protocol. The October 14 plan requires these choices to be frozen, and the pilot satisfies its controls without starting G.
+
+The primary pilot labels remain strict alias exact match. After saving the answers, report a **separate evaluator-disagreement diagnostic** using explicitly defined ROUGE-L F1 (`rouge-score==0.1.2`, no stemming, standard package tokenizer, full decoded answer, strict `>0.3`), once against the canonical official answer and once taking the maximum across official aliases. These are transparent ROUGE proxies, not recovered authors' labels: their exact ROUGE variant/tokenizer/alias handling is unpublished. Never replace the frozen primary labels or compare new answers to historical binary labels as if only the evaluator changed.
+
 Answer generation uses the unchanged authors' `create_qa_prompt`, with two fixed examples (`What is the capital of France?` → `Paris`; `Who wrote Hamlet?` → `William Shakespeare`). It uses `do_sample=False`, one beam, at most 64 new tokens, the pinned model's stop-token IDs `[32000,32001,32007]`, padding ID 32000, and no prompt truncation. Full answer text and generated token IDs are saved. Length-limit hits are flagged and retained under the frozen label rule; they are not silently rerun with a different policy.
 
-Self-assessment is a **proposed frozen reference-position reconstruction**, using the unchanged authors' `create_prompt` system text and lower-level `InternalConfidence`. As in the diagnosed reference mode, only the terminal literal ` </Question>` is removed by the wrapper. The two fixed self-assessment examples are:
+Self-assessment is a **frozen reference-position reconstruction**, using the unchanged authors' `create_prompt` system text and lower-level `InternalConfidence`. As in the diagnosed reference mode, only the terminal literal ` </Question>` is removed by the wrapper. The two fixed self-assessment examples are:
 
 1. `What is the capital of China?` → `Yes`.
 2. `What is the serial number of the first banknote I ever owned?` → `No`.
 
-These are newly declared baseline examples, not claimed to be the paper's historical examples. They require review as part of this proposal. The resulting six-message conversation, complete rendered prompt, token IDs and selected positions are saved. It selects the final **three** positions, ending in `<|end|>`, `<|assistant|>`, using Yes=3869 / No=1939 and all 33 returned states. The third selected token is the actual last question token; it need not be `?` for every TriviaQA question. The answer-generation prompt is separate, and generated answers/labels are never inserted into the self-assessment prompt.
+These are newly declared baseline examples, not claimed to be the paper's historical examples. The pre-execution audit accepted them for this exploratory debugging pilot. The resulting six-message conversation, complete rendered prompt, token IDs and selected positions are saved. It selects the final **three** positions, ending in `<|end|>`, `<|assistant|>`, using Yes=3869 / No=1939 and all 33 returned states. The third selected token is the actual last question token; it need not be `?` for every TriviaQA question. The answer-generation prompt is separate, and generated answers/labels are never inserted into the self-assessment prompt.
 
 ## Execution and recovery
 
@@ -29,7 +33,7 @@ From the repository root, first run the tokenizer-only audit (the model tokenize
 python capstone/triviaqa/workflow.py preflight --out /kaggle/working/triviaqa-preflight
 ```
 
-After the pilot protocol is approved, the GPU command is:
+The completed pilot used the following GPU command. Retain it for provenance/recovery; do not launch another run without authorization:
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python -u capstone/triviaqa/workflow.py run \
@@ -43,9 +47,9 @@ Run CPU analysis afterward:
 python capstone/triviaqa/workflow.py analyze --out /kaggle/working/triviaqa-debug20
 ```
 
-This is a separate job/output directory. Do not replace or resume the ten-question GSM8K run with it. The uploadable **`MATH4995_kaggle_triviaqa_pilot.ipynb`** reuses the verified isolated-runtime setup and runs these commands. Its source commit/bundle checksum and code-cell validation are recorded in `../checks/triviaqa_notebook_preparation_2026-10-23.json`. The exact credential-free bundle is retained locally at `outputs/triviaqa-pilot-bundle/source-input/math4995-triviaqa-source.bundle` (ignored by Git). No pilot job has been submitted here.
+This is a separate job/output directory. Do not replace or resume the ten-question GSM8K run with it. The uploadable **`MATH4995_kaggle_triviaqa_pilot.ipynb`** reuses the verified isolated-runtime setup and runs these commands. Its source commit/bundle checksum and code-cell validation are recorded in `../checks/triviaqa_notebook_preparation_2026-10-23.json`. The exact credential-free bundle is retained locally at `outputs/triviaqa-pilot-bundle/source-input/math4995-triviaqa-source.bundle` (ignored by Git). The completed saved run is Kaggle version **361508749**, using scientific source `8336a91175e76c2546afc99b563d0d93151d2fd4`.
 
-For the later approved launch, create a **separate private notebook** in Kaggle, import this pilot `.ipynb` using the editor's File menu, upload the source bundle as a **private dataset** and attach it, then select T4 x2 and Internet On. Do not use the workspace-level import action that automatically created and ran the initial GSM8K version before its inputs were configured. Check cell 4's frozen protocol before Save Version → Save & Run All. Account and persistence UI details are in `../kaggle/KAGGLE_GUIDE.md`; this pilot uses no secret. The agent can handle source upload and notebook configuration in the next authorized execution session.
+The completed launch used a **separate private notebook** in Kaggle, imported this pilot `.ipynb` using the editor's File menu, uploaded the source bundle as a **private dataset** and attached it, then selected T4 x2 and Internet On (only GPU 0 exposed to the model). Do not use the workspace-level import action that automatically created and ran the initial GSM8K version before its inputs were configured. Check cell 4's frozen protocol before Save Version → Save & Run All. Account and persistence UI details are in `../kaggle/KAGGLE_GUIDE.md`; this pilot uses no secret. These setup actions are complete; no further GPU launch is needed for this pilot.
 
 The runner checks all prompts before allocating the model, loads it once, and checkpoints a question only after generation, labeling, original IC capture and tensor hashing succeed. Logical chunks contain five questions; each completed question refreshes `/kaggle/working/triviaqa-debug20.zip`. On ordinary execution errors the `finally` block refreshes that archive. A complete restart verifies source/config/cohort/runtime identity and tensor checksums, skips completed records and allocates no model when none remain. Corruption or identity mismatch stops the run; do not overwrite a manifest to force reuse.
 
@@ -63,4 +67,4 @@ The runner is bounded to at most 50 debug queries and refuses other partition ro
 
 `validate_offline.py` uses the cached pinned tokenizer and a randomly initialized tiny CPU Phi fixture. It checks all twenty prompt plans/two-example conversations, alias normalization and strict matching, question/ID deduplication, exact original IC parity, known AUROCs/ties/undefined single-class handling, paired bootstrap behavior, checkpoint corruption rejection and the explicit GPU execution switch. Results: `../checks/triviaqa_pilot_preparation_2026-10-23.json`.
 
-Pretrained answer generation, actual pilot throughput, end-to-end GPU pilot resumption and observed pilot AUROC have **not** passed. Those are the next execution milestone. The successful GSM8K GPU results do not establish them.
+Pretrained answer generation and all twenty saved records have now passed independent validation; actual runtime, memory, accuracy and exploratory AUROC are in the [pilot report](PILOT_REPORT_2026-10-23.md). An interrupted GPU restart was not exercised. The original bitwise FP32 RMS-summary validator is not portable to this Mac; `audit_pilot.py` verifies the unchanged stored summaries against FP64 references with explicit tolerances and validates remaining fields separately. Raw records and scientific computation are unchanged. Table 1 reproduction, future held-out partitions and G remain unexecuted.

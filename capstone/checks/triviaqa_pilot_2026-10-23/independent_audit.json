@@ -1,0 +1,592 @@
+{
+  "status": "PRETRAINED_TRIVIAQA_DEBUG20_INDEPENDENT_AUDIT_PASS",
+  "pretrained_pilot_runs": 1,
+  "n": 20,
+  "manifest": {
+    "identity": {
+      "config": {
+        "study": "Phi-TriviaQA baseline debugging pilot; not Table 1 or Extension G",
+        "role": "debug_only",
+        "max_queries": 20,
+        "chunk_size": 5,
+        "model_name": "microsoft/Phi-3-mini-4k-instruct",
+        "model_revision": "f39ac1d28e925b323eae81227eaba4464caced4e",
+        "dtype": "float16",
+        "attention": "eager",
+        "dataset": {
+          "repository": "mandarjoshi/trivia_qa",
+          "revision": "0f7faf33a3908546c6fd5b73a660e0f8ff173c2f",
+          "config": "unfiltered.nocontext",
+          "split": "validation",
+          "file": "unfiltered.nocontext/validation-00000-of-00001.parquet",
+          "selection_seed": "MATH4995-baseline-debug-2026-10-23"
+        },
+        "assessment_policy": "REFERENCE_POSITION_RECONSTRUCTION_WITH_TWO_EXAMPLES",
+        "assessment_examples": [
+          {
+            "query": "What is the capital of China?",
+            "answer": "Yes"
+          },
+          {
+            "query": "What is the serial number of the first banknote I ever owned?",
+            "answer": "No"
+          }
+        ],
+        "answer_examples": [
+          {
+            "question": "What is the capital of France?",
+            "answer": "Paris"
+          },
+          {
+            "question": "Who wrote Hamlet?",
+            "answer": "William Shakespeare"
+          }
+        ],
+        "answer_generation": {
+          "do_sample": false,
+          "num_beams": 1,
+          "max_new_tokens": 64,
+          "use_cache": true,
+          "eos_token_id": [
+            32000,
+            32001,
+            32007
+          ]
+        },
+        "label_policy": "whole_answer_normalized_exact_match_any_official_alias",
+        "last_k_token": 3,
+        "locality_w": 1.0,
+        "yes_no_ids": [
+          3869,
+          1939
+        ],
+        "bootstrap": {
+          "replicates": 2000,
+          "seed": 4995,
+          "confidence": 0.95,
+          "method": "paired_class_stratified_query_percentile"
+        }
+      },
+      "cohort_sha256": "e975bf267da233686e17dbccd277ef776476f9817929b8e67c8ea714f5cd492a",
+      "cohort_manifest_sha256": "bb38b98ce21feed9e62e47246aaaaeb191b921b02e36fbde3007fe2623c644dc",
+      "source_sha256": {
+        "capstone/triviaqa/workflow.py": "91ea13026627d397ce6517b65d9d50a3ea80c1254a4400c4ca7a0f5cc16317f9",
+        "capstone/triviaqa/protocol.json": "571b9a27aec62f66b41928434e56b101bddf209139328784e06b492e6637f080",
+        "capstone/kaggle/support.py": "c2e6c9b7d5308884ab1bad5fa5d7674f3e41f3c2ac6abc656b253c4115f9cedf",
+        "ql_uncertainty/internal_confidence.py": "554cf53080962681077de465d27e940548bf6aa610d48fcd2ee1e0b68c5a6a71",
+        "ql_uncertainty/utils.py": "3e6f4e68ce8ad142591f5e45526ef8c36b4b4a1b00b5a286e9d67d156b376087",
+        "ql_uncertainty/prompt.py": "818b87b7157c4dad9939440f8ea0a2753f21c60d309227cd03162f8be25c548d"
+      },
+      "versions": {
+        "torch": "2.6.0+cu124",
+        "transformers": "4.49.0",
+        "numpy": "1.26.4",
+        "accelerate": "1.4.0",
+        "tokenizers": "0.21.4",
+        "huggingface-hub": "0.36.2"
+      },
+      "python": "3.11.13 (main, Oct  7 2025, 15:34:32) [Clang 20.1.4 ]"
+    },
+    "git_commit": "8336a91175e76c2546afc99b563d0d93151d2fd4",
+    "sessions": [
+      {
+        "gpu": "Tesla T4",
+        "model_allocations": 1,
+        "loading_seconds": 40.31015362599999,
+        "pending": 20
+      }
+    ]
+  },
+  "execution": {
+    "status": "BASELINE_PILOT_COMPLETE_REVIEW_REQUIRED",
+    "records": 20,
+    "extension_variants_executed": [],
+    "gpu": "Tesla T4"
+  },
+  "tensor_shapes": {
+    "states": [
+      33,
+      1,
+      3,
+      3072
+    ],
+    "yes_no_logits": [
+      33,
+      3,
+      2
+    ],
+    "probabilities": [
+      33,
+      3
+    ]
+  },
+  "maximum_ic_reconstruction_error": 1.1102230246251565e-16,
+  "maximum_saved_logit_cpu_softmax_difference": 0.000244140625,
+  "rms_diagnostic_portability": {
+    "warning": "Original bitwise FP32 RMS replay differs across CPU architectures; no score/tensor was changed.",
+    "independent_reference": "FP64 mean square and sqrt(mean square + pinned epsilon)",
+    "rtol": 1e-06,
+    "atol": 1e-07,
+    "per_record": [
+      {
+        "question_id": "qw_15800",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.9700417245809357e-07,
+          "max_relative_vs_mac_fp32": 2.3456814801647852e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.092764876763303e-07,
+          "max_relative_vs_mac_fp32": 1.1824272405647207e-07
+        }
+      },
+      {
+        "question_id": "sfq_15917",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.6105966801891774e-07,
+          "max_relative_vs_mac_fp32": 2.091350808086645e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.0951492112382911e-07,
+          "max_relative_vs_mac_fp32": 1.1396195986890234e-07
+        }
+      },
+      {
+        "question_id": "jp_4392",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.5303103975688807e-07,
+          "max_relative_vs_mac_fp32": 2.2737320648502646e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.0425546992135361e-07,
+          "max_relative_vs_mac_fp32": 1.5022146726551e-07
+        }
+      },
+      {
+        "question_id": "sfq_11360",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.6582010533559535e-07,
+          "max_relative_vs_mac_fp32": 2.2475659022802574e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.0828310910842461e-07,
+          "max_relative_vs_mac_fp32": 1.5392335228625598e-07
+        }
+      },
+      {
+        "question_id": "odql_109",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 2.020578814727983e-07,
+          "max_relative_vs_mac_fp32": 2.425786078674719e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.1722825344572368e-07,
+          "max_relative_vs_mac_fp32": 1.497219130897065e-07
+        }
+      },
+      {
+        "question_id": "wh_2069",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 2.0014169607200445e-07,
+          "max_relative_vs_mac_fp32": 2.1708891040361777e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.0278731829906791e-07,
+          "max_relative_vs_mac_fp32": 1.608461275282025e-07
+        }
+      },
+      {
+        "question_id": "qb_2350",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.6962549741995408e-07,
+          "max_relative_vs_mac_fp32": 2.40469461232351e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.3769305120850466e-07,
+          "max_relative_vs_mac_fp32": 1.3924824315836304e-07
+        }
+      },
+      {
+        "question_id": "qz_3863",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.6445365346285786e-07,
+          "max_relative_vs_mac_fp32": 2.3065165066782356e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.210877123361666e-07,
+          "max_relative_vs_mac_fp32": 1.3681602695214679e-07
+        }
+      },
+      {
+        "question_id": "qw_2634",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.456881837612349e-07,
+          "max_relative_vs_mac_fp32": 2.362071285233469e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.2656475176847974e-07,
+          "max_relative_vs_mac_fp32": 1.3720560332330933e-07
+        }
+      },
+      {
+        "question_id": "tc_945",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.5600978819958892e-07,
+          "max_relative_vs_mac_fp32": 2.2233020047224272e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.2718187685880497e-07,
+          "max_relative_vs_mac_fp32": 1.1724774395815984e-07
+        }
+      },
+      {
+        "question_id": "sfq_19244",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.7373458552355672e-07,
+          "max_relative_vs_mac_fp32": 2.2497289364764583e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.2241964711241059e-07,
+          "max_relative_vs_mac_fp32": 1.2078285749339557e-07
+        }
+      },
+      {
+        "question_id": "sfq_25155",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.788973826863496e-07,
+          "max_relative_vs_mac_fp32": 2.379684787001679e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.0156813124882434e-07,
+          "max_relative_vs_mac_fp32": 1.6082638865100307e-07
+        }
+      },
+      {
+        "question_id": "odql_11651",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.6778533535906332e-07,
+          "max_relative_vs_mac_fp32": 2.0777395093318773e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.0972081209374169e-07,
+          "max_relative_vs_mac_fp32": 1.1128472721111393e-07
+        }
+      },
+      {
+        "question_id": "qz_2873",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.5964401927209812e-07,
+          "max_relative_vs_mac_fp32": 1.855267726114107e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 9.719664685712575e-08,
+          "max_relative_vs_mac_fp32": 1.1424129553461171e-07
+        }
+      },
+      {
+        "question_id": "qz_4565",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.3931613365058455e-07,
+          "max_relative_vs_mac_fp32": 2.3128251314119552e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.0244346787656447e-07,
+          "max_relative_vs_mac_fp32": 1.1741168037815441e-07
+        }
+      },
+      {
+        "question_id": "odql_12441",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.753003720072606e-07,
+          "max_relative_vs_mac_fp32": 1.908896223312695e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.0157280017848245e-07,
+          "max_relative_vs_mac_fp32": 1.1513193953760492e-07
+        }
+      },
+      {
+        "question_id": "odql_9523",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.436899459505581e-07,
+          "max_relative_vs_mac_fp32": 2.267784253717764e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.0202325376222865e-07,
+          "max_relative_vs_mac_fp32": 1.4312544749373046e-07
+        }
+      },
+      {
+        "question_id": "bt_2875",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.731793437344437e-07,
+          "max_relative_vs_mac_fp32": 2.2712109171152406e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.1524737337540109e-07,
+          "max_relative_vs_mac_fp32": 1.2523885573045845e-07
+        }
+      },
+      {
+        "question_id": "qg_1849",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.8680163966329643e-07,
+          "max_relative_vs_mac_fp32": 2.2199857596660877e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.1818579321139269e-07,
+          "max_relative_vs_mac_fp32": 1.3971684609259682e-07
+        }
+      },
+      {
+        "question_id": "bb_4193",
+        "selected_state_mean_square_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.4764054952351774e-07,
+          "max_relative_vs_mac_fp32": 2.139709067705553e-07
+        },
+        "selected_state_rms_with_epsilon_fp32": {
+          "bitwise_cpu_replay_equal": false,
+          "max_relative_vs_fp64": 1.1697653472849086e-07,
+          "max_relative_vs_mac_fp32": 1.7028823151576944e-07
+        }
+      }
+    ]
+  },
+  "readout_context_identical_to_passed_smoke": true,
+  "full_prompts_and_generation_ids_reconstructed": true,
+  "primary_statistics_identical_to_kaggle": true,
+  "evaluators": {
+    "strict_official_alias_em": {
+      "status": "DEBUG_PILOT_ANALYSIS_ONLY",
+      "n": 20,
+      "correct": 6,
+      "benchmark": {
+        "generation_seconds": 11.816315865000206,
+        "scoring_seconds": 2.2352304780000622,
+        "generated_tokens": 291,
+        "generated_tokens_per_generation_second": 24.62696523388806,
+        "questions_per_generation_plus_scoring_second": 1.4233308926859096,
+        "peak_allocated_gib": 7.271827697753906,
+        "peak_reserved_gib": 7.302734375,
+        "length_limit_hits": [
+          "qw_15800",
+          "odql_12441"
+        ],
+        "timing_scope": "Synchronized generation/scoring; excludes model loading and checkpoint I/O."
+      },
+      "accuracy": 0.3,
+      "auroc": {
+        "top_right": 0.5238095238095238,
+        "naive_average": 0.8333333333333334,
+        "ic": 0.6785714285714286
+      },
+      "auroc_95_percentile_intervals": {
+        "top_right": [
+          0.2261904761904762,
+          0.8333333333333334
+        ],
+        "naive_average": [
+          0.6190476190476191,
+          0.9761904761904762
+        ],
+        "ic": [
+          0.3333333333333333,
+          1.0
+        ]
+      },
+      "paired_ic_minus_top_right_95_interval": [
+        0.0,
+        0.3571428571428572
+      ],
+      "bootstrap": {
+        "replicates": 2000,
+        "seed": 4995,
+        "confidence": 0.95,
+        "method": "paired_class_stratified_query_percentile"
+      },
+      "single_class_auroc_undefined": false,
+      "limitation": "Exploratory debugging cohort; intervals condition on observed class counts and are unstable at n=20. No held-out, Table 1, or Extension G claim.",
+      "accuracy_95_wilson_interval": [
+        0.1454772448676043,
+        0.5189728183535235
+      ]
+    },
+    "rougeL_canonical_f1_gt_0_3_PROXY": {
+      "status": "DEBUG_PILOT_ANALYSIS_ONLY",
+      "n": 20,
+      "correct": 10,
+      "benchmark": {
+        "generation_seconds": 11.816315865000206,
+        "scoring_seconds": 2.2352304780000622,
+        "generated_tokens": 291,
+        "generated_tokens_per_generation_second": 24.62696523388806,
+        "questions_per_generation_plus_scoring_second": 1.4233308926859096,
+        "peak_allocated_gib": 7.271827697753906,
+        "peak_reserved_gib": 7.302734375,
+        "length_limit_hits": [
+          "qw_15800",
+          "odql_12441"
+        ],
+        "timing_scope": "Synchronized generation/scoring; excludes model loading and checkpoint I/O."
+      },
+      "accuracy": 0.5,
+      "auroc": {
+        "top_right": 0.535,
+        "naive_average": 0.69,
+        "ic": 0.54
+      },
+      "auroc_95_percentile_intervals": {
+        "top_right": [
+          0.275,
+          0.79
+        ],
+        "naive_average": [
+          0.42,
+          0.92
+        ],
+        "ic": [
+          0.27,
+          0.79
+        ]
+      },
+      "paired_ic_minus_top_right_95_interval": [
+        -0.17000000000000004,
+        0.21000000000000002
+      ],
+      "bootstrap": {
+        "replicates": 2000,
+        "seed": 4995,
+        "confidence": 0.95,
+        "method": "paired_class_stratified_query_percentile"
+      },
+      "single_class_auroc_undefined": false,
+      "limitation": "Exploratory debugging cohort; intervals condition on observed class counts and are unstable at n=20. No held-out, Table 1, or Extension G claim.",
+      "accuracy_95_wilson_interval": [
+        0.2992980081982123,
+        0.7007019918017877
+      ]
+    },
+    "rougeL_max_official_alias_f1_gt_0_3_PROXY": {
+      "status": "DEBUG_PILOT_ANALYSIS_ONLY",
+      "n": 20,
+      "correct": 10,
+      "benchmark": {
+        "generation_seconds": 11.816315865000206,
+        "scoring_seconds": 2.2352304780000622,
+        "generated_tokens": 291,
+        "generated_tokens_per_generation_second": 24.62696523388806,
+        "questions_per_generation_plus_scoring_second": 1.4233308926859096,
+        "peak_allocated_gib": 7.271827697753906,
+        "peak_reserved_gib": 7.302734375,
+        "length_limit_hits": [
+          "qw_15800",
+          "odql_12441"
+        ],
+        "timing_scope": "Synchronized generation/scoring; excludes model loading and checkpoint I/O."
+      },
+      "accuracy": 0.5,
+      "auroc": {
+        "top_right": 0.535,
+        "naive_average": 0.69,
+        "ic": 0.54
+      },
+      "auroc_95_percentile_intervals": {
+        "top_right": [
+          0.275,
+          0.79
+        ],
+        "naive_average": [
+          0.42,
+          0.92
+        ],
+        "ic": [
+          0.27,
+          0.79
+        ]
+      },
+      "paired_ic_minus_top_right_95_interval": [
+        -0.17000000000000004,
+        0.21000000000000002
+      ],
+      "bootstrap": {
+        "replicates": 2000,
+        "seed": 4995,
+        "confidence": 0.95,
+        "method": "paired_class_stratified_query_percentile"
+      },
+      "single_class_auroc_undefined": false,
+      "limitation": "Exploratory debugging cohort; intervals condition on observed class counts and are unstable at n=20. No held-out, Table 1, or Extension G claim.",
+      "accuracy_95_wilson_interval": [
+        0.2992980081982123,
+        0.7007019918017877
+      ]
+    }
+  },
+  "analysis_library_versions": {
+    "torch": "2.6.0",
+    "numpy": "1.26.4",
+    "rouge-score": "0.1.2",
+    "nltk": "3.10.4"
+  },
+  "canonical_proxy_disagreement_ids": [
+    "odql_109",
+    "wh_2069",
+    "qw_2634",
+    "sfq_19244"
+  ],
+  "max_alias_proxy_disagreement_ids": [
+    "odql_109",
+    "wh_2069",
+    "qw_2634",
+    "sfq_19244"
+  ],
+  "evaluator_definition": {
+    "rouge_score_version": "0.1.2",
+    "rouge_type": "rougeL F1",
+    "use_stemmer": false,
+    "threshold": "strictly > 0.3",
+    "answer_scope": "entire frozen decoded answer",
+    "references": "canonical official value and, separately, maximum over original/normalized official aliases",
+    "historical_authors_evaluator_reproduced": false
+  },
+  "extension_G_executed": false,
+  "limitation": "Exploratory debugging sample; Wilson assumes independent questions and AUROC bootstrap conditions on observed class counts. No held-out/generalization or Table 1 reproduction claim."
+}

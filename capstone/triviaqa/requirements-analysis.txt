@@ -1,0 +1,2 @@
+# CPU-only evaluator-disagreement diagnostics; does not change GPU pilot labels.
+rouge-score==0.1.2

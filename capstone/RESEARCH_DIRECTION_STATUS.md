@@ -1,13 +1,14 @@
 # Research direction and implementation boundary
 
-Research authority checked 22 October 2026; execution status updated 23 October 2026, Hong Kong time. The October 23 user request authorizes the ten-question GPU smoke and preparation of a separate baseline pilot after PASS. It reconfirms G/D/E without changing the October 14 detailed research definitions.
+Research authority checked 22 October 2026; execution status updated 24 October 2026, Hong Kong time. The latest user instruction conditionally authorized one twenty-query debugging pilot after a protocol audit. That pilot completed on 23 October and was independently validated. It does not change the October 14 G/D/E definitions or authorize the full reproduction or G.
 
 ## Latest authoritative material found
 
 | Source | Date / provenance | Status |
 |---|---|---|
-| Latest user request, “Autonomous Kaggle Execution and Reproduction Progress” | 23 October 2026 | Confirms G/D/E; authorizes the ten-query GPU smoke, followed by baseline-pilot preparation; no full 3,000-query study or G launch |
-| Current user instruction in this chat | 22 October 2026 | Confirms G primary, D conservative fallback, E secondary; authorizes execution preparation only |
+| Latest pilot instruction in this chat | 23–24 October 2026 | Authorizes protocol audit and one twenty-query pretrained debugging pilot; no 3,000-query or G launch |
+| Earlier user request, “Autonomous Kaggle Execution and Reproduction Progress” | 23 October 2026 | Confirms G/D/E; authorizes the ten-query GPU smoke, followed by baseline-pilot preparation; no full 3,000-query study or G launch |
+| Earlier research-preservation instruction in this chat | 22 October 2026 | Confirms G primary, D conservative fallback, E secondary; authorizes execution preparation only |
 | `/Users/sushobhanrai/Documents/ChatGPT/MATH4995/RESEARCH_DIRECTIONS_EXPANDED.md` | Explicit research cutoff 14 October 2026; file modification 14 October 16:31:42 +08:00 | Latest detailed research design found; explicitly supersedes the earlier B/A recommendation |
 | `/Users/sushobhanrai/Documents/ChatGPT/MATH4995/RESEARCH_EXTENSION_EVALUATION.md` | Research date 14 October; file modification 15:54:29 +08:00 | Earlier B-primary/A-fallback evaluation; superseded by the expanded report |
 | `/Users/sushobhanrai/Documents/ChatGPT/MATH4995/REPRODUCIBILITY_AUDIT.md` | Audit 13 October 2026 | Later than Phase 1.5: reports CPU replay of 27 IC-related and 45 conventional-baseline per-dataset AUROCs, without verifying original generation/labeling or GPU inference |
@@ -48,4 +49,4 @@ The two smoke modes have different prompt contexts; G fixes hidden states across
 
 ## Current milestone
 
-Saved-score reproduction has additional positive CPU evidence in the October 13 audit. The direct ten-query/twenty-mode pretrained Phi-3 pipeline now has **GPU_SMOKE_PASS**, independently verified from downloaded Kaggle version 361482198 artifacts on 23 October. See `kaggle/GPU_SMOKE_REPORT_2026-10-23.md`. The next proposed execution is a separate twenty-query Phi–TriviaQA baseline debugging pilot, specified and CPU-checked under `triviaqa/`. Its newly declared prompt examples and strict answer-label policy are explicit baseline choices for review, not recovered historical settings. Pretrained TriviaQA generation, Table 1 reproduction, future sealed partitions and G remain unexecuted.
+Saved-score reproduction has additional positive CPU evidence in the October 13 audit. The direct ten-query/twenty-mode pretrained Phi-3 pipeline now has **GPU_SMOKE_PASS**, independently verified from downloaded Kaggle version 361482198 artifacts on 23 October. See `kaggle/GPU_SMOKE_REPORT_2026-10-23.md`. The separate twenty-query Phi–TriviaQA debugging pilot also completed once on 23 October, Kaggle version **361508749**, with downloaded artifacts independently audited PASS. See [actual pilot results](triviaqa/PILOT_REPORT_2026-10-23.md): strict official-alias accuracy 6/20, separate ROUGE proxies 10/20. Newly declared concrete examples and the strict labeling policy remain explicit reconstruction choices, not recovered historical settings. All twenty queries remain debug-only. Next is CPU review of evaluator disagreements and generation limits before agreeing on a larger baseline protocol. Table 1 reproduction, future sealed partitions and G remain unexecuted; no additional GPU run has been launched.
