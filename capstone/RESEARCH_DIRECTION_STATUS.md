@@ -1,11 +1,12 @@
 # Research direction and implementation boundary
 
-Checked 22 October 2026, Hong Kong time, before preparing Kaggle execution.
+Research authority checked 22 October 2026; execution status updated 23 October 2026, Hong Kong time. The October 23 user request authorizes the ten-question GPU smoke and preparation of a separate baseline pilot after PASS. It reconfirms G/D/E without changing the October 14 detailed research definitions.
 
 ## Latest authoritative material found
 
 | Source | Date / provenance | Status |
 |---|---|---|
+| Latest user request, “Autonomous Kaggle Execution and Reproduction Progress” | 23 October 2026 | Confirms G/D/E; authorizes the ten-query GPU smoke, followed by baseline-pilot preparation; no full 3,000-query study or G launch |
 | Current user instruction in this chat | 22 October 2026 | Confirms G primary, D conservative fallback, E secondary; authorizes execution preparation only |
 | `/Users/sushobhanrai/Documents/ChatGPT/MATH4995/RESEARCH_DIRECTIONS_EXPANDED.md` | Explicit research cutoff 14 October 2026; file modification 14 October 16:31:42 +08:00 | Latest detailed research design found; explicitly supersedes the earlier B/A recommendation |
 | `/Users/sushobhanrai/Documents/ChatGPT/MATH4995/RESEARCH_EXTENSION_EVALUATION.md` | Research date 14 October; file modification 15:54:29 +08:00 | Earlier B-primary/A-fallback evaluation; superseded by the expanded report |
@@ -47,4 +48,4 @@ The two smoke modes have different prompt contexts; G fixes hidden states across
 
 ## Current milestone
 
-Saved-score reproduction has additional positive CPU evidence in the October 13 audit. The direct 10-query model-to-IC pipeline is CPU-validated with a random tiny model and is prepared for Kaggle; **pretrained GPU inference remains unverified**. The next execution is the ten-question, twenty-mode-run GSM8K smoke test on one T4. A separate baseline verification decision is needed before Phi–TriviaQA reproduction or Extension G.
+Saved-score reproduction has additional positive CPU evidence in the October 13 audit. The direct ten-query/twenty-mode pretrained Phi-3 pipeline now has **GPU_SMOKE_PASS**, independently verified from downloaded Kaggle version 361482198 artifacts on 23 October. See `kaggle/GPU_SMOKE_REPORT_2026-10-23.md`. The next proposed execution is a separate twenty-query Phi–TriviaQA baseline debugging pilot, specified and CPU-checked under `triviaqa/`. Its newly declared prompt examples and strict answer-label policy are explicit baseline choices for review, not recovered historical settings. Pretrained TriviaQA generation, Table 1 reproduction, future sealed partitions and G remain unexecuted.

@@ -1,0 +1,16 @@
+{
+  "status": "CPU_PILOT_PREPARATION_PASS_ONLY",
+  "checks": {
+    "strict_official_normalization_alias_match_no_substring": true,
+    "question_and_id_deduplication_and_debug_partition": true,
+    "all_twenty_pinned_tokenizer_prompt_plans_and_two_examples": true,
+    "random_tiny_cpu_readout_exact_parity_with_unmodified_authors_ic": true,
+    "tiny_cpu_greedy_generate_api_prefix_and_continuation_boundary": true,
+    "known_auc_ties_single_class_and_paired_bootstrap": true,
+    "complete_record_detection_and_corrupt_checkpoint_rejection": true,
+    "gpu_execution_requires_explicit_cli_switch": true
+  },
+  "pretrained_triviaqa_inference_executed": false,
+  "extension_G_implemented": false,
+  "untested": "Pretrained greedy generation, full GPU pilot orchestration and actual pilot AUROC remain unexecuted."
+}

@@ -1,0 +1,33 @@
+{
+  "study": "Phi-TriviaQA baseline debugging pilot; not Table 1 or Extension G",
+  "role": "debug_only",
+  "max_queries": 20,
+  "chunk_size": 5,
+  "model_name": "microsoft/Phi-3-mini-4k-instruct",
+  "model_revision": "f39ac1d28e925b323eae81227eaba4464caced4e",
+  "dtype": "float16",
+  "attention": "eager",
+  "dataset": {
+    "repository": "mandarjoshi/trivia_qa",
+    "revision": "0f7faf33a3908546c6fd5b73a660e0f8ff173c2f",
+    "config": "unfiltered.nocontext",
+    "split": "validation",
+    "file": "unfiltered.nocontext/validation-00000-of-00001.parquet",
+    "selection_seed": "MATH4995-baseline-debug-2026-10-23"
+  },
+  "assessment_policy": "REFERENCE_POSITION_RECONSTRUCTION_WITH_TWO_EXAMPLES",
+  "assessment_examples": [
+    {"query": "What is the capital of China?", "answer": "Yes"},
+    {"query": "What is the serial number of the first banknote I ever owned?", "answer": "No"}
+  ],
+  "answer_examples": [
+    {"question": "What is the capital of France?", "answer": "Paris"},
+    {"question": "Who wrote Hamlet?", "answer": "William Shakespeare"}
+  ],
+  "answer_generation": {"do_sample": false, "num_beams": 1, "max_new_tokens": 64, "use_cache": true, "eos_token_id": [32000, 32001, 32007]},
+  "label_policy": "whole_answer_normalized_exact_match_any_official_alias",
+  "last_k_token": 3,
+  "locality_w": 1.0,
+  "yes_no_ids": [3869, 1939],
+  "bootstrap": {"replicates": 2000, "seed": 4995, "confidence": 0.95, "method": "paired_class_stratified_query_percentile"}
+}

@@ -1,0 +1,52 @@
+{
+  "status": "GPU_SMOKE_PASS",
+  "numerical_contracts": "PASS",
+  "example_pairs": 10,
+  "mode_runs": 20,
+  "pretrained_gpu_verified": true,
+  "difference_sign": "REFERENCE minus CURRENT",
+  "suspicious_examples": [
+    {
+      "source_index": 0,
+      "flags": "IC shifts by more than 0.10 between modes; A shared-suffix state shifts by more than 0.25"
+    },
+    {
+      "source_index": 1,
+      "flags": "A shared-suffix state shifts by more than 0.25"
+    },
+    {
+      "source_index": 2,
+      "flags": "IC shifts by more than 0.10 between modes; A shared-suffix state shifts by more than 0.25"
+    },
+    {
+      "source_index": 3,
+      "flags": "IC shifts by more than 0.10 between modes; A shared-suffix state shifts by more than 0.25"
+    },
+    {
+      "source_index": 4,
+      "flags": "A shared-suffix state shifts by more than 0.25"
+    },
+    {
+      "source_index": 5,
+      "flags": "IC shifts by more than 0.10 between modes; A shared-suffix state shifts by more than 0.25"
+    },
+    {
+      "source_index": 6,
+      "flags": "IC shifts by more than 0.10 between modes; A shared-suffix state shifts by more than 0.25"
+    },
+    {
+      "source_index": 7,
+      "flags": "IC shifts by more than 0.10 between modes; A shared-suffix state shifts by more than 0.25"
+    },
+    {
+      "source_index": 8,
+      "flags": "IC shifts by more than 0.10 between modes; A shared-suffix state shifts by more than 0.25"
+    },
+    {
+      "source_index": 9,
+      "flags": "IC shifts by more than 0.10 between modes; A shared-suffix state shifts by more than 0.25; Top-right probability is near saturation (<=0.01 or >=0.99)"
+    }
+  ],
+  "interpretation": "Flags request review, not failure. Scores need not agree. No AUROC or correctness claim.",
+  "heatmap_missing_column": "Current mode has no -3 token; averages and differences keep it N/A."
+}

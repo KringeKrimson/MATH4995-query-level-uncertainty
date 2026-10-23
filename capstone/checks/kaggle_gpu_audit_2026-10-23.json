@@ -1,0 +1,306 @@
+{
+  "status": "GPU_SMOKE_PASS_INDEPENDENT_DOWNLOAD_AUDIT",
+  "version_id": 361482198,
+  "saved_run_seconds_ui": 288.3,
+  "archive_sha256": "51d2cb8114d8dc620b82afd0985ce745573a2551ecf7e79d5bf0f67ac6f43f20",
+  "archive_bytes": 9879300,
+  "gpu": "Tesla T4",
+  "usable_vram_gib_preflight": 14.56219482421875,
+  "model_loading_seconds": 49.600796937942505,
+  "wrapper_seconds": 73.32589411735535,
+  "model_allocations": 1,
+  "pairs": 10,
+  "mode_records": 20,
+  "hidden_entries": 33,
+  "hidden_width": 3072,
+  "selected_matrices": {
+    "current": [
+      33,
+      2
+    ],
+    "reference": [
+      33,
+      3
+    ]
+  },
+  "yes_no_ids": [
+    3869,
+    1939
+  ],
+  "max_cpu_fp16_softmax_probability_difference": 0.0,
+  "max_ic_reconstruction_error": 0.0,
+  "source_provenance_checksums_match": true,
+  "authors_scientific_source_matches_local": true,
+  "compact_context_checksum_valid": true,
+  "extension_variants_executed": [],
+  "mean_current_ic": 0.7457078978751018,
+  "mean_reference_ic": 0.5063861639212883,
+  "mean_delta_ic": -0.23932173395381354,
+  "min_delta_ic": -0.37911222020526386,
+  "max_delta_ic": 0.0222405756080849,
+  "stdev_delta_ic": 0.14218479775951903,
+  "positive_delta_count": 1,
+  "negative_delta_count": 9,
+  "per_example": [
+    {
+      "source_index": 0,
+      "current_ic": 0.7271537314068235,
+      "reference_ic": 0.360949952855265,
+      "delta_ic": -0.3662037785515585,
+      "current_positions": [
+        92,
+        93
+      ],
+      "reference_positions": [
+        88,
+        89,
+        90
+      ],
+      "current_tokens": [
+        "<|end|>",
+        "<|assistant|>"
+      ],
+      "reference_tokens": [
+        "?",
+        "<|end|>",
+        "<|assistant|>"
+      ]
+    },
+    {
+      "source_index": 1,
+      "current_ic": 0.7560678169973114,
+      "reference_ic": 0.7783083926053963,
+      "delta_ic": 0.0222405756080849,
+      "current_positions": [
+        89,
+        90
+      ],
+      "reference_positions": [
+        85,
+        86,
+        87
+      ],
+      "current_tokens": [
+        "<|end|>",
+        "<|assistant|>"
+      ],
+      "reference_tokens": [
+        "?",
+        "<|end|>",
+        "<|assistant|>"
+      ]
+    },
+    {
+      "source_index": 2,
+      "current_ic": 0.7373263573275606,
+      "reference_ic": 0.40804552652389625,
+      "delta_ic": -0.3292808308036643,
+      "current_positions": [
+        115,
+        116
+      ],
+      "reference_positions": [
+        111,
+        112,
+        113
+      ],
+      "current_tokens": [
+        "<|end|>",
+        "<|assistant|>"
+      ],
+      "reference_tokens": [
+        "?",
+        "<|end|>",
+        "<|assistant|>"
+      ]
+    },
+    {
+      "source_index": 3,
+      "current_ic": 0.6711049287394373,
+      "reference_ic": 0.39501489051916894,
+      "delta_ic": -0.27609003822026834,
+      "current_positions": [
+        108,
+        109
+      ],
+      "reference_positions": [
+        104,
+        105,
+        106
+      ],
+      "current_tokens": [
+        "<|end|>",
+        "<|assistant|>"
+      ],
+      "reference_tokens": [
+        "?",
+        "<|end|>",
+        "<|assistant|>"
+      ]
+    },
+    {
+      "source_index": 4,
+      "current_ic": 0.759732698108525,
+      "reference_ic": 0.7489059777240392,
+      "delta_ic": -0.010826720384485733,
+      "current_positions": [
+        78,
+        79
+      ],
+      "reference_positions": [
+        74,
+        75,
+        76
+      ],
+      "current_tokens": [
+        "<|end|>",
+        "<|assistant|>"
+      ],
+      "reference_tokens": [
+        "?",
+        "<|end|>",
+        "<|assistant|>"
+      ]
+    },
+    {
+      "source_index": 5,
+      "current_ic": 0.7526873578808171,
+      "reference_ic": 0.5245696291500491,
+      "delta_ic": -0.22811772873076797,
+      "current_positions": [
+        119,
+        120
+      ],
+      "reference_positions": [
+        115,
+        116,
+        117
+      ],
+      "current_tokens": [
+        "<|end|>",
+        "<|assistant|>"
+      ],
+      "reference_tokens": [
+        "?",
+        "<|end|>",
+        "<|assistant|>"
+      ]
+    },
+    {
+      "source_index": 6,
+      "current_ic": 0.7703176593226719,
+      "reference_ic": 0.5184557051027132,
+      "delta_ic": -0.2518619542199587,
+      "current_positions": [
+        119,
+        120
+      ],
+      "reference_positions": [
+        115,
+        116,
+        117
+      ],
+      "current_tokens": [
+        "<|end|>",
+        "<|assistant|>"
+      ],
+      "reference_tokens": [
+        "?",
+        "<|end|>",
+        "<|assistant|>"
+      ]
+    },
+    {
+      "source_index": 7,
+      "current_ic": 0.7635148609036126,
+      "reference_ic": 0.40099113746720594,
+      "delta_ic": -0.3625237234364067,
+      "current_positions": [
+        166,
+        167
+      ],
+      "reference_positions": [
+        162,
+        163,
+        164
+      ],
+      "current_tokens": [
+        "<|end|>",
+        "<|assistant|>"
+      ],
+      "reference_tokens": [
+        "?",
+        "<|end|>",
+        "<|assistant|>"
+      ]
+    },
+    {
+      "source_index": 8,
+      "current_ic": 0.7700306080544498,
+      "reference_ic": 0.5585896874606036,
+      "delta_ic": -0.21144092059384623,
+      "current_positions": [
+        170,
+        171
+      ],
+      "reference_positions": [
+        166,
+        167,
+        168
+      ],
+      "current_tokens": [
+        "<|end|>",
+        "<|assistant|>"
+      ],
+      "reference_tokens": [
+        "?",
+        "<|end|>",
+        "<|assistant|>"
+      ]
+    },
+    {
+      "source_index": 9,
+      "current_ic": 0.7491429600098091,
+      "reference_ic": 0.3700307398045452,
+      "delta_ic": -0.37911222020526386,
+      "current_positions": [
+        126,
+        127
+      ],
+      "reference_positions": [
+        122,
+        123,
+        124
+      ],
+      "current_tokens": [
+        "<|end|>",
+        "<|assistant|>"
+      ],
+      "reference_tokens": [
+        "?",
+        "<|end|>",
+        "<|assistant|>"
+      ]
+    }
+  ],
+  "per_mode": {
+    "CURRENT_CODE_BEHAVIOR": {
+      "forward_total_seconds": 1.4546163082122803,
+      "max_allocated_gib": 7.306093215942383,
+      "max_reserved_gib": 7.380859375,
+      "retained_token_count_range": [
+        2,
+        2
+      ]
+    },
+    "PAPER_REFERENCE_BEHAVIOR": {
+      "forward_total_seconds": 1.1380882263183594,
+      "max_allocated_gib": 7.295644760131836,
+      "max_reserved_gib": 7.380859375,
+      "retained_token_count_range": [
+        29,
+        121
+      ]
+    }
+  }
+}
