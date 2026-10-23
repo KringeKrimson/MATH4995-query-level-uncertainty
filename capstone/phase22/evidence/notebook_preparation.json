@@ -1,0 +1,14 @@
+{
+  "status": "CPU_PASS_SOURCE_BUNDLE_READY_NO_NEW_GPU_RUN_YET",
+  "source_commit": "dfad7f3f48b84d7ce5cc1ecb94c271b5c58e58d0",
+  "bundle_sha256": "5c20aeeb0fbbd1f82f6c4f79ed9ebaab4ff10c6801ce4d2e3cb5e635d34c1159",
+  "bundle_bytes": 9858636,
+  "private_dataset_ref": "sushobhanrai/math4995-debug32-source-dfad7f3",
+  "notebook_sha256": "9d225876da18ec5eaafa2aa34b4920686bc9c49ff7028c9cfa37133d9a4dfc8e",
+  "code_cells_compiled": 7,
+  "authorized_jobs": 1,
+  "questions": 32,
+  "old_pilot_unchanged": true,
+  "research_cohort_reserved": false,
+  "extension_G_implemented": false
+}
