@@ -1,0 +1,15 @@
+{
+  "status": "CPU_NOTEBOOK_PREPARATION_PASS_ONLY",
+  "source_commit": "8336a91175e76c2546afc99b563d0d93151d2fd4",
+  "source_bundle_sha256": "2dfb1ab2776e5b1565c236104adf970b645aba5869fa9a6987fbbe888a3caf70",
+  "source_bundle_file": "outputs/triviaqa-pilot-bundle/source-input/math4995-triviaqa-source.bundle",
+  "source_bundle_bytes": 9759516,
+  "notebook_sha256": "ea940044c93a1182992fe7f3a87afd51c58955461987584d871a4cc12104498c",
+  "seven_code_cells_compile": true,
+  "nested_preflights_compile": true,
+  "isolated_environment_cell_identical_to_successful_smoke": true,
+  "pretrained_pilot_executed": false,
+  "bundle_verified_and_runtime_files_match": true,
+  "restore_fresh_copy_and_ambiguity_checks_pass": true,
+  "only_cell5_requests_pretrained_inference": true
+}
