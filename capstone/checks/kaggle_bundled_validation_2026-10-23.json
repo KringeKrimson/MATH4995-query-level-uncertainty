@@ -1,0 +1,27 @@
+{
+  "status": "CPU_PREPARATION_PASS_ONLY",
+  "seven_code_cells_compile": true,
+  "nested_preflight_compile_count": 2,
+  "all_cells_unexecuted": true,
+  "cells_3_to_7_byte_identical": true,
+  "git_bundle_verified": true,
+  "bundle_sha256": "798b2e8a118c9bc16782a1d895fdc125e0020ee77701aa1a5fb0a5e98da8c575",
+  "bundle_commit": "3a09e266c1c72f324048e34f4d5e74b2e13c9b52",
+  "scientific_source_and_colab_byte_identical": [
+    "capstone/run_dual_smoke.py",
+    "capstone/contracts.py",
+    "capstone/config.json",
+    "capstone/modes.py",
+    "capstone/analyze_dual.py",
+    "capstone/colab/MATH4995_phase1_smoke.ipynb",
+    "ql_uncertainty/baselines.py",
+    "ql_uncertainty/internal_confidence.py",
+    "ql_uncertainty/__init__.py",
+    "ql_uncertainty/utils.py",
+    "ql_uncertainty/inference.py",
+    "ql_uncertainty/prompt.py"
+  ],
+  "notebook_sha256": "af782fde378e473abb9536880d42ac920750bc1771defe19d93d7fca54eae8d4",
+  "existing_offline_suite_rerun": "CPU_PREPARATION_PASS; see outputs/kaggle-execution-2026-10-23/offline-validation",
+  "pretrained_gpu_pass": false
+}

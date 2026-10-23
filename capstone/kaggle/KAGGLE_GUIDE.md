@@ -2,6 +2,8 @@
 
 Prepared 22 October 2026. This is the primary execution route; `capstone/colab/MATH4995_phase1_smoke.ipynb` is retained unchanged as the fallback. No Kaggle job has been submitted or run during preparation.
 
+**October 23 execution update:** the live Kaggle image uses Python 3.13, and this account has no `GH_TOKEN` secret. The current execution uses the credential-free bundled-source notebook with isolated Python 3.11; follow [BUNDLED_EXECUTION.md](BUNDLED_EXECUTION.md) for setup cells 1–2. The original workflow below is preserved, including the shared cells 3–7, result inspection, PASS criteria and recovery procedure. Actual run status is recorded separately in `../checks/kaggle_execution_attempt_2026-10-23.json`; preparation checks alone do not establish GPU success.
+
 ## What you will run
 
 Upload **`MATH4995_kaggle_dual_smoke.ipynb`** from this folder. It calls the tested Phase 1.5 inference pipeline without editing it: exactly ten bundled GSM8K questions, both `CURRENT_CODE_BEHAVIOR` and `PAPER_REFERENCE_BEHAVIOR`, one shared pinned Phi-3-mini-4k-instruct model in FP16, batch size one. All original checks, hidden-state captures, probabilities and numerical comparisons remain enabled.
