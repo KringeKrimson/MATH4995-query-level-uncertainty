@@ -1,0 +1,12 @@
+{
+  "status": "NATIVE_SAVED_CAPTURE_COMPLETE_PENDING_INDEPENDENT_DOWNLOAD_GATE",
+  "version": 361691382,
+  "native_runtime_seconds": 1930,
+  "native_runtime_display": "32m10s",
+  "native_records": 2000,
+  "native_chunks": 80,
+  "native_archive_bytes": 1141449417,
+  "native_archive_sha256": "8756a5dc66564500d387f35dab13f142892c793fd1c5058b965146e25d79d9a4",
+  "outcomes_unsealed": false,
+  "scientific_PASS_claimed": false
+}

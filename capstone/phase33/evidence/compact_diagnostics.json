@@ -1,0 +1,62 @@
+{
+  "R1": {
+    "margin_spearman": {
+      "defined": 97,
+      "min": 0.7597112359931715,
+      "median": 0.9979550884887721,
+      "max": 1.0
+    },
+    "margin_spearman_vs_R1": {
+      "defined": 97,
+      "min": 1.0,
+      "median": 1.0,
+      "max": 1.0
+    },
+    "cell_probability_AUROC_delta_vs_R0_range": [
+      -0.007902448815736651,
+      0.03667703733440386
+    ],
+    "margin_ties_created": 38,
+    "margin_ties_broken": 41
+  },
+  "R2": {
+    "margin_spearman": {
+      "defined": 97,
+      "min": 0.7539925642988977,
+      "median": 0.994483325616694,
+      "max": 1.0
+    },
+    "margin_spearman_vs_R1": {
+      "defined": 97,
+      "min": 0.9844261351065338,
+      "median": 0.9976319190320917,
+      "max": 1.0
+    },
+    "cell_probability_AUROC_delta_vs_R0_range": [
+      -0.014366218386190233,
+      0.02464171015656369
+    ],
+    "margin_ties_created": 22,
+    "margin_ties_broken": 41
+  },
+  "R3": {
+    "margin_spearman": {
+      "defined": 97,
+      "min": 0.9999999996249999,
+      "median": 1.0,
+      "max": 1.0
+    },
+    "margin_spearman_vs_R1": {
+      "defined": 97,
+      "min": 0.7597112359931715,
+      "median": 0.9979550884887721,
+      "max": 1.0
+    },
+    "cell_probability_AUROC_delta_vs_R0_range": [
+      -9.333600963468136e-05,
+      0.03655008028904061
+    ],
+    "margin_ties_created": 1,
+    "margin_ties_broken": 0
+  }
+}

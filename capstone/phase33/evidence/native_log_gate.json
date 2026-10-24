@@ -1,0 +1,11 @@
+{
+  "status": "NATIVE_LOG_AND_TRANSFER_GATE_PASS",
+  "native_log_sha256": "4591bcb56c446366adf731c18185a0f71c00f87a000bb113417f16c04fe470df",
+  "native_log_bytes": 96849,
+  "all80_chunk_messages": true,
+  "serialized_outcome_fields_absent": true,
+  "traceback_absent": true,
+  "native_runtime_seconds_displayed": 1930,
+  "archive_transfer_complete": true,
+  "ciphertext_gate_report_sha256": "10203ce1b312e309a44a86f7a2e4a43080fed60c18808d29c50377f842ed77ea"
+}

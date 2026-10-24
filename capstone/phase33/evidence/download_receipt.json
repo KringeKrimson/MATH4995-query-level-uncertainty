@@ -1,0 +1,10 @@
+{
+  "status": "COMPLETE_REQUIRED_FILES_INDEPENDENTLY_VERIFIED",
+  "archive": "math4995-g-test2000-sealed-v1.zip",
+  "archive_sha256": "8756a5dc66564500d387f35dab13f142892c793fd1c5058b965146e25d79d9a4",
+  "archive_bytes": 1141449417,
+  "native_log_bytes": 96849,
+  "archive_members": 4116,
+  "source_notebook_and_metadata_downloaded": true,
+  "note": "SDK recursive output listing encountered a connection reset after the complete archive was downloaded. Native log was separately retrieved through the official first-page output response. Exact archive hash/CRC and every required member passed; no additional output download or GPU rerun is necessary."
+}

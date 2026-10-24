@@ -1,0 +1,20 @@
+{
+  "status": "FINAL_TEST2000_RESULTS_PACKAGE_VALIDATION_PASS",
+  "heldout_records": 2000,
+  "encrypted_chunks": 80,
+  "complete_scientific_unseal": true,
+  "independent_mathematical_and_pair_matrix_bootstrap_replay": true,
+  "primary_interval_inside_practical_margin": true,
+  "primary_interval_excludes_zero": false,
+  "all_aggregate_copies_identical": true,
+  "figure_families": 7,
+  "figure_files": 21,
+  "all_seven_final_PNGs_visually_inspected": true,
+  "figure_cosmetic_changes_only": "Color display ranges and legend placement; statistical definitions unchanged",
+  "local_report_links_exist": true,
+  "raw_records_query_tables_arrays_key_and_archives_excluded_from_Git_package": true,
+  "original_authors_source_unchanged": true,
+  "scientific_source_24_files_unchanged_plus_explicitly_approved_JSONL_reader_fix": true,
+  "temperature_sha256": "020f9f36b0bd32eea11e9af78011d513a7fa1846e0cc5d0ab2dcf5a08aedfd7c",
+  "amended_lock_sha256": "88447d0536b73ce92f0f0c81d4206ca85097e950a6d1d1931908d137c3d119b4"
+}

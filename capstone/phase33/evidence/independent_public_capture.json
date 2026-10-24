@@ -1,0 +1,24 @@
+{
+  "status": "INDEPENDENT_ENCRYPTED_CAPTURE_GATE_PASS",
+  "records": 2000,
+  "chunks": 80,
+  "archive_sha256": "8756a5dc66564500d387f35dab13f142892c793fd1c5058b965146e25d79d9a4",
+  "archive_bytes": 1141449417,
+  "archive_members": 4116,
+  "exact_reserved_membership": true,
+  "archive_crc_paths_duplicates": true,
+  "all_ciphertext_receipts_and_binding_headers": true,
+  "unique_nonce_and_wrapped_key_counts": [
+    2000,
+    2000
+  ],
+  "source_runtime_and_scientific_lock": true,
+  "single_batch_T4_model_allocation": true,
+  "saved_code_cells_identical": true,
+  "private_dataset_and_notebook_metadata": true,
+  "no_plaintext_outcome_record_files_or_log_fields": true,
+  "private_key_loaded": false,
+  "outcomes_decrypted": false,
+  "scientific_outcome_validation": "pending authorized local unseal",
+  "amended_lock_sha256": "88447d0536b73ce92f0f0c81d4206ca85097e950a6d1d1931908d137c3d119b4"
+}
