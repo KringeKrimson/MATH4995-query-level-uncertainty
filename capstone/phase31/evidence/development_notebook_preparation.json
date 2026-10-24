@@ -1,0 +1,14 @@
+{
+  "status": "DEVELOPMENT_PREPARED_ONLY_NOT_UPLOADED_OR_EXECUTED",
+  "source_commit": "36702cb48b573bf4c287ac7eafe17c6eeec64489",
+  "bundle_sha256": "db5458959c4a45cb9950fbed4124d5e3ed3e975e9c6ff523b7dedea2a1e19e19",
+  "bundle_bytes": 10141748,
+  "development_data_sha256": "b9adfa9b5cf6d3242847411ee64e82aa62375eaec77098d83a3f2958361d84b5",
+  "cohort_manifest_sha256": "e11894a0f0433d52598270f53c34192ca5edccc5c5d5485b0dab5c4940a88ce0",
+  "temperature_sha256": "020f9f36b0bd32eea11e9af78011d513a7fa1846e0cc5d0ab2dcf5a08aedfd7c",
+  "raw_test_data_included": false,
+  "execution_authorized": false,
+  "notebook_sha256": "cb48418c2f7392dfc0e9c82f6b56be6dae6dd8f1f958c8c15d693ed6be0bafa4",
+  "compiled_code_cells": 7,
+  "environment_cell_byte_identical_to_reference": true
+}

@@ -1,0 +1,15 @@
+{
+  "status": "PHASE31_FINAL_CPU_INTEGRITY_PASS",
+  "reference_archive_and_temperature_bytes_unchanged": true,
+  "debug32_archive_unchanged": true,
+  "sealed_test_export_hash_unchanged_content_not_opened": true,
+  "authors_baseline_Colab_reference_readouts_checkpoints_and_Phase3_protocol_unchanged": true,
+  "development_notebook_runtime_matches_source_commit": "36702cb48b573bf4c287ac7eafe17c6eeec64489",
+  "temperature_sha256": "020f9f36b0bd32eea11e9af78011d513a7fa1846e0cc5d0ab2dcf5a08aedfd7c",
+  "reference_jobs": 1,
+  "reference_retries": 0,
+  "development_jobs": 0,
+  "test_jobs": 0,
+  "development_inputs_uploaded": false,
+  "raw_data_or_tensor_files_staged": false
+}

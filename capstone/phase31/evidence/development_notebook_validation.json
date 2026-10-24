@@ -1,0 +1,14 @@
+{
+  "status": "DEVELOPMENT_NOTEBOOK_CPU_FIXTURES_PASS",
+  "code_cells_compiled": 7,
+  "all_cells_unexecuted_in_delivered_notebook": true,
+  "environment_cell_byte_identical_to_successful_reference": true,
+  "local_private_source_clone_detached_pin_and_cohort_temperature_checks": true,
+  "private_input_exact_files_no_raw_test_data": true,
+  "synthetic_captured_restore_and_temperature_mismatch_rejection": true,
+  "synthetic_partial_archive_preserves_staging_evidence": true,
+  "GPU_cells_executed": false,
+  "development_inference": false,
+  "test_data_opened": false,
+  "nbformat_library_validation": "Not available in local environment; JSON/schema structure, compilation and executed CPU fixtures checked directly."
+}
