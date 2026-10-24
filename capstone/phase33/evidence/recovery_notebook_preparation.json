@@ -1,0 +1,18 @@
+{
+  "status": "APPROVED_RECOVERY_NOTEBOOK_CPU_PREPARED",
+  "source_commit": "327dfd84634dbb2d16d290e91fbc9742d097c639",
+  "bundle_sha256": "0568e5674af9d2e1f6347526749df30d8e8978f22abca9c5e3a4e6134dfbf098",
+  "bundle_bytes": 11135681,
+  "analysis_lock_sha256": "88447d0536b73ce92f0f0c81d4206ca85097e950a6d1d1931908d137c3d119b4",
+  "original_analysis_lock_sha256": "6efc789d647798b3ef685907b90f4a0eabcf829b5c9c160def6e670e07a7666d",
+  "test_input_sha256": "8dc84395a1e90808583b41ffe6bb34a56547959b4ff35293d4c958780b1a5203",
+  "temperature_sha256": "020f9f36b0bd32eea11e9af78011d513a7fa1846e0cc5d0ab2dcf5a08aedfd7c",
+  "notebook_sha256": "b5a0381e1b3fcc96899374810535970f09910713912b0ed1f94371db89415952",
+  "code_cells": 7,
+  "all_cells_unexecuted": true,
+  "only_code_changes_from_original_notebook": "source commit, source bundle checksum and amended lock checksum",
+  "raw_input_byte_identical": true,
+  "private_key_included": false,
+  "failed_version": 361687544,
+  "user_approved_recovery_submissions": 1
+}
