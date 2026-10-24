@@ -1,0 +1,9 @@
+{
+  "status": "SYNTHETIC_DEVELOPMENT_ANALYSIS_CPU_PASS",
+  "tie_aware_rank_AUROC_vs_independent_pairs": true,
+  "perfect_reversed_tied_one_class_cases": true,
+  "positive_scale_ranking_and_reversal_counts": true,
+  "paired_bootstrap_identity_zero_and_seed_reproducibility": true,
+  "development_or_test_outcomes_read": false,
+  "new_GPU_inference": false
+}
