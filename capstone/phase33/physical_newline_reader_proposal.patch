@@ -1,0 +1,5 @@
+--- a/capstone/triviaqa/workflow.py
++++ b/capstone/triviaqa/workflow.py
+@@ -23 +23 @@
+-    return [json.loads(s) for s in Path(path).read_text().splitlines() if s.strip()]
++    return [json.loads(s) for s in Path(path).read_text().split('\n') if s.strip()]

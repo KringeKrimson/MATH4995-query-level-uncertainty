@@ -1,0 +1,19 @@
+{
+  "status": "FAILED_BEFORE_MODEL_LOADING_OR_TEST_INFERENCE",
+  "saved_version_id": 361687544,
+  "kaggle_status": "ERROR",
+  "saved_wall_seconds_displayed": 199,
+  "model_loading_seconds": null,
+  "model_allocations": 0,
+  "generated_answers": 0,
+  "completed_records": 0,
+  "completed_chunks": 0,
+  "test_outcomes_unsealed": false,
+  "primary_analysis_run": false,
+  "archive_bytes": 2272,
+  "archive_sha256": "3fdbc5414c6b00a413790e0800091e470dec1aa96aa572564a397a6252f22556",
+  "archive_path_duplicate_crc_checks": "PASS",
+  "saved_code_cells_match_frozen": true,
+  "failure": "Frozen JSONL reader uses str.splitlines(), which splits four literal U+0085 characters inside a valid JSON string at reserved index1600. JSON physical LF records=2000; splitlines segments=2004.",
+  "scientific_settings_or_locked_source_changed": false
+}

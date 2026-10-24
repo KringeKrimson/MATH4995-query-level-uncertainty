@@ -1,0 +1,18 @@
+{
+  "status": "UNAPPLIED_TRANSPORT_READER_FIX_CPU_VALIDATED",
+  "exact_test_rows": 2000,
+  "independent_raw_decoder_records_identical": true,
+  "question_bytes_and_hashes_preserved": true,
+  "all_pinned_prompt_and_token_plans_identical_across_independent_parsers": true,
+  "reference_and_development_parsing_unchanged": true,
+  "assessment_length_range": [
+    93,
+    322
+  ],
+  "max_answer_input_tokens": 311,
+  "original_lock_unchanged": true,
+  "patch_applied": false,
+  "GPU_inference_executed": false,
+  "outcomes_accessed": false,
+  "required_decision": "Approve the one-line physical-newline JSONL parsing correction and a transparently versioned ingestion/source-lock/notebook amendment before one recovery submission; retain all scientific settings, input bytes and 2000 IDs."
+}
