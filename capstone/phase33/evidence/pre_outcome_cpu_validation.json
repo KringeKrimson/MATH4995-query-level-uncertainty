@@ -1,0 +1,12 @@
+{
+  "status": "PRE_OUTCOME_SUPPLEMENT_CPU_VALIDATION_PASS",
+  "all_new_scripts_compile": true,
+  "independent_pair_matrix_bootstrap_1000_draw_fixture": true,
+  "undefined_metric_fixture": true,
+  "direct_CLI_missing_authorization_rejected_before_data_access": true,
+  "immutable_lock_pass": true,
+  "locked_source_files": 25,
+  "pretrained_inference_in_this_check": false,
+  "test_outcomes_accessed": false,
+  "note": "A nested subprocess fixture encountered a local OpenMP shared-memory sandbox error; direct CLI invocation verified the intended fail-closed gate. This did not touch the Kaggle experiment."
+}
