@@ -1,0 +1,16 @@
+{
+  "status": "APPROVED_INGESTION_ONLY_AMENDMENT_CPU_PASS",
+  "original_lock_sha256": "6efc789d647798b3ef685907b90f4a0eabcf829b5c9c160def6e670e07a7666d",
+  "amended_lock_sha256": "88447d0536b73ce92f0f0c81d4206ca85097e950a6d1d1931908d137c3d119b4",
+  "changed_locked_files": [
+    "capstone/triviaqa/workflow.py"
+  ],
+  "all_AST_except_read_jsonl_unchanged": true,
+  "all_other_24_locked_file_hashes_unchanged": true,
+  "primary_statistics_and_scientific_settings_unchanged": true,
+  "real_runner_read_authorized_rows_2000_PASS": true,
+  "data_sha256": "8dc84395a1e90808583b41ffe6bb34a56547959b4ff35293d4c958780b1a5203",
+  "temperature_sha256": "020f9f36b0bd32eea11e9af78011d513a7fa1846e0cc5d0ab2dcf5a08aedfd7c",
+  "private_key_unchanged_local_only": true,
+  "inference_or_outcome_access": false
+}

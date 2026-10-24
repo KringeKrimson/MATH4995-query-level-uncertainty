@@ -1,5 +1,5 @@
 {
-  "version": "G-test-code-analysis-lock-v1",
+  "version": "G-test-code-analysis-lock-v1.1-physical-newline-ingestion",
   "code_analysis_finalized": true,
   "source_sha256": {
     "capstone/extension_g/checkpoints.py": "1bb2d4425ee777275eb56671c69206c21c76cf5d66e80b40fb1d1b43491b6f88",
@@ -20,7 +20,7 @@
     "capstone/phase32/test_workflow/sealing.py": "163e43dbfd3f72bc9c7468bbde8d428dcc34d61e2c2587e6cef4c04147028f09",
     "capstone/phase32/test_workflow/test_statistics.py": "9dca54fe13d0fc36484b8903629f594f926730f87b8311e014edd829541364e7",
     "capstone/phase32/verify_analysis.py": "d5f1f2b58f4e33c7b60d5cb09275d7b7d7f489d5ff295e5c688cb3ee200fd190",
-    "capstone/triviaqa/workflow.py": "91ea13026627d397ce6517b65d9d50a3ea80c1254a4400c4ca7a0f5cc16317f9",
+    "capstone/triviaqa/workflow.py": "efac10a87c7a21678a126c9102d049725617075b0d6bd60016d4d6d224a6eda0",
     "capstone/triviaqa_v2/evaluation.py": "a71356771c380562890606931cd05bdf926e4a0c606626c175fe6d35c85b5715",
     "capstone/triviaqa_v2/protocol.json": "e11dcf56e4e61261b72da7ea81569ad20da7398a42eb04e16b3b9276d21664a9",
     "capstone/triviaqa_v2/workflow.py": "27a8d8317b1b9f355815d6e730b6a33cc57d20c3ee95a52431c727440c40d03c",
@@ -44,5 +44,13 @@
   "primary_method_selection": false,
   "execution_authorized": false,
   "unseal_authorized": false,
-  "requirement": "CPU preparation must PASS; this lock never grants execution or unseal authorization"
+  "requirement": "CPU preparation must PASS; this lock never grants execution or unseal authorization",
+  "ingestion_amendment": {
+    "prior_lock_sha256": "6efc789d647798b3ef685907b90f4a0eabcf829b5c9c160def6e670e07a7666d",
+    "authorization": "User explicitly approved validated reader fix and one recovery run in Phase3.3",
+    "scope": "Physical newline JSONL parsing only; no scientific or statistical definition changed",
+    "failed_saved_version": 361687544,
+    "failed_model_allocations": 0,
+    "original_lock_copy": "capstone/phase33/ingestion_amendment_v1.1/original_code_analysis_lock_v1.json"
+  }
 }

@@ -20,7 +20,7 @@ from support import checkpoint_zip, export_readout_context, sha, snapshot_source
 
 
 def read_jsonl(path):
-    return [json.loads(s) for s in Path(path).read_text().splitlines() if s.strip()]
+    return [json.loads(s) for s in Path(path).read_text().split('\n') if s.strip()]
 
 
 def canonical_question(text):
