@@ -9,7 +9,8 @@ def sha(path):
 def canonical(v):return json.dumps(v,sort_keys=True,separators=(',',':')).encode()
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--archive',type=Path,required=True);p.add_argument('--extract-to',type=Path,required=True);p.add_argument('--saved-notebook',type=Path,required=True);p.add_argument('--report',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--archive',type=Path,required=True);p.add_argument('--expected-sha',required=True);p.add_argument('--expected-bytes',type=int,required=True);p.add_argument('--extract-to',type=Path,required=True);p.add_argument('--saved-notebook',type=Path,required=True);p.add_argument('--report',type=Path,required=True);a=p.parse_args()
+    assert a.archive.stat().st_size==a.expected_bytes and sha(a.archive)==a.expected_sha
     if a.extract_to.exists():raise ValueError('Fresh extraction directory required; no merge')
     a.extract_to.mkdir(parents=True,mode=0o700)
     with zipfile.ZipFile(a.archive) as z:
