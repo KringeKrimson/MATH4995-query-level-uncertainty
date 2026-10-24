@@ -1,5 +1,7 @@
 # Phase 3.3 — execution attempt and ingestion blocker
 
+**Historical failure report.** The user subsequently explicitly approved the proposed reader fix, a transparently versioned lock/notebook and one recovery submission. That correction is committed in `327dfd8`; recovery notebook `c9f8c31` runs as Kaggle saved version361691382. The findings below describe the original pre-inference failure, not the recovery's eventual result. No result is inferred from recovery submission.
+
 24 October 2026, Hong Kong. **Execution FAIL before model loading or test inference. No held-out scientific result exists.**
 
 The single authorized saved submission is [private Kaggle version 361687544](https://www.kaggle.com/code/sushobhanrai/math4995-g-test2000-sealed-v1?scriptVersionId=361687544), version 1, created with Save Version → Save & Run All. No interactive cell run or automatic retry occurred. Reference500, development500 and previous debugging jobs were not rerun.
