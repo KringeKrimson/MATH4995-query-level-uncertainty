@@ -1,0 +1,28 @@
+{
+  "status": "RESERVATION_INTEGRITY_PASS",
+  "manifest_sha256": "e11894a0f0433d52598270f53c34192ca5edccc5c5d5485b0dab5c4940a88ce0",
+  "partition_counts": {
+    "reference": 500,
+    "development": 500,
+    "sealed_test": 2000
+  },
+  "integrity": {
+    "unique_ids": 3000,
+    "unique_hashes": 3000,
+    "unique_components": 3000,
+    "partition_intersections": 0,
+    "exposure_component_intersections": 0,
+    "debug_component_intersections": 0,
+    "reference_contains_gold_metadata": false,
+    "model_outputs_accessed": false,
+    "test_outcomes_exist": false
+  },
+  "recomputed_capacity_matches_all_phase22_counts": true,
+  "source_and_exposure_hashes_verified": true,
+  "partition_data_hashes": {
+    "reference": "fee344860e89c323699f4d1b272428b5da76e5e3af892d51289dd38aee2af6f8",
+    "development": "b9adfa9b5cf6d3242847411ee64e82aa62375eaec77098d83a3f2958361d84b5",
+    "sealed_test": "8dc84395a1e90808583b41ffe6bb34a56547959b4ff35293d4c958780b1a5203"
+  },
+  "gpu_executed": false
+}

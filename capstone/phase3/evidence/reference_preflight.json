@@ -1,0 +1,43 @@
+{
+  "status": "REFERENCE_ONLY_TOKENIZER_PASS",
+  "identity": {
+    "role": "G_REFERENCE_ONLY_500",
+    "cohort_sha256": "e11894a0f0433d52598270f53c34192ca5edccc5c5d5485b0dab5c4940a88ce0",
+    "data_sha256": "fee344860e89c323699f4d1b272428b5da76e5e3af892d51289dd38aee2af6f8",
+    "source_sha256": {
+      "capstone/extension_g/reference.py": "35cb43cf16ab58e844da1d9626b681460e401502aadcf19975109f1e8b2fd4a3",
+      "capstone/extension_g/readouts.py": "bd080a16456e517b23ec91233e74002c5d16e1d92226d79b97708403e97fabc2",
+      "capstone/extension_g/checkpoints.py": "1bb2d4425ee777275eb56671c69206c21c76cf5d66e80b40fb1d1b43491b6f88",
+      "capstone/phase3/protocol_v1.json": "56fbc6c19ace2454226ac88affef57b907c4c4b505e6eb226f3adb4192c851dd",
+      "capstone/phase3/cohort_manifest_v1.json": "e11894a0f0433d52598270f53c34192ca5edccc5c5d5485b0dab5c4940a88ce0",
+      "capstone/triviaqa_v2/workflow.py": "27a8d8317b1b9f355815d6e730b6a33cc57d20c3ee95a52431c727440c40d03c",
+      "capstone/triviaqa_v2/evaluation.py": "a71356771c380562890606931cd05bdf926e4a0c606626c175fe6d35c85b5715",
+      "capstone/triviaqa_v2/protocol.json": "e11dcf56e4e61261b72da7ea81569ad20da7398a42eb04e16b3b9276d21664a9",
+      "capstone/triviaqa/workflow.py": "91ea13026627d397ce6517b65d9d50a3ea80c1254a4400c4ca7a0f5cc16317f9",
+      "capstone/kaggle/support.py": "c2e6c9b7d5308884ab1bad5fa5d7674f3e41f3c2ac6abc656b253c4115f9cedf",
+      "ql_uncertainty/internal_confidence.py": "554cf53080962681077de465d27e940548bf6aa610d48fcd2ee1e0b68c5a6a71",
+      "ql_uncertainty/prompt.py": "818b87b7157c4dad9939440f8ea0a2753f21c60d309227cd03162f8be25c548d",
+      "ql_uncertainty/utils.py": "3e6f4e68ce8ad142591f5e45526ef8c36b4b4a1b00b5a286e9d67d156b376087"
+    },
+    "versions": {
+      "torch": "2.6.0",
+      "transformers": "4.49.0",
+      "numpy": "1.26.4",
+      "tokenizers": "0.21.4",
+      "accelerate": "1.4.0",
+      "huggingface-hub": "0.36.2"
+    },
+    "python": "3.11.3 (v3.11.3:f3909b8bc8, Apr  4 2023, 20:12:10) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "scientific_backend": "CPU torch float32 one thread; active FP16 head upcast; float64 scale reduction",
+    "original_backend": "one T4 FP16 eager",
+    "chunk_size": 25,
+    "no_answers_labels_or_development_test": true,
+    "phi3_library_sha256": "c5ed441c31cf9a6f6f295ebe717e2ab66268461495b3d0c26144ad1c3c99d5f0"
+  },
+  "n": 500,
+  "model_loaded": false,
+  "assessment_length_min": 94,
+  "assessment_length_max": 207,
+  "three_positions_verified": true,
+  "no_gold_reference_fields": true
+}

@@ -1,0 +1,33 @@
+{
+  "status": "PHASE3_CPU_SCIENTIFIC_VALIDATION_PASS",
+  "checks": {
+    "reserved_membership_label_free_reference_and_unchanged_analysis_lock": true,
+    "raw_RMS_only_full_gamma_independent_F64_mathematical_references_and_no_mutation": true,
+    "all_four_final_rows_bitwise_identical_gamma_nontrivial_and_no_double_norm": true,
+    "original_attenuation_and_independent_common_IC_reconstruction": true,
+    "invalid_dimensions_temperatures_and_nonfinite_inputs_rejected": true,
+    "reference_only_500_temperature_fit_independent_reduction_floor_and_contamination_rejection": true,
+    "R3_exact_arithmetic_rank_invariance_and_float32_sigmoid_saturation_ties_explicit": true,
+    "real_exposed_tensor_reference_record_validation_rejects_labels_and_position_corruption": true,
+    "all32_exposed_cache_indexing_same_states_answers_labels_immutable_FP16_separate_and_F64_math": true,
+    "atomic_record_roundtrip_no_overwrite_chunk_idempotence_restore_and_corruption_rejection": true,
+    "random_tiny_CPU_assessment_prefill_identical_before_after_generation_no_model_mutation": true,
+    "explicit_GPU_gate_complete_checkpoint_no_model_and_identity_mismatch_before_allocation": true
+  },
+  "debug32_FP32_margin_max_abs_error_vs_F64": {
+    "R0": 0.00025852909311652184,
+    "R1": 3.37732199113816e-05,
+    "R2": 3.37732199113816e-05
+  },
+  "debug32_max_scientific_R0_IC_minus_original_FP16_IC_abs": 0.00291171064831075,
+  "mathematical_tolerance": {
+    "rtol": 2e-05,
+    "atol": 0.0002
+  },
+  "test_data_used": "synthetic and already exposed debug32 only; reference questions tokenizer-only",
+  "research_temperatures_fitted": false,
+  "reference_GPU_executed": false,
+  "development_test_outcomes_accessed": false,
+  "original_artifacts_and_sources_unchanged": true,
+  "untested": "Actual500 pretrained assessment execution, GPU interruptions and runtime/memory remain unexecuted. Synthetic fixture temperatures are not research temperatures."
+}

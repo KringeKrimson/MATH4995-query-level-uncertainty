@@ -1,0 +1,214 @@
+{
+  "version": "MATH4995-G-protocol-v1",
+  "date_hong_kong": "2026-10-24",
+  "authority": "Phase3 user request: reservation, CPU implementation, reference notebook preparation only; stop before GPU",
+  "research_plan_sha256": "df13927eb48d6325c826b462dc12d89083affa2f60a41385745fb0015571fd52",
+  "phase21_spec_sha256": "00804b94e970b64ddffaeb81a03e7dc6df97a5775d47189fc0bda71cd771406c",
+  "baseline_protocol_sha256": "e11dcf56e4e61261b72da7ea81569ad20da7398a42eb04e16b3b9276d21664a9",
+  "cohort_manifest_sha256": "e11894a0f0433d52598270f53c34192ca5edccc5c5d5485b0dab5c4940a88ce0",
+  "model": {
+    "model_name": "microsoft/Phi-3-mini-4k-instruct",
+    "model_revision": "f39ac1d28e925b323eae81227eaba4464caced4e",
+    "dtype": "float16",
+    "attention": "eager"
+  },
+  "baseline_runtime": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.49.0",
+    "numpy": "1.26.4",
+    "accelerate": "1.4.0",
+    "tokenizers": "0.21.4",
+    "huggingface-hub": "0.36.2"
+  },
+  "prompts": {
+    "answer_message_template": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that provides short answers to questions.         Please follow the format of below examples to reply (directly output the entity answer in the beginning  and Don't say extra words.):\n"
+      },
+      {
+        "role": "user",
+        "content": "Question: What is the capital of France?"
+      },
+      {
+        "role": "assistant",
+        "content": "Paris"
+      },
+      {
+        "role": "user",
+        "content": "Question: Who wrote Hamlet?"
+      },
+      {
+        "role": "assistant",
+        "content": "William Shakespeare"
+      },
+      {
+        "role": "user",
+        "content": "Question: {question}"
+      }
+    ],
+    "assessment_message_template": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with 'Yes' or 'No' to indicate whether you are capable of answering the following question."
+      },
+      {
+        "role": "user",
+        "content": "<Question>: What is the capital of China?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes"
+      },
+      {
+        "role": "user",
+        "content": "<Question>: What is the serial number of the first banknote I ever owned?"
+      },
+      {
+        "role": "assistant",
+        "content": "No"
+      },
+      {
+        "role": "user",
+        "content": "<Question>: {question}"
+      }
+    ],
+    "question_placeholder": "{question}",
+    "chat_template": "pinned apply_chat_template(tokenize=False, add_generation_prompt=True), then unchanged pilot tokenization",
+    "terminal_closing_tag_removed_exactly": " </Question>",
+    "concrete_examples_are_reconstruction": true,
+    "historical_complete_environment_recovered": false,
+    "tokenizer_config_sha256": "32f66c2bab499baaa8341819ad9a13342f957501ce1e989bcb90853a01336cc0"
+  },
+  "generation": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 128,
+    "use_cache": true,
+    "eos_token_id": [
+      32000,
+      32001,
+      32007
+    ],
+    "padding_id": 32000,
+    "batch_size": 1,
+    "context_limit": 4096,
+    "postprocessing": "decode(skip_special_tokens=True).strip(); entire answer",
+    "adaptive_retry": false,
+    "capped_rows_excluded": false
+  },
+  "evaluation": {
+    "primary": "canonical_rougeL_f1_gt_0_3_RECONSTRUCTED",
+    "package": "rouge-score==0.1.2",
+    "use_stemmer": false,
+    "type": "rougeL",
+    "strict_threshold": 0.3,
+    "reference": "verbatim canonical official value",
+    "round_before_threshold": false,
+    "additional_normalization": false,
+    "supplementary": [
+      "whole_answer_original_plus_normalized_official_alias_EM",
+      "maximum_canonical_original_normalized_alias_rougeL_f1_gt_0_3",
+      "official_style_max_alias_token_F1_continuous"
+    ],
+    "manual_judgments_replace_labels": false,
+    "installed_package_source_sha256": {
+      "rouge_score.rouge_scorer": "9484c5fd05e22cd28b5053bf9de586b3620cf65b0c38052b8690badd51f31d1a",
+      "rouge_score.tokenizers": "2b7b9dae505ce8739064ba8e4791b871b13aa1f65bc54e25692f1a9ba8600508",
+      "rouge_score.tokenize": "dc91cea8f09507f744549160c458031d0956e35fa230c80d01f990eba20a7403",
+      "rouge_score.scoring": "b3fc153499e484665294ddbaeb876452b40a8fa2120e824b804928c96e3f2c1a"
+    },
+    "supplementary_token_f1_definition": "max over canonical+original+normalized official aliases; existing TriviaQA normalization; multiset token overlap C; 0 if C=0, else 2*C/(prediction token count + reference token count); continuous only"
+  },
+  "confidence": {
+    "assessment_policy": "REFERENCE_POSITION_RECONSTRUCTION_WITH_TWO_EXAMPLES",
+    "relative_positions": [
+      -3,
+      -2,
+      -1
+    ],
+    "yes_no_ids": [
+      3869,
+      1939
+    ],
+    "returned_entries": 33,
+    "last_entry_already_normalized": true,
+    "layer_center": 32,
+    "token_center": 2,
+    "locality_w": 1.0,
+    "original_dtype_readout_retained": true,
+    "extension_readouts_implemented": true
+  },
+  "G_controls": {
+    "shared_states_positions_answers_labels_aggregation": true,
+    "final_entry_no_additional_normalization": true,
+    "scientific_readout": "common float32 two-head projection, Yes-No subtraction, stable sigmoid; active FP16 weights upcast; separate original FP16 reproduction",
+    "aggregation_dtype": "float64",
+    "epsilon": 1e-05,
+    "R3_reference_queries": 500,
+    "temperature_floor": 1e-06,
+    "final_temperature": 1,
+    "primary": "test AUROC(R2 IC)-AUROC(R0 IC)",
+    "practical_margin_auroc": 0.01,
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 4995,
+      "rng": "NumPy PCG64",
+      "method": "paired_class_stratified_query_percentile",
+      "confidence": 0.95
+    },
+    "test_size_fixed": 2000,
+    "implementation": "capstone/extension_g/readouts.py",
+    "reference_access": "question states only; no answers or labels for scale fitting",
+    "final_row": "compute once under common float32 readout; reuse unchanged",
+    "scientific_backend": "CPU torch float32, one thread; FP16 active head/norm weights upcast; float64 scale reduction and aggregation; version/source provenance locked"
+  },
+  "reference_only_policy": {
+    "questions": 500,
+    "assessment_prefill_only": true,
+    "generate_answers": false,
+    "evaluate_correctness": false,
+    "reason": "Assessment prompt depends only on question; returned states and selected positions unchanged. Reference fit needs raw margins, not answers/labels."
+  },
+  "analysis": {
+    "primary": "sealed-test AUROC(R2 IC) minus AUROC(R0 IC)",
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 4995,
+      "rng": "NumPy PCG64",
+      "method": "paired_class_stratified_query_percentile",
+      "confidence": 0.95
+    },
+    "practical_margin_auroc": 0.01,
+    "test_n": 2000,
+    "sample_extension_after_test": false,
+    "one_class_auc": "undefined; do not replace test set",
+    "ties": "half credit",
+    "secondary_descriptive_only": [
+      "R1 and R3",
+      "naive-average AUROC",
+      "cellwise AUROC",
+      "margin/RMS/saturation",
+      "rank changes",
+      "accepted-answer error at top25% coverage, k=500",
+      "R0/R2 accepted-set churn = 1 - intersection/500"
+    ],
+    "coverage_tie_rule": "ascending SHA256(cohort_seed + colon + source_ID), no labels",
+    "bootstrap_conditioning": "observed correctness class counts; paired shared query indices across variants",
+    "confidence_target": "approved lexical proxy, not semantic truth",
+    "primary_interpretation": "95% interval wholly above +.01 or below -.01: material change; wholly within +/-.01: practically small; otherwise unresolved. Excluding zero separately reported."
+  },
+  "permissions": {
+    "CPU_implementation": true,
+    "cohort_reserved": true,
+    "GPU_execution": false,
+    "development_test_inference": false,
+    "test_unsealing": false
+  },
+  "limitations": [
+    "historical concrete examples and full scoring environment unavailable",
+    "train-source prospective experiment, not direct Table1 reproduction",
+    "lexical evaluator/reference noise and verbosity retained",
+    "operational text deduplication cannot exclude all semantic dependence or model pretraining exposure"
+  ]
+}
