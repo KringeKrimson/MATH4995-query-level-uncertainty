@@ -1,0 +1,18 @@
+{
+  "status": "SEALED_TEST_SOURCE_ONLY_PREPARED_NOT_UPLOADED_OR_EXECUTED",
+  "source_commit": "1a293cc1d8efb645d5d4d74987db909cc6929718",
+  "bundle_sha256": "525e73c365bdc0d5f4d2b88eb14e0ea6e78c800eb786b87986483016dd2171c5",
+  "bundle_bytes": 11111964,
+  "cohort_sha256": "e11894a0f0433d52598270f53c34192ca5edccc5c5d5485b0dab5c4940a88ce0",
+  "future_test_input_sha256": "8dc84395a1e90808583b41ffe6bb34a56547959b4ff35293d4c958780b1a5203",
+  "temperature_sha256": "020f9f36b0bd32eea11e9af78011d513a7fa1846e0cc5d0ab2dcf5a08aedfd7c",
+  "public_key_sha256": "88538b1f32b8775b3f6919c1cf3ec375b5e4d1a3e8853b86bcff28e8aad12a13",
+  "analysis_lock_sha256": "6efc789d647798b3ef685907b90f4a0eabcf829b5c9c160def6e670e07a7666d",
+  "raw_test_data_opened_or_copied": false,
+  "private_key_included": false,
+  "execution_authorized": false,
+  "unseal_authorized": false,
+  "notebook_sha256": "7144f4df3ee24fa152732a74d82de4e18917dbd48f43f5182b0af82b4b952537",
+  "compiled_code_cells": 7,
+  "all_cells_unexecuted": true
+}

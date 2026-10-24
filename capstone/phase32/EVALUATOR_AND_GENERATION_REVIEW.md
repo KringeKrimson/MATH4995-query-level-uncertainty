@@ -4,9 +4,9 @@
 
 ## Automatic sensitivity
 
-Canonical ROUGE-L F1>0.3 gives226 positives; strict alias EM185; maximum-alias ROUGE248. Canonical/strict disagree53 times:47 canonical-positive/strict-negative and6 canonical-negative/strict-positive. Maximum-alias ROUGE adds22 positives, with no canonical-positive removal because canonical is in the maximization set. Token F1 remains continuous(mean0.464197); no binary threshold was invented.
+Canonical ROUGE-L F1>0.3 gives226 positives; strict alias EM185; maximum-alias ROUGE248. Canonical/strict disagree53 times:47 canonical-positive/strict-negative and 6 canonical-negative/strict-positive. Maximum-alias ROUGE adds22 positives, with no canonical-positive removal because canonical is in the maximization set. Token F1 remains continuous(mean 0.464197); no binary threshold was invented.
 
-Full questions, canonical references, complete original/normalized aliases, generated continuations and labels are saved privately in `outputs/phase32-execution-2026-10-24/independent-analysis/qualitative_cases_private.json`. To avoid performance-directed case choice, within each disagreement category the review takes the first3 by SHA256(cohort_seed+':'+ID); it also reviews all6 strict-only positives and all4 capped answers. Two cases recur across categories:16 category entries /14 unique queries. No future test material is involved.
+Full questions, canonical references, complete original/normalized aliases, generated continuations and labels are saved privately in `outputs/phase32-execution-2026-10-24/independent-analysis/qualitative_cases_private.json`. To avoid performance-directed case choice, within each disagreement category the review takes the first3 by SHA256(cohort_seed+':'+ID); it also reviews all 6 strict-only positives and all 4 capped answers. Two cases recur across categories:16 category entries /14 unique queries. No future test material is involved.
 
 ## Manual assessment kept separate
 
@@ -34,6 +34,6 @@ The supplementary evaluators expose errors in both directions rather than provid
 | sfq_25912 | All negative | Correct-looking reference entity is embedded in a long historical explanation; full-answer overlap is heavily diluted and ending is truncated. |
 | qw_14831 | All negative | A long partial geographic explanation differs from the short canonical description. Semantic adequacy is less clear; no manual correction. |
 
-All4 stop exactly at128 without EOS;496 other records end on the frozen EOS set. Median 5 tokens, mean 13.998, max128. Forty-eight responses have>20 whitespace-separated words and all 48 are primary-negative; the remaining452 have226 primary positives. Three responses contain multiple lines. Capped4/500 and verbose48/500 are diagnostics, not exclusions. No causal claim that length alone causes errors: knowledge difficulty, generation style, cap and lexical measurement are confounded.
+All 4 stop exactly at128 without EOS;496 other records end on the frozen EOS set. Median 5 tokens, mean 13.998, max128. Forty-eight responses have>20 whitespace-separated words and all 48 are primary-negative; the remaining452 have226 primary positives. Three responses contain multiple lines. Capped4/500 and verbose48/500 are diagnostics, not exclusions. No causal claim that length alone causes errors: knowledge difficulty, generation style, cap and lexical measurement are confounded.
 
 The fixed128 greedy policy remains reproducible and within the approved protocol. No adaptive retry, answer extraction, shorter-budget counterfactual, stop-token change, outcome correction or regenerated continuation was performed. A future semantic-target redesign would require a separately versioned methodological decision before test authorization; the present approved target is retained without alteration.

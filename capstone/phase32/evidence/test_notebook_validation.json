@@ -1,0 +1,14 @@
+{
+  "status": "SEALED_TEST_NOTEBOOK_CPU_FIXTURES_PASS",
+  "compiled_code_cells": 7,
+  "all_delivered_cells_unexecuted": true,
+  "source_clone_detached_commit_public_key_cohort_temperature_analysis_lock_checks": true,
+  "synthetic_input_hash_substitution_only_in_fixture": true,
+  "encrypted_restore_changed_lock_rejection_and_partial_archive_staging": true,
+  "private_key_attachment_rejected": true,
+  "no_unseal_or_test_analysis_cell": true,
+  "source_only_input_no_raw_test_data_or_private_key": true,
+  "real_reserved_test_source_open_blocked": true,
+  "actual_test_GPU_or_unseal": false,
+  "nbformat_library_validation": "Unavailable; direct JSON/structure checks, compilation and executed CPU fixtures used."
+}
