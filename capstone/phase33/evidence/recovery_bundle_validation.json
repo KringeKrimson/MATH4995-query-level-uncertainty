@@ -1,0 +1,8 @@
+{
+  "status": "RECOVERY_BUNDLE_CLONE_ALL_LOCKED_FILES_PASS",
+  "source_commit": "327dfd84634dbb2d16d290e91fbc9742d097c639",
+  "locked_files": 25,
+  "clean_checkout": true,
+  "private_key_absent": true,
+  "model_or_outcome_access": false
+}

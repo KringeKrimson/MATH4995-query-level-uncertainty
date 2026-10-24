@@ -1,0 +1,12 @@
+{
+  "status": "FROZEN_COHORT_PARTITION_METADATA_RECHECK_PASS",
+  "counts": {
+    "reference": 500,
+    "development": 500,
+    "sealed_test": 2000
+  },
+  "pairwise_ID_question_hash_component_intersections": 0,
+  "all_source_split_train": true,
+  "model_outputs_accessed": false,
+  "cohort_or_sample_changed": false
+}
