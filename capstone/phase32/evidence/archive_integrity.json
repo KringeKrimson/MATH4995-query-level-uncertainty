@@ -1,0 +1,10 @@
+{
+  "status": "ARCHIVE_INTEGRITY_AND_SAFE_EXTRACTION_PASS",
+  "archive_sha256": "159b0513ed90367c0d1a5fe0e47b0ea1a74d4076b5d9dbc78bf49f294e2ecc17",
+  "archive_bytes": 568642193,
+  "files": 1072,
+  "uncompressed_bytes": 601113063,
+  "duplicates": 0,
+  "unsafe_paths_or_symlinks": 0,
+  "zip_crc": "PASS"
+}

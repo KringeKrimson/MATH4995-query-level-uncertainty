@@ -1,0 +1,34 @@
+{
+  "version": "G-development-analysis-v1",
+  "scope": "Exploratory reserved development500 only; finalized before any downloaded development outcomes were accessed",
+  "primary_contrast_unchanged": "AUROC(R2 IC) - AUROC(R0 IC)",
+  "primary_target": "Frozen canonical-reference ROUGE-L F1 strictly >0.3 on full greedy128 continuation",
+  "query_unit": "One shared answer/label/state cache per query; do not treat cells or variants as independent samples",
+  "bootstrap": {
+    "replicates": 10000,
+    "rng": "NumPy PCG64",
+    "seed": 4995,
+    "method": "paired correctness-class-stratified query percentile",
+    "interval": [0.025, 0.975],
+    "one_class": "AUROC and interval undefined; no substitution"
+  },
+  "auroc_ties": "half credit; independently verify rank formula with positive-negative pairs",
+  "secondary_descriptive": ["R1/R3 IC", "naive mean and shared top-right", "cell AUROC and margin/probability ranking", "margin RMS and query RMS variation", "saturation/tie counts", "fixed attenuation contribution", "R0/R2 accepted-set overlap/churn", "evaluator and generation sensitivity"],
+  "coverage": {
+    "fraction": 0.25,
+    "development_k": 125,
+    "tie_rule": "ascending SHA256(MATH4995-G-v1-2026-10-24 + ':' + question_id)",
+    "heldout_test_k_unchanged": 500
+  },
+  "generation_diagnostics": {
+    "length": "full generated-token count including stop if present",
+    "cap": "128 tokens without terminating EOS",
+    "verbosity_flags": ["more than20 whitespace-separated words", "multiple lines"],
+    "exclusions_or_corrections": false
+  },
+  "fitting_or_selection": false,
+  "temperatures_refitted": false,
+  "heldout_test_analysis_modified": false,
+  "sealed_test_access": false,
+  "limitations": ["Exploratory development, not held-out confirmation", "Observed class-count conditional bootstrap", "Text deduplication does not prove semantic or pretraining independence", "Reconstructed lexical correctness target", "Secondary cell diagnostics are descriptive without inferential winner selection"]
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PHASE32_FINAL_INTEGRITY_PASS",
+  "actual_development_records": 500,
+  "intact_chunks": 20,
+  "raw_development_files_unchanged_after_analysis_and_CPU_sealing_tests": true,
+  "science_sources_unchanged_from_actual_runtime_commit": "36702cb",
+  "prepared_notebook_and_phase31_evidence_unchanged_from": "d62f8d8",
+  "reference_temperature_byte_identical_read_only": true,
+  "cohort_manifest_unchanged": true,
+  "test_raw_source_opened": false,
+  "test_export_created_or_uploaded": false,
+  "test_GPU_jobs": 0,
+  "test_results_unsealed": false,
+  "development_GPU_jobs": 1,
+  "development_GPU_retries": 0,
+  "private_key_not_staged_or_uploaded": true,
+  "analysis_source_matches_saved_summary_hash": true
+}

@@ -1,0 +1,9 @@
+{
+  "status": "INDEPENDENT_SAVED_ANALYSIS_REPLAY_PASS",
+  "records": 500,
+  "all_four_IC_naive_topright_AUROCs_reproduced_pairwise": true,
+  "original_FP16_AUROC_reproduced": true,
+  "exploratory_paired_bootstrap_interval_reproduced_pair_matrix_and_class_counts": true,
+  "test_input_read": false,
+  "fitting_or_tuning": false
+}
