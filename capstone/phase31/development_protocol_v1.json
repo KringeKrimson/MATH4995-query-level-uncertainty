@@ -1,0 +1,22 @@
+{
+  "version": "G-development-v1",
+  "role": "development_only",
+  "queries": 500,
+  "chunk_size": 25,
+  "cohort_manifest_sha256": "e11894a0f0433d52598270f53c34192ca5edccc5c5d5485b0dab5c4940a88ce0",
+  "data_sha256": "b9adfa9b5cf6d3242847411ee64e82aa62375eaec77098d83a3f2958361d84b5",
+  "temperature_file": "capstone/phase31/evidence/frozen_temperatures_v1.json",
+  "temperature_sha256": "020f9f36b0bd32eea11e9af78011d513a7fa1846e0cc5d0ab2dcf5a08aedfd7c",
+  "reference_source_commit": "771d8888a30d2341cab6ba6ebce407da41ed9354",
+  "reference_kaggle_version": 361650788,
+  "execution_authorized": false,
+  "test_access_authorized": false,
+  "generation": "Unchanged approved D1/D2: greedy one beam, max128 new tokens, fixed stops; full answer evaluated once",
+  "scientific_variants": [
+    "R0",
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "analysis": "Preparation only. No development outcomes, AUROC or held-out analysis computed."
+}
