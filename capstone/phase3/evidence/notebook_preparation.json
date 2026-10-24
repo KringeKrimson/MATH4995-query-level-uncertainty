@@ -1,0 +1,17 @@
+{
+  "source_commit": "771d8888a30d2341cab6ba6ebce407da41ed9354",
+  "bundle_sha256": "0e5f22bb24353047c2cd520016a2a65ecd876c4f2959be3b3b34a526dc120b64",
+  "bundle_bytes": 10070547,
+  "reference_data_sha256": "fee344860e89c323699f4d1b272428b5da76e5e3af892d51289dd38aee2af6f8",
+  "reference_rows": 500,
+  "cohort_manifest_sha256": "e11894a0f0433d52598270f53c34192ca5edccc5c5d5485b0dab5c4940a88ce0",
+  "research_gold_or_sealed_question_content_in_input": false,
+  "contains_private_source_history_and_prior_debug_data": true,
+  "uploaded_to_Kaggle": false,
+  "GPU_executed": false,
+  "status": "PREPARED_CPU_PASS_NO_REFERENCE_GPU_RUN",
+  "notebook_sha256": "94aa11f216fb23c8b0335ac44ca900973c17f148abccdc19ffc2ae17624ae749",
+  "compiled_code_cells": 7,
+  "reference_only": true,
+  "source_bundle_verified": true
+}

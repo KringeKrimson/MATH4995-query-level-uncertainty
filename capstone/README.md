@@ -1,5 +1,7 @@
 # MATH4995 execution
 
+Current research milestone: [Phase 3 cohort reservation and CPU Extension G implementation](phase3/README.md). The 500/500/2,000 cohort is reserved and sealed; R0–R3 CPU validation passes. The [reference-only Kaggle notebook](phase3/MATH4995_kaggle_reference500_v1.ipynb) is prepared and **awaits separate GPU execution approval**.
+
 Primary execution environment: **Kaggle Notebooks**. The ten-question GSM8K dual-mode run has a [verified real GPU PASS](kaggle/GPU_SMOKE_REPORT_2026-10-23.md). Its [credential-free notebook](kaggle/MATH4995_kaggle_bundled_smoke.ipynb) and [bundled execution guide](kaggle/BUNDLED_EXECUTION.md) handle the current Kaggle Python image. The [original Kaggle setup guide](kaggle/KAGGLE_GUIDE.md) retains result inspection and recovery instructions.
 
 The [original Colab notebook](colab/MATH4995_phase1_smoke.ipynb) remains unchanged as a fallback.
