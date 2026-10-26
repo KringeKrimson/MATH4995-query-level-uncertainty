@@ -1,0 +1,25 @@
+{
+  "pinned_hashes": {
+    "bundle": "a58792ca20b1425cbd54c2197f2a1f1cad969a21ecf3d2003eee01ddb36599dc",
+    "data": "5f7af8ea1385f57d5ebc58c9bdcabcbd72cda9744d58eadb9c1f4b178fe59a31",
+    "notebook": "f12d88a5ad74976109e99e4f54e31b62b14e2fa6eff971b48902d73dcd710562",
+    "analysis_lock": "38415af7fe32a76a61807e79702096cfe8cb2f04700dc17d77b94e4bc98d4826",
+    "cohort": "7b9d0eca9b1b8ee8f38276672bcafa5fb87cfe2395bd67ff9e5116bee7c7aaca"
+  },
+  "source_commit": "40a3c9b35aec125aaf325cdee7c4a17950399269",
+  "execution_notebook_sha256": "e43c8398e4277b86a916090b679c1f685dec41cddb28ace30cc353ccd6e137d0",
+  "change": "sole authorized launch flag False to True",
+  "submitted": true,
+  "kaggle_version_id": 362500669,
+  "saved_version_url": "https://www.kaggle.com/code/sushobhanrai/math4995-qwen-development100-v1?scriptVersionId=362500669",
+  "dataset": "sushobhanrai/math4995-qwen-development100-source-v1",
+  "dataset_version": 1,
+  "dataset_private_verified": true,
+  "notebook_private_verified": true,
+  "submission_mode": "Save Version \u2192 Save & Run All",
+  "accelerator": "GPU T4 x2; CUDA_VISIBLE_DEVICES=0",
+  "internet": true,
+  "first_visible_status": "Running",
+  "warning": "Draft ConcurrencyViolation displayed after Save; saved version1 visibly running; no resubmission",
+  "recorded_utc": "2026-10-26T13:09:38.043607+00:00"
+}

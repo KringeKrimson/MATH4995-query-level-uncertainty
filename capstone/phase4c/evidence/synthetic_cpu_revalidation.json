@@ -1,0 +1,27 @@
+{
+  "status": "QWEN_FROZEN_SYNTHETIC_EXPOSED_CPU_REPLAY_PASS",
+  "tests": {
+    "native_random_CPU_Qwen_contract": true,
+    "causal_question_context_and_suffix_sensitivity": true,
+    "synthetic_full37x6x2048_science": true,
+    "active_gamma_tied_head": true,
+    "final_row_invariance": true,
+    "prompt_bytes_and_offsets": true,
+    "evaluator_caps_EOS_parity": true,
+    "native_FP16_separate": true,
+    "checkpoint_resume_corruption_and_encryption": true,
+    "unicode_physical_line_regression": true,
+    "no_GPU_flag_guards": true,
+    "resource_failure_gates": true,
+    "paired10000_bootstrap_independent_replay": true,
+    "pretrained_model_loaded": false,
+    "GPU_executed": false,
+    "small_fixture_bootstrap_interval": [
+      -0.05555555555555547,
+      0.125
+    ]
+  },
+  "reserved_test_questions_opened": false,
+  "reserved_test_model_outcomes_accessed": false,
+  "pretrained_model_loaded": false
+}

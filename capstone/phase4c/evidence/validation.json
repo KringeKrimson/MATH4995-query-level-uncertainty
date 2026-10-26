@@ -1,0 +1,18 @@
+{
+  "status": "QWEN_PHASE4C_LOCAL_VALIDATION_PASS",
+  "unique_reserved_development_queries": 100,
+  "chunks": 4,
+  "scientific_source_unchanged": true,
+  "protected_previous_files_unchanged": 317,
+  "test_input_sha256_unchanged": "4d0d1794dd3c513e1f7b740ca323d944c2f63c2ba7a6da29e66afdca0b2ad899",
+  "test_model_inference": false,
+  "test_outcomes_accessed": false,
+  "test_launch_guard_verified_before_IO": true,
+  "six_prepared_test_cells_compiled": true,
+  "synthetic_encryption_recovery_and_corruption_replay": "PASS",
+  "model_allocations": 1,
+  "GPU_job_count": 1,
+  "no_resubmission": true,
+  "figures_visually_inspected": true,
+  "saved_all444_cell_diagnostics_independently_replayed": true
+}

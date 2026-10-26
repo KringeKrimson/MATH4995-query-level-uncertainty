@@ -1,0 +1,13 @@
+{
+  "status": "QWEN_TEST2000_DISABLED_NOTEBOOK_PREPARED_CPU_PASS",
+  "notebook_sha256": "7d1aec7b38dad5ccaacddb72ae745c74f1bff5c7bb79b230e3d2f64941dbd21e",
+  "source_commit": "40a3c9b35aec125aaf325cdee7c4a17950399269",
+  "analysis_lock_sha256": "38415af7fe32a76a61807e79702096cfe8cb2f04700dc17d77b94e4bc98d4826",
+  "development_audit_pass": true,
+  "test_model_inference": false,
+  "test_outcomes_accessed": false,
+  "launch_flag": false,
+  "cells_compiled": 6,
+  "uploaded": false,
+  "submitted": false
+}

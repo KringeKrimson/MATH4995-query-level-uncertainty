@@ -1,0 +1,10 @@
+{
+  "archive_bytes": 183572129,
+  "archive_sha256": "b0323eb837f1d531bbc4eef6d50d7cc9fd84d1a713ed99962cc098fe044495d5",
+  "analysis_lock_sha256": "38415af7fe32a76a61807e79702096cfe8cb2f04700dc17d77b94e4bc98d4826",
+  "status": "FULL_ARCHIVE_SHA_SIZE_CRC_PATHS_PASS",
+  "members": 250,
+  "unique_member_names": true,
+  "download_method": "official SDK output listing; bounded verified HTTP ranges; signed URLs never persisted",
+  "local_audit_status": "QWEN_DEVELOPMENT100_INDEPENDENT_ARTIFACT_AUDIT_PASS"
+}
