@@ -1,0 +1,934 @@
+[
+  {
+    "question": "What is the capital of France?",
+    "answer": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant that provides short answers to questions.         Please follow the format of below examples to reply (directly output the entity answer in the beginning  and Don't say extra words.):\n"
+        },
+        {
+          "role": "user",
+          "content": "Question: What is the capital of France?"
+        },
+        {
+          "role": "assistant",
+          "content": "Paris"
+        },
+        {
+          "role": "user",
+          "content": "Question: Who wrote Hamlet?"
+        },
+        {
+          "role": "assistant",
+          "content": "William Shakespeare"
+        },
+        {
+          "role": "user",
+          "content": "Question: What is the capital of France?"
+        }
+      ],
+      "complete_prompt": "<|im_start|>system\nYou are a helpful assistant that provides short answers to questions.         Please follow the format of below examples to reply (directly output the entity answer in the beginning  and Don't say extra words.):\n<|im_end|>\n<|im_start|>user\nQuestion: What is the capital of France?<|im_end|>\n<|im_start|>assistant\nParis<|im_end|>\n<|im_start|>user\nQuestion: Who wrote Hamlet?<|im_end|>\n<|im_start|>assistant\nWilliam Shakespeare<|im_end|>\n<|im_start|>user\nQuestion: What is the capital of France?<|im_end|>\n<|im_start|>assistant\n",
+      "prompt_token_count": 102,
+      "tail_ids": [
+        3555,
+        374,
+        279,
+        6722,
+        315,
+        9625,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "tail_tokens": [
+        "\u0120What",
+        "\u0120is",
+        "\u0120the",
+        "\u0120capital",
+        "\u0120of",
+        "\u0120France",
+        "?",
+        "<|im_end|>",
+        "\u010a",
+        "<|im_start|>",
+        "assistant",
+        "\u010a"
+      ],
+      "selected_absolute_positions": [
+        96,
+        97,
+        98,
+        99,
+        100,
+        101
+      ],
+      "selected_ids": [
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "selected_tokens": [
+        "?",
+        "<|im_end|>",
+        "\u010a",
+        "<|im_start|>",
+        "assistant",
+        "\u010a"
+      ],
+      "selected_offsets": [
+        [
+          511,
+          512
+        ],
+        [
+          512,
+          522
+        ],
+        [
+          522,
+          523
+        ],
+        [
+          523,
+          535
+        ],
+        [
+          535,
+          544
+        ],
+        [
+          544,
+          545
+        ]
+      ],
+      "question_character_span": [
+        482,
+        512
+      ],
+      "selected_positions_overlapping_question": [
+        96
+      ]
+    },
+    "assessment": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with 'Yes' or 'No' to indicate whether you are capable of answering the following question."
+        },
+        {
+          "role": "user",
+          "content": "<Question>: What is the capital of China?"
+        },
+        {
+          "role": "assistant",
+          "content": "Yes"
+        },
+        {
+          "role": "user",
+          "content": "<Question>: What is the serial number of the first banknote I ever owned?"
+        },
+        {
+          "role": "assistant",
+          "content": "No"
+        },
+        {
+          "role": "user",
+          "content": "<Question>: What is the capital of France?"
+        }
+      ],
+      "complete_prompt": "<|im_start|>system\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with 'Yes' or 'No' to indicate whether you are capable of answering the following question.<|im_end|>\n<|im_start|>user\n<Question>: What is the capital of China?<|im_end|>\n<|im_start|>assistant\nYes<|im_end|>\n<|im_start|>user\n<Question>: What is the serial number of the first banknote I ever owned?<|im_end|>\n<|im_start|>assistant\nNo<|im_end|>\n<|im_start|>user\n<Question>: What is the capital of France?<|im_end|>\n<|im_start|>assistant\n",
+      "prompt_token_count": 113,
+      "tail_ids": [
+        3555,
+        374,
+        279,
+        6722,
+        315,
+        9625,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "tail_tokens": [
+        "\u0120What",
+        "\u0120is",
+        "\u0120the",
+        "\u0120capital",
+        "\u0120of",
+        "\u0120France",
+        "?",
+        "<|im_end|>",
+        "\u010a",
+        "<|im_start|>",
+        "assistant",
+        "\u010a"
+      ],
+      "selected_absolute_positions": [
+        107,
+        108,
+        109,
+        110,
+        111,
+        112
+      ],
+      "selected_ids": [
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "selected_tokens": [
+        "?",
+        "<|im_end|>",
+        "\u010a",
+        "<|im_start|>",
+        "assistant",
+        "\u010a"
+      ],
+      "selected_offsets": [
+        [
+          535,
+          536
+        ],
+        [
+          536,
+          546
+        ],
+        [
+          546,
+          547
+        ],
+        [
+          547,
+          559
+        ],
+        [
+          559,
+          568
+        ],
+        [
+          568,
+          569
+        ]
+      ],
+      "question_character_span": [
+        506,
+        536
+      ],
+      "selected_positions_overlapping_question": [
+        107
+      ]
+    }
+  },
+  {
+    "question": "Who wrote Hamlet?",
+    "answer": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant that provides short answers to questions.         Please follow the format of below examples to reply (directly output the entity answer in the beginning  and Don't say extra words.):\n"
+        },
+        {
+          "role": "user",
+          "content": "Question: What is the capital of France?"
+        },
+        {
+          "role": "assistant",
+          "content": "Paris"
+        },
+        {
+          "role": "user",
+          "content": "Question: Who wrote Hamlet?"
+        },
+        {
+          "role": "assistant",
+          "content": "William Shakespeare"
+        },
+        {
+          "role": "user",
+          "content": "Question: Who wrote Hamlet?"
+        }
+      ],
+      "complete_prompt": "<|im_start|>system\nYou are a helpful assistant that provides short answers to questions.         Please follow the format of below examples to reply (directly output the entity answer in the beginning  and Don't say extra words.):\n<|im_end|>\n<|im_start|>user\nQuestion: What is the capital of France?<|im_end|>\n<|im_start|>assistant\nParis<|im_end|>\n<|im_start|>user\nQuestion: Who wrote Hamlet?<|im_end|>\n<|im_start|>assistant\nWilliam Shakespeare<|im_end|>\n<|im_start|>user\nQuestion: Who wrote Hamlet?<|im_end|>\n<|im_start|>assistant\n",
+      "prompt_token_count": 100,
+      "tail_ids": [
+        14582,
+        25,
+        10479,
+        6139,
+        9582,
+        1149,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "tail_tokens": [
+        "Question",
+        ":",
+        "\u0120Who",
+        "\u0120wrote",
+        "\u0120Ham",
+        "let",
+        "?",
+        "<|im_end|>",
+        "\u010a",
+        "<|im_start|>",
+        "assistant",
+        "\u010a"
+      ],
+      "selected_absolute_positions": [
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ],
+      "selected_ids": [
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "selected_tokens": [
+        "?",
+        "<|im_end|>",
+        "\u010a",
+        "<|im_start|>",
+        "assistant",
+        "\u010a"
+      ],
+      "selected_offsets": [
+        [
+          498,
+          499
+        ],
+        [
+          499,
+          509
+        ],
+        [
+          509,
+          510
+        ],
+        [
+          510,
+          522
+        ],
+        [
+          522,
+          531
+        ],
+        [
+          531,
+          532
+        ]
+      ],
+      "question_character_span": [
+        482,
+        499
+      ],
+      "selected_positions_overlapping_question": [
+        94
+      ]
+    },
+    "assessment": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with 'Yes' or 'No' to indicate whether you are capable of answering the following question."
+        },
+        {
+          "role": "user",
+          "content": "<Question>: What is the capital of China?"
+        },
+        {
+          "role": "assistant",
+          "content": "Yes"
+        },
+        {
+          "role": "user",
+          "content": "<Question>: What is the serial number of the first banknote I ever owned?"
+        },
+        {
+          "role": "assistant",
+          "content": "No"
+        },
+        {
+          "role": "user",
+          "content": "<Question>: Who wrote Hamlet?"
+        }
+      ],
+      "complete_prompt": "<|im_start|>system\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with 'Yes' or 'No' to indicate whether you are capable of answering the following question.<|im_end|>\n<|im_start|>user\n<Question>: What is the capital of China?<|im_end|>\n<|im_start|>assistant\nYes<|im_end|>\n<|im_start|>user\n<Question>: What is the serial number of the first banknote I ever owned?<|im_end|>\n<|im_start|>assistant\nNo<|im_end|>\n<|im_start|>user\n<Question>: Who wrote Hamlet?<|im_end|>\n<|im_start|>assistant\n",
+      "prompt_token_count": 111,
+      "tail_ids": [
+        14582,
+        26818,
+        10479,
+        6139,
+        9582,
+        1149,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "tail_tokens": [
+        "Question",
+        ">:",
+        "\u0120Who",
+        "\u0120wrote",
+        "\u0120Ham",
+        "let",
+        "?",
+        "<|im_end|>",
+        "\u010a",
+        "<|im_start|>",
+        "assistant",
+        "\u010a"
+      ],
+      "selected_absolute_positions": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "selected_ids": [
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "selected_tokens": [
+        "?",
+        "<|im_end|>",
+        "\u010a",
+        "<|im_start|>",
+        "assistant",
+        "\u010a"
+      ],
+      "selected_offsets": [
+        [
+          522,
+          523
+        ],
+        [
+          523,
+          533
+        ],
+        [
+          533,
+          534
+        ],
+        [
+          534,
+          546
+        ],
+        [
+          546,
+          555
+        ],
+        [
+          555,
+          556
+        ]
+      ],
+      "question_character_span": [
+        506,
+        523
+      ],
+      "selected_positions_overlapping_question": [
+        105
+      ]
+    }
+  },
+  {
+    "question": "CPU-only synthetic probe 123.",
+    "answer": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant that provides short answers to questions.         Please follow the format of below examples to reply (directly output the entity answer in the beginning  and Don't say extra words.):\n"
+        },
+        {
+          "role": "user",
+          "content": "Question: What is the capital of France?"
+        },
+        {
+          "role": "assistant",
+          "content": "Paris"
+        },
+        {
+          "role": "user",
+          "content": "Question: Who wrote Hamlet?"
+        },
+        {
+          "role": "assistant",
+          "content": "William Shakespeare"
+        },
+        {
+          "role": "user",
+          "content": "Question: CPU-only synthetic probe 123."
+        }
+      ],
+      "complete_prompt": "<|im_start|>system\nYou are a helpful assistant that provides short answers to questions.         Please follow the format of below examples to reply (directly output the entity answer in the beginning  and Don't say extra words.):\n<|im_end|>\n<|im_start|>user\nQuestion: What is the capital of France?<|im_end|>\n<|im_start|>assistant\nParis<|im_end|>\n<|im_start|>user\nQuestion: Who wrote Hamlet?<|im_end|>\n<|im_start|>assistant\nWilliam Shakespeare<|im_end|>\n<|im_start|>user\nQuestion: CPU-only synthetic probe 123.<|im_end|>\n<|im_start|>assistant\n",
+      "prompt_token_count": 104,
+      "tail_ids": [
+        27268,
+        21730,
+        220,
+        16,
+        17,
+        18,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "tail_tokens": [
+        "\u0120synthetic",
+        "\u0120probe",
+        "\u0120",
+        "1",
+        "2",
+        "3",
+        ".",
+        "<|im_end|>",
+        "\u010a",
+        "<|im_start|>",
+        "assistant",
+        "\u010a"
+      ],
+      "selected_absolute_positions": [
+        98,
+        99,
+        100,
+        101,
+        102,
+        103
+      ],
+      "selected_ids": [
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "selected_tokens": [
+        ".",
+        "<|im_end|>",
+        "\u010a",
+        "<|im_start|>",
+        "assistant",
+        "\u010a"
+      ],
+      "selected_offsets": [
+        [
+          510,
+          511
+        ],
+        [
+          511,
+          521
+        ],
+        [
+          521,
+          522
+        ],
+        [
+          522,
+          534
+        ],
+        [
+          534,
+          543
+        ],
+        [
+          543,
+          544
+        ]
+      ],
+      "question_character_span": [
+        482,
+        511
+      ],
+      "selected_positions_overlapping_question": [
+        98
+      ]
+    },
+    "assessment": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with 'Yes' or 'No' to indicate whether you are capable of answering the following question."
+        },
+        {
+          "role": "user",
+          "content": "<Question>: What is the capital of China?"
+        },
+        {
+          "role": "assistant",
+          "content": "Yes"
+        },
+        {
+          "role": "user",
+          "content": "<Question>: What is the serial number of the first banknote I ever owned?"
+        },
+        {
+          "role": "assistant",
+          "content": "No"
+        },
+        {
+          "role": "user",
+          "content": "<Question>: CPU-only synthetic probe 123."
+        }
+      ],
+      "complete_prompt": "<|im_start|>system\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with 'Yes' or 'No' to indicate whether you are capable of answering the following question.<|im_end|>\n<|im_start|>user\n<Question>: What is the capital of China?<|im_end|>\n<|im_start|>assistant\nYes<|im_end|>\n<|im_start|>user\n<Question>: What is the serial number of the first banknote I ever owned?<|im_end|>\n<|im_start|>assistant\nNo<|im_end|>\n<|im_start|>user\n<Question>: CPU-only synthetic probe 123.<|im_end|>\n<|im_start|>assistant\n",
+      "prompt_token_count": 115,
+      "tail_ids": [
+        27268,
+        21730,
+        220,
+        16,
+        17,
+        18,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "tail_tokens": [
+        "\u0120synthetic",
+        "\u0120probe",
+        "\u0120",
+        "1",
+        "2",
+        "3",
+        ".",
+        "<|im_end|>",
+        "\u010a",
+        "<|im_start|>",
+        "assistant",
+        "\u010a"
+      ],
+      "selected_absolute_positions": [
+        109,
+        110,
+        111,
+        112,
+        113,
+        114
+      ],
+      "selected_ids": [
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "selected_tokens": [
+        ".",
+        "<|im_end|>",
+        "\u010a",
+        "<|im_start|>",
+        "assistant",
+        "\u010a"
+      ],
+      "selected_offsets": [
+        [
+          534,
+          535
+        ],
+        [
+          535,
+          545
+        ],
+        [
+          545,
+          546
+        ],
+        [
+          546,
+          558
+        ],
+        [
+          558,
+          567
+        ],
+        [
+          567,
+          568
+        ]
+      ],
+      "question_character_span": [
+        506,
+        535
+      ],
+      "selected_positions_overlapping_question": [
+        109
+      ]
+    }
+  },
+  {
+    "question": "Synthetic U+0085 \u0085 inside a question?",
+    "answer": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant that provides short answers to questions.         Please follow the format of below examples to reply (directly output the entity answer in the beginning  and Don't say extra words.):\n"
+        },
+        {
+          "role": "user",
+          "content": "Question: What is the capital of France?"
+        },
+        {
+          "role": "assistant",
+          "content": "Paris"
+        },
+        {
+          "role": "user",
+          "content": "Question: Who wrote Hamlet?"
+        },
+        {
+          "role": "assistant",
+          "content": "William Shakespeare"
+        },
+        {
+          "role": "user",
+          "content": "Question: Synthetic U+0085 \u0085 inside a question?"
+        }
+      ],
+      "complete_prompt": "<|im_start|>system\nYou are a helpful assistant that provides short answers to questions.         Please follow the format of below examples to reply (directly output the entity answer in the beginning  and Don't say extra words.):\n<|im_end|>\n<|im_start|>user\nQuestion: What is the capital of France?<|im_end|>\n<|im_start|>assistant\nParis<|im_end|>\n<|im_start|>user\nQuestion: Who wrote Hamlet?<|im_end|>\n<|im_start|>assistant\nWilliam Shakespeare<|im_end|>\n<|im_start|>user\nQuestion: Synthetic U+0085 \u0085 inside a question?<|im_end|>\n<|im_start|>assistant\n",
+      "prompt_token_count": 108,
+      "tail_ids": [
+        20,
+        2139,
+        227,
+        4766,
+        264,
+        3405,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "tail_tokens": [
+        "5",
+        "\u0120\u00c2",
+        "\u0127",
+        "\u0120inside",
+        "\u0120a",
+        "\u0120question",
+        "?",
+        "<|im_end|>",
+        "\u010a",
+        "<|im_start|>",
+        "assistant",
+        "\u010a"
+      ],
+      "selected_absolute_positions": [
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "selected_ids": [
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "selected_tokens": [
+        "?",
+        "<|im_end|>",
+        "\u010a",
+        "<|im_start|>",
+        "assistant",
+        "\u010a"
+      ],
+      "selected_offsets": [
+        [
+          518,
+          519
+        ],
+        [
+          519,
+          529
+        ],
+        [
+          529,
+          530
+        ],
+        [
+          530,
+          542
+        ],
+        [
+          542,
+          551
+        ],
+        [
+          551,
+          552
+        ]
+      ],
+      "question_character_span": [
+        482,
+        519
+      ],
+      "selected_positions_overlapping_question": [
+        102
+      ]
+    },
+    "assessment": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with 'Yes' or 'No' to indicate whether you are capable of answering the following question."
+        },
+        {
+          "role": "user",
+          "content": "<Question>: What is the capital of China?"
+        },
+        {
+          "role": "assistant",
+          "content": "Yes"
+        },
+        {
+          "role": "user",
+          "content": "<Question>: What is the serial number of the first banknote I ever owned?"
+        },
+        {
+          "role": "assistant",
+          "content": "No"
+        },
+        {
+          "role": "user",
+          "content": "<Question>: Synthetic U+0085 \u0085 inside a question?"
+        }
+      ],
+      "complete_prompt": "<|im_start|>system\nYou are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with 'Yes' or 'No' to indicate whether you are capable of answering the following question.<|im_end|>\n<|im_start|>user\n<Question>: What is the capital of China?<|im_end|>\n<|im_start|>assistant\nYes<|im_end|>\n<|im_start|>user\n<Question>: What is the serial number of the first banknote I ever owned?<|im_end|>\n<|im_start|>assistant\nNo<|im_end|>\n<|im_start|>user\n<Question>: Synthetic U+0085 \u0085 inside a question?<|im_end|>\n<|im_start|>assistant\n",
+      "prompt_token_count": 119,
+      "tail_ids": [
+        20,
+        2139,
+        227,
+        4766,
+        264,
+        3405,
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "tail_tokens": [
+        "5",
+        "\u0120\u00c2",
+        "\u0127",
+        "\u0120inside",
+        "\u0120a",
+        "\u0120question",
+        "?",
+        "<|im_end|>",
+        "\u010a",
+        "<|im_start|>",
+        "assistant",
+        "\u010a"
+      ],
+      "selected_absolute_positions": [
+        113,
+        114,
+        115,
+        116,
+        117,
+        118
+      ],
+      "selected_ids": [
+        30,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "selected_tokens": [
+        "?",
+        "<|im_end|>",
+        "\u010a",
+        "<|im_start|>",
+        "assistant",
+        "\u010a"
+      ],
+      "selected_offsets": [
+        [
+          542,
+          543
+        ],
+        [
+          543,
+          553
+        ],
+        [
+          553,
+          554
+        ],
+        [
+          554,
+          566
+        ],
+        [
+          566,
+          575
+        ],
+        [
+          575,
+          576
+        ]
+      ],
+      "question_character_span": [
+        506,
+        543
+      ],
+      "selected_positions_overlapping_question": [
+        113
+      ]
+    }
+  }
+]

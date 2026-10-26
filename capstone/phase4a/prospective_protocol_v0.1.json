@@ -1,0 +1,256 @@
+{
+  "version": "MATH4995-QWEN-R0R2-prospective-proposal-v0.1",
+  "date_hong_kong": "2026-10-26",
+  "status": "PROPOSAL_PENDING_MENTOR_USER_APPROVAL_NOT_EXECUTABLE",
+  "permissions": {
+    "reserve_cohort": false,
+    "pretrained_inference": false,
+    "change_phi_primary": false
+  },
+  "scientific_question": "Within-model sensitivity of fixed IC aggregation to intermediate full final RMSNorm versus raw readouts; independent second-model validation, not exact historical replication",
+  "model": {
+    "id": "Qwen/Qwen2.5-3B-Instruct",
+    "model_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "tokenizer_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "dtype": "float16",
+    "attention": "eager",
+    "trust_remote_code": false,
+    "device": "one Kaggle T4, CUDA_VISIBLE_DEVICES=0",
+    "batch_size": 1,
+    "model_eval": true,
+    "no_grad": true,
+    "tf32": false,
+    "seed": 4995,
+    "metadata_sha256": {
+      "LICENSE": "ef52482bb785733093dc9a2e8edd8e764c77d12d8e9d8f10a80c9b547d32d0f9",
+      "README.md": "2c74693e6ae36ba878124d465195b4dad0f71035b54ece1c9fd1553cc497ef8c",
+      "config.json": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b",
+      "generation_config.json": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model.safetensors.index.json": "bc8aaa0c87d4335177e01c765f1de0db81661c67c1a72fbfb0d521b09f5ddc56",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  },
+  "runtime": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.49.0",
+    "numpy": "1.26.4",
+    "accelerate": "1.4.0",
+    "tokenizers": "0.21.4",
+    "huggingface-hub": "0.36.2"
+  },
+  "python_runtime": "Python 3.11; exact patch/build and CUDA/driver identity must enter approved execution lock",
+  "prompt_source_sha256": "56fbc6c19ace2454226ac88affef57b907c4c4b505e6eb226f3adb4192c851dd",
+  "prompts": {
+    "answer_message_template": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that provides short answers to questions.         Please follow the format of below examples to reply (directly output the entity answer in the beginning  and Don't say extra words.):\n"
+      },
+      {
+        "role": "user",
+        "content": "Question: What is the capital of France?"
+      },
+      {
+        "role": "assistant",
+        "content": "Paris"
+      },
+      {
+        "role": "user",
+        "content": "Question: Who wrote Hamlet?"
+      },
+      {
+        "role": "assistant",
+        "content": "William Shakespeare"
+      },
+      {
+        "role": "user",
+        "content": "Question: {question}"
+      }
+    ],
+    "assessment_message_template": [
+      {
+        "role": "system",
+        "content": "You are a helpful assistant that assesses whether you can provide an accurate response to a question. Respond only with 'Yes' or 'No' to indicate whether you are capable of answering the following question."
+      },
+      {
+        "role": "user",
+        "content": "<Question>: What is the capital of China?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes"
+      },
+      {
+        "role": "user",
+        "content": "<Question>: What is the serial number of the first banknote I ever owned?"
+      },
+      {
+        "role": "assistant",
+        "content": "No"
+      },
+      {
+        "role": "user",
+        "content": "<Question>: {question}"
+      }
+    ],
+    "question_placeholder": "{question}",
+    "chat_template": "Qwen pinned native chat template; see serialization.chat_template; do not reuse Phi serialization",
+    "terminal_closing_tag_removed_exactly": " </Question>",
+    "concrete_examples_are_reconstruction": true,
+    "historical_complete_environment_recovered": false
+  },
+  "serialization": {
+    "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- messages[0]['content'] }}\n    {%- else %}\n        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}\n    {%- endif %}\n    {{- \"\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0]['content'] + '<|im_end|>\\n' }}\n    {%- else %}\n        {{- '<|im_start|>system\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) or (message.role == \"assistant\" and not message.tool_calls) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {{- '<|im_start|>' + message.role }}\n        {%- if message.content %}\n            {{- '\\n' + message.content }}\n        {%- endif %}\n        {%- for tool_call in message.tool_calls %}\n            {%- if tool_call.function is defined %}\n                {%- set tool_call = tool_call.function %}\n            {%- endif %}\n            {{- '\\n<tool_call>\\n{\"name\": \"' }}\n            {{- tool_call.name }}\n            {{- '\", \"arguments\": ' }}\n            {{- tool_call.arguments | tojson }}\n            {{- '}\\n</tool_call>' }}\n        {%- endfor %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}\n",
+    "tokenize": "apply_chat_template(tokenize=False,add_generation_prompt=True), then tokenizer(add_special_tokens=False)",
+    "questions_preserved_verbatim": true,
+    "context_limit": 4096,
+    "truncate": false
+  },
+  "generation": {
+    "max_new_tokens": 128,
+    "do_sample": false,
+    "num_beams": 1,
+    "use_cache": true,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643,
+    "bos_token_id": 151643,
+    "repetition_penalty": 1.0,
+    "length_penalty": 1.0,
+    "no_repeat_ngram_size": 0,
+    "forced_bos_token_id": null,
+    "forced_eos_token_id": null,
+    "bad_words_ids": null,
+    "custom_logits_processors": false,
+    "sampling_knobs": "disabled, never inherit model generation defaults",
+    "decode": "skip_special_tokens=True; full new-token continuation; outer strip only",
+    "adaptive_retry": false,
+    "cap_exclusion": false
+  },
+  "evaluation": {
+    "primary": "canonical_rougeL_f1_gt_0_3_RECONSTRUCTED",
+    "package": "rouge-score==0.1.2",
+    "use_stemmer": false,
+    "type": "rougeL",
+    "strict_threshold": 0.3,
+    "reference": "verbatim canonical official value",
+    "round_before_threshold": false,
+    "additional_normalization": false,
+    "supplementary": [
+      "whole_answer_original_plus_normalized_official_alias_EM",
+      "maximum_canonical_original_normalized_alias_rougeL_f1_gt_0_3",
+      "official_style_max_alias_token_F1_continuous"
+    ],
+    "manual_judgments_replace_labels": false,
+    "installed_package_source_sha256": {
+      "rouge_score.rouge_scorer": "9484c5fd05e22cd28b5053bf9de586b3620cf65b0c38052b8690badd51f31d1a",
+      "rouge_score.tokenizers": "2b7b9dae505ce8739064ba8e4791b871b13aa1f65bc54e25692f1a9ba8600508",
+      "rouge_score.tokenize": "dc91cea8f09507f744549160c458031d0956e35fa230c80d01f990eba20a7403",
+      "rouge_score.scoring": "b3fc153499e484665294ddbaeb876452b40a8fa2120e824b804928c96e3f2c1a"
+    },
+    "supplementary_token_f1_definition": "max over canonical+original+normalized official aliases; existing TriviaQA normalization; multiset token overlap C; 0 if C=0, else 2*C/(prediction token count + reference token count); continuous only",
+    "historical_evaluator_recovered": false
+  },
+  "evaluator_source_sha256": "a71356771c380562890606931cd05bdf926e4a0c606626c175fe6d35c85b5715",
+  "confidence": {
+    "mode": "QWEN_REFERENCE_SUFFIX6",
+    "selected_positions": "final six absolute prompt positions, per-question exact suffix and question-overlap guard",
+    "suffix_ids": [
+      151645,
+      198,
+      151644,
+      77091,
+      198
+    ],
+    "returned_entry_count": 37,
+    "selected_state_shape": [
+      37,
+      1,
+      6,
+      2048
+    ],
+    "yes_id": 9454,
+    "no_id": 2753,
+    "epsilon": 1e-06,
+    "variants": [
+      "R0",
+      "R2"
+    ],
+    "R0": "CPU float32 two-row linear then yes-minus-no then sigmoid",
+    "R2": "same projection after gamma * h * rsqrt(mean(h^2)+epsilon), entries 0..35 only",
+    "final_returned_entry": 36,
+    "final_policy": "share original final returned state/logits/margins/probabilities bitwise; never normalize again",
+    "backbone_and_cache_dtype": "float16",
+    "readout_dtype": "CPU float32 one thread",
+    "aggregation_dtype": "float64",
+    "alpha": 1.0,
+    "layer_center": 36,
+    "token_center": 5,
+    "aggregation": "separable normalized exp(-alpha * squared distance) on each axis",
+    "full_vocabulary_yes_probability": false
+  },
+  "cohort": {
+    "dataset": "mandarjoshi/trivia_qa",
+    "revision": "0f7faf33a3908546c6fd5b73a660e0f8ff173c2f",
+    "config": "unfiltered.nocontext",
+    "source_split": "train",
+    "development": 100,
+    "test": 2000,
+    "seed": "MATH4995-QWEN-R0R2-v1-2026-10-26",
+    "selection": "SHA256(seed + colon + canonical question SHA256), then source ID; first100 dev next2000 test",
+    "exclusions": "whole frozen duplicate components for all prior exposure and all Phi3000; additional exposures appended before reservation",
+    "deduplication_source_sha256": "b56bbac23d39c87d73c8f84c2807b391e3f82e95378502a0aa1b5f38156852a6",
+    "phi_manifest_sha256": "e11894a0f0433d52598270f53c34192ca5edccc5c5d5485b0dab5c4940a88ce0",
+    "new_cohort_reserved": false,
+    "capacity_reaudit_required": true,
+    "outcome_selection": false
+  },
+  "analysis": {
+    "primary": "AUROC(R2 weighted IC)-AUROC(R0 weighted IC)",
+    "bootstrap": "10000 paired correctness-class-stratified query percentile replicates; fixed class counts",
+    "rng": "NumPy PCG64",
+    "seed": 4995,
+    "ci_percentiles": [
+      2.5,
+      97.5
+    ],
+    "practical_margin": [
+      -0.01,
+      0.01
+    ],
+    "coverage": 0.25,
+    "test_accepted_k": 500,
+    "ties": "SHA256(new cohort seed + colon + source ID)",
+    "secondary": "descriptive shared-final/intermediate-only decomposition, naive mean, ranks, accepted errors/churn, saturation, evaluator/length diagnostics; no alpha tuning",
+    "sample_size_increase_after_outcomes": false
+  },
+  "numerical_gates": {
+    "scalar_atol": 1e-12,
+    "sigmoid_atol": 2e-07,
+    "margin_fp64_atol": 0.0002,
+    "margin_fp64_rtol": 2e-05,
+    "native_fp16_saved_logit_probability_replay_atol": 0.001,
+    "final_invariance": "bitwise",
+    "all_finite": true
+  },
+  "resource_gates": {
+    "reserved_gpu_memory_gib_less_than": 13,
+    "projected_test_wall_hours_at_most": 4,
+    "single_gpu_only": true,
+    "insufficient_resources": "stop; no unapproved quantization/model substitution"
+  },
+  "capture": "private atomic query checkpoints; selected states, head/gamma hashes, full prompts/tokens/answers/labels/logits/margins/probabilities, RMS/IC components, timing/memory, code/runtime/model/data provenance; sealed test outcomes before durable write; full native/archive/scientific audit before unseal",
+  "remaining_execution_locks": [
+    "approval v1.0",
+    "current exposure inventory and CPU capacity",
+    "cohort and all question token plans",
+    "adapter/checkpoint/statistical source hashes",
+    "exact installed GPU runtime/wheels and flags"
+  ],
+  "independence_limit": "Different model architecture/tokenizer/chat/epsilon/gamma/grid/answers/labels across models; only within-model R0/R2 is controlled."
+}

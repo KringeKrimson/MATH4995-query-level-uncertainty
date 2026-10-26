@@ -1,0 +1,27 @@
+{
+  "status": "SEPARATE_CPU_VERIFICATION_PASS",
+  "date_hong_kong": "2026-10-26",
+  "max_independent_scalar_error": 5.551115123125783e-16,
+  "author_weight_function_parity": true,
+  "independent_pairwise_AUROC_and_rank_metrics": true,
+  "label_free_tie_selection_parity": true,
+  "frozen_files_rehashed_unchanged": 58,
+  "pretrained_inference": false,
+  "source_sha256": {
+    "capstone/phase4a/verify_outputs.py": "ce9489dfc5526fe968fb55f84ba24e2fc32e7bdd5a6133ea2ff53454630bf7a7",
+    "capstone/phase4a/mechanisms.py": "9192d1834dd00923da34f9a06ae98805b9b674aa7c4814df136f09caa6c663e8",
+    "capstone/phase4a/audit_qwen_cpu.py": "29f24766d9f0c9b5a0e750ef2e32e6ab84b33bd23ff390f4cead919336487af1",
+    "capstone/phase4a/plot_mechanisms.py": "18199a7d720582f067093fa76915935dfc04221019f46c08cb8ae6cab36877b8"
+  },
+  "figures": {
+    "attenuation_and_sensitivity.pdf": "5eee4a24af4f0b512da967f9a2303857827bf3b3741dbb79f5833abfdffbdd7f",
+    "attenuation_and_sensitivity.png": "674ad8ed152a656258395d5a07d2fa98e32edc6bf215e84b40d3aefeeb15630b",
+    "attenuation_and_sensitivity.svg": "f1e4606c957be9e9a3e840230719a57aa039247e53027dc96fe21ae7208fa8d5",
+    "saturation_and_ranking.pdf": "f36fa8fc8581f4bbbc40c2224b388a4c62069bc77e5dc52a10aa7a77903a4bfd",
+    "saturation_and_ranking.png": "d174fabd43eccfc7c2bc20ad3d86dcf3f92dcebaff5c1790cae26079e4dd401b",
+    "saturation_and_ranking.svg": "3270928d9bb405bffc4897c7999e710d7f1a3ba0f54424cb983eedffeea423fe",
+    "shared_final_anchor.pdf": "ecd51612c28d275365527b68c77cad11c1b37d34bca7223d71f95e168f5eb34a",
+    "shared_final_anchor.png": "a5bb942f64586d3fc370df2613938f6fedac48631cc677433537b5684799d58f",
+    "shared_final_anchor.svg": "c968ca41fee6457f3e084be4a3430b07532d18144487e905412ea39ad8203b34"
+  }
+}
