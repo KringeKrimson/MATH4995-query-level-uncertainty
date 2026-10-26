@@ -1,0 +1,28 @@
+{
+  "status": "FIXED_DESCRIPTIVE_DIAGNOSTICS_ONLY_NO_NEW_LABELS_OR_THRESHOLDS",
+  "evaluator_confusion": {
+    "strict_alias_em_correct": {
+      "primary_False_diagnostic_False": 1230,
+      "primary_False_diagnostic_True": 28,
+      "primary_True_diagnostic_False": 160,
+      "primary_True_diagnostic_True": 582
+    },
+    "max_alias_rouge_correct": {
+      "primary_False_diagnostic_False": 1163,
+      "primary_False_diagnostic_True": 95,
+      "primary_True_diagnostic_False": 0,
+      "primary_True_diagnostic_True": 742
+    }
+  },
+  "weighted_score_ties": {
+    "R0": {
+      "unique_scores": 2000,
+      "tied_unordered_pairs": 0
+    },
+    "R2": {
+      "unique_scores": 2000,
+      "tied_unordered_pairs": 0
+    }
+  },
+  "EOS_count": 2000
+}

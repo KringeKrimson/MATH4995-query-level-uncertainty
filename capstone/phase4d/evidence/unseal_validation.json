@@ -1,0 +1,12 @@
+{
+  "status": "QWEN_TEST2000_LOCAL_UNSEAL_ALL_RECORD_SCIENTIFIC_AUDIT_PASS",
+  "records": 2000,
+  "archive_sha256": "a555689a04a84573ce07362461248318e6e019ca3950450ce634526d19970b27",
+  "analysis_lock_sha256": "38415af7fe32a76a61807e79702096cfe8cb2f04700dc17d77b94e4bc98d4826",
+  "public_integrity_passed_before_key_access": true,
+  "all_records_authenticated_and_scientifically_validated": true,
+  "model_inference": false,
+  "partial_result_analysis": false,
+  "plaintext_exported": false,
+  "private_key_exported": false
+}

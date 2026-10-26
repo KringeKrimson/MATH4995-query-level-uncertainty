@@ -1,0 +1,13 @@
+{
+  "status": "ALL2000_SECOND_SCIENTIFIC_RECONSTRUCTION_PASS_BEFORE_STATISTICS",
+  "records": 2000,
+  "maxima": {
+    "margin_absolute_error": 3.136741725029424e-05,
+    "margin_tolerance_fraction": 0.11169238226024272,
+    "sigmoid_error": 8.926401273701146e-08,
+    "IC_error": 3.3306690738754696e-16,
+    "decomposition_error": 1.6653345369377348e-16,
+    "native_softmax_replay_error": 0.0002441664495008711
+  },
+  "analysis_lock_sha256": "38415af7fe32a76a61807e79702096cfe8cb2f04700dc17d77b94e4bc98d4826"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "KAGGLE_SAVED_VERSION_SUCCESS_COMPLETE_ENCRYPTED_CAPTURE_AWAITING_LOCAL_RETRIEVAL",
+  "saved_version_id": 362611854,
+  "url": "https://www.kaggle.com/code/sushobhanrai/math4995-qwen-test2000-sealed-v1?scriptVersionId=362611854",
+  "kaggle_wall_seconds": 1295.9,
+  "records_reported": 2000,
+  "chunks_reported": 80,
+  "archive_bytes_reported": 1801889003,
+  "archive_sha256_reported": "a555689a04a84573ce07362461248318e6e019ca3950450ce634526d19970b27",
+  "native_log_sha256": "7779cea9ba7a2fe721bd2089b994caea9d0eb123fe1f5955a9ae153bbde04c89",
+  "native_log_rows": 644,
+  "last_native_log_seconds": 1294.895763763,
+  "submitted_runs": 1,
+  "test_outcomes_decrypted": false,
+  "archive_complete_locally": false,
+  "note": "Archive receipt transcribed from completed native notebook output, not yet independently retrieved official receipt file. No integrity pass claimed before complete local archive."
+}

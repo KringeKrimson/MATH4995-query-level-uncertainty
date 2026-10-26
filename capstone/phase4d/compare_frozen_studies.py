@@ -35,7 +35,7 @@ def compare(qwen_path,out):
     fig,ax=plt.subplots(figsize=(8.5,3.5),layout='constrained');ax.axvspan(-.01,.01,color='#d5ead8',alpha=.6,label='Frozen practical margin ±0.01');ax.axvline(0,color='black',lw=.8)
     for i,r in enumerate(records):
         ax.errorbar(r['weighted_delta'],i,xerr=[[r['weighted_delta']-r['CI_low']],[r['CI_high']-r['weighted_delta']]],fmt='o',capsize=4,color='#737373' if i==1 else '#24588d')
-    ax.set_yticks(range(3),['Phi held-out: frozen primary','Qwen development: exploratory','Qwen held-out: prospective primary']);ax.invert_yaxis();ax.set(xlabel='AUROC(R2 weighted IC) − AUROC(R0 weighted IC)',title='Within-model paired contrasts; independent cohorts and label distributions');ax.legend(loc='best',fontsize=8)
+    ax.set_yticks(range(3),['Phi held-out: frozen primary','Qwen development: exploratory','Qwen held-out: prospective primary']);ax.invert_yaxis();ax.set(xlabel='AUROC(R2 weighted IC) − AUROC(R0 weighted IC)',title='Within-model paired AUROC contrasts');ax.legend(loc='best',fontsize=8)
     fig.savefig(out/'primary_contrasts.png',dpi=220);fig.savefig(out/'primary_contrasts.pdf');plt.close(fig)
     return records
 

@@ -1,0 +1,29 @@
+{
+  "status": "SAVED_VERSION_SOURCE_PRIVACY_INPUT_PROVENANCE_PASS",
+  "saved_notebook_sha256": "afcfa3e6610f6717771ac0605ed7436248b549ffaa518249ef51fe05eaea9400",
+  "all_cell_sources_identical": true,
+  "metadata": {
+    "id": "sushobhanrai/math4995-qwen-test2000-sealed-v1",
+    "id_no": 141039435,
+    "title": "MATH4995 Qwen Test2000 sealed v1",
+    "code_file": "math4995-qwen-test2000-sealed-v1.ipynb",
+    "language": "python",
+    "kernel_type": "notebook",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_tpu": false,
+    "enable_internet": true,
+    "keywords": [],
+    "dataset_sources": [
+      "sushobhanrai/math4995-qwen-development100-source-v1",
+      "sushobhanrai/math4995-qwen-test2000-input-v1"
+    ],
+    "kernel_sources": [
+      "sushobhanrai/math4995-qwen-development100-v1"
+    ],
+    "competition_sources": [],
+    "model_sources": [],
+    "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+    "machine_shape": "NvidiaTeslaT4"
+  }
+}

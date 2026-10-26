@@ -1,0 +1,20 @@
+{
+  "status": "PHASE4D_FINAL_CPU_DELIVERY_CHECKS_PASS",
+  "authenticated_scientific_records": 2000,
+  "valid_immutable_chunks": 80,
+  "independent_NumPy_records": 2000,
+  "independent_paired_bootstrap_draws": 10000,
+  "locked_execution_source_hashes_unchanged": 19,
+  "analysis_lock_unchanged": true,
+  "protected_local_plaintext_permissions": "directories0700/files0600",
+  "prior_Git_changes": "only capstone/phase4d differs from3732654",
+  "figures_visually_inspected": [
+    "readout_heatmaps",
+    "attenuation_and_scores",
+    "primary_contrasts"
+  ],
+  "report_links_exist": true,
+  "private_raw_artifacts_excluded_from_Git": true,
+  "notes": "Completed one already-authorized test2000 submission; helper schema parsing and figure-title formatting fixes do not affect scientific computation.",
+  "additional_GPU_runs_after_authorized_submission": 0
+}

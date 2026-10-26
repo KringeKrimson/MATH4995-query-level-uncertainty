@@ -1,0 +1,23 @@
+{
+  "status": "QWEN_TEST2000_PRE_UNSEAL_PUBLIC_GATE_PASS",
+  "records": 2000,
+  "chunks": 80,
+  "resource_gate": null,
+  "test_outcomes_decrypted": false,
+  "analysis_lock_sha256": "38415af7fe32a76a61807e79702096cfe8cb2f04700dc17d77b94e4bc98d4826",
+  "cohort_sha256": "7b9d0eca9b1b8ee8f38276672bcafa5fb87cfe2395bd67ff9e5116bee7c7aaca",
+  "archive_sha256": "a555689a04a84573ce07362461248318e6e019ca3950450ce634526d19970b27",
+  "archive_bytes": 1801889003,
+  "archive_members": 4120,
+  "CRC_paths_and_unique_members": true,
+  "unique_nonce_count": 2000,
+  "unique_wrapped_key_count": 2000,
+  "one_T4_batch_model_allocation": true,
+  "head_gamma_identical_to_development": true,
+  "saved_cell_sources_identical": true,
+  "execution_notebook_sha256": "920b62a5743191d0dbbe867e90198988432a5e2e1dbf2eca272adbe81242b222",
+  "saved_notebook_sha256": "afcfa3e6610f6717771ac0605ed7436248b549ffaa518249ef51fe05eaea9400",
+  "no_plaintext_outcome_files_or_log_fields": true,
+  "private_key_loaded": false,
+  "outcomes_decrypted": false
+}
