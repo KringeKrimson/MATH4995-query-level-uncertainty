@@ -1,0 +1,15 @@
+{
+  "status": "PHASE4D_PRELAUNCH_IDENTITY_TOKEN_PLAN_PASS",
+  "source_commit": "40a3c9b35aec125aaf325cdee7c4a17950399269",
+  "prior_commit": "37326548a39fa8b21925f77c3a522e46b1f23b92",
+  "analysis_lock_sha256": "38415af7fe32a76a61807e79702096cfe8cb2f04700dc17d77b94e4bc98d4826",
+  "test_input_sha256": "4d0d1794dd3c513e1f7b740ca323d944c2f63c2ba7a6da29e66afdca0b2ad899",
+  "prepared_notebook_sha256": "7d1aec7b38dad5ccaacddb72ae745c74f1bff5c7bb79b230e3d2f64941dbd21e",
+  "execution_notebook_sha256": "920b62a5743191d0dbbe867e90198988432a5e2e1dbf2eca272adbe81242b222",
+  "queries": 2000,
+  "token_plans_recomputed": 2000,
+  "launch_change": "only AUTHORIZED_TEST2000 False\u2192True",
+  "uploaded": false,
+  "submitted": false,
+  "test_outcomes_accessed": false
+}

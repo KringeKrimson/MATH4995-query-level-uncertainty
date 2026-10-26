@@ -1,0 +1,18 @@
+{
+  "status": "PHASE4D_OFFLINE_HELPERS_VALIDATED_EXPOSED_DATA_ONLY",
+  "development_records_reconstructed": 10,
+  "numerical_maxima": {
+    "margin_absolute_error": 1.5426718164235353e-05,
+    "margin_tolerance_fraction": 0.04338796346572657,
+    "sigmoid_error": 8.182725030891902e-08,
+    "IC_error": 1.1102230246251565e-16,
+    "decomposition_error": 1.1102230246251565e-16,
+    "native_softmax_replay_error": 0.00024414060559740935
+  },
+  "corrupt_IC_rejected": true,
+  "frozen_bootstrap_independent_fixture_replay": true,
+  "python_compile": true,
+  "pretrained_inference": false,
+  "reserved_test_model_outcomes_accessed": false,
+  "private_key_opened": false
+}

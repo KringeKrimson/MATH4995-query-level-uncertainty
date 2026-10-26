@@ -1,0 +1,16 @@
+{
+  "status": "QWEN_DEVELOPMENT100_INDEPENDENT_ARTIFACT_AUDIT_PASS",
+  "records": 100,
+  "chunks": 4,
+  "resource_gate": {
+    "pass_gate": true,
+    "records": 100,
+    "peak_reserved_gib": 7.4765625,
+    "projected_test_wall_seconds": 706.0255037599993,
+    "formula": "loading_seconds + 1.2 * 2000 * mean(query_seconds)",
+    "gpu_gate_only_not_AUROC": true
+  },
+  "test_outcomes_decrypted": false,
+  "analysis_lock_sha256": "38415af7fe32a76a61807e79702096cfe8cb2f04700dc17d77b94e4bc98d4826",
+  "cohort_sha256": "7b9d0eca9b1b8ee8f38276672bcafa5fb87cfe2395bd67ff9e5116bee7c7aaca"
+}
