@@ -1,0 +1,8 @@
+{
+  "status": "FROZEN_SOURCE_AND_PRIOR_WORK_PRESERVATION_PASS",
+  "tracked_prior_files": 317,
+  "analysis_lock_sha256": "38415af7fe32a76a61807e79702096cfe8cb2f04700dc17d77b94e4bc98d4826",
+  "prior_tree_diff_from_4c076f9": "",
+  "pretrained_inference": false,
+  "test_outcomes_accessed": false
+}

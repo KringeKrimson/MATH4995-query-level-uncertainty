@@ -1,0 +1,70 @@
+{
+  "version": "QWEN-R0R2-code-analysis-lock-v1",
+  "date_hong_kong": "2026-10-26",
+  "source_sha256": {
+    "capstone/phase4b/adapter.py": "a13bfc67e75b81c6a450080c8a65059fd37069a846283b7ce568021d43d3dc25",
+    "capstone/phase4b/workflow.py": "f57578c530830d88f6281e7c8f399efedb7e60c2eebced34402e461e8127b70f",
+    "capstone/phase4b/statistics.py": "27c4a15cfd4ec162d6828ab4c9c6c04b035f4ef5d64eb39176a3f4446022af8f",
+    "capstone/phase4b/analyze_development.py": "453aee4785580df902d73909f4a86b7abe6ba6f1c809059cba5de84ef80db404",
+    "capstone/phase4b/protocol_v1.json": "e991f0bba6e2a74352dbf0bf976c828af00f7b8a67c1aed459be65e0322fda81",
+    "capstone/phase4b/generation_effective_v1.json": "b0f55708951f13dd28a097df51e6860e7cf94c0de8318ea474d55fb55f40e5a9",
+    "capstone/phase4b/public_key_v1.pem": "8ba1f04d3783182f73e4b5d4fc324a98bb9699a0b8ede97ef533a7372aeead21",
+    "capstone/phase4b/cohort_manifest_v1.json": "7b9d0eca9b1b8ee8f38276672bcafa5fb87cfe2395bd67ff9e5116bee7c7aaca",
+    "capstone/triviaqa_v2/evaluation.py": "a71356771c380562890606931cd05bdf926e4a0c606626c175fe6d35c85b5715",
+    "capstone/triviaqa_v2/workflow.py": "27a8d8317b1b9f355815d6e730b6a33cc57d20c3ee95a52431c727440c40d03c",
+    "capstone/triviaqa/workflow.py": "efac10a87c7a21678a126c9102d049725617075b0d6bd60016d4d6d224a6eda0",
+    "capstone/kaggle/support.py": "c2e6c9b7d5308884ab1bad5fa5d7674f3e41f3c2ac6abc656b253c4115f9cedf",
+    "capstone/extension_g/checkpoints.py": "1bb2d4425ee777275eb56671c69206c21c76cf5d66e80b40fb1d1b43491b6f88",
+    "capstone/phase32/test_workflow/sealing.py": "163e43dbfd3f72bc9c7468bbde8d428dcc34d61e2c2587e6cef4c04147028f09",
+    "capstone/phase32/verify_analysis.py": "d5f1f2b58f4e33c7b60d5cb09275d7b7d7f489d5ff295e5c688cb3ee200fd190",
+    "capstone/phase21/proposal_v0.1.json": "00804b94e970b64ddffaeb81a03e7dc6df97a5775d47189fc0bda71cd771406c",
+    "capstone/requirements-smoke.txt": "288e8ab7b432178d5024c7cf00eb21cf5b6253880af367707953d822394961dd",
+    "capstone/kaggle/requirements-kaggle.txt": "dab1463c41bfdc2a5d32e8c0589f7a91062907fab22d1b99d8e1c46806d27e80",
+    "capstone/triviaqa_v2/requirements.txt": "0de6d25909538ec06ee63ceb5956900cd01d2efc73303a72a713ed99524bd819"
+  },
+  "cohort_sha256": "7b9d0eca9b1b8ee8f38276672bcafa5fb87cfe2395bd67ff9e5116bee7c7aaca",
+  "public_key_sha256": "8ba1f04d3783182f73e4b5d4fc324a98bb9699a0b8ede97ef533a7372aeead21",
+  "modeling_qwen2_sha256": "47b16c0075bf2406ea17175ad3b63fc00a72fa210767b50d68423bec7a8b384b",
+  "partition_hashes": {
+    "development": "5f7af8ea1385f57d5ebc58c9bdcabcbd72cda9744d58eadb9c1f4b178fe59a31",
+    "sealed_test": "4d0d1794dd3c513e1f7b740ca323d944c2f63c2ba7a6da29e66afdca0b2ad899"
+  },
+  "primary": "AUROC(R2 weighted IC)-AUROC(R0 weighted IC)",
+  "variants": [
+    "R0",
+    "R2"
+  ],
+  "practical_margin": [
+    -0.01,
+    0.01
+  ],
+  "bootstrap": {
+    "replicates": 10000,
+    "rng": "NumPy PCG64",
+    "seed": 4995,
+    "unit": "paired correctness-class-stratified queries",
+    "interval": "percentile [2.5,97.5], linear quantiles; fixed observed class counts"
+  },
+  "selection": {
+    "coverage": 0.25,
+    "development_k": 25,
+    "test_k": 500,
+    "ties": "SHA256(predeclared Qwen seed + colon + source ID)"
+  },
+  "alpha": 1,
+  "centers": [
+    36,
+    5
+  ],
+  "shape": [
+    37,
+    1,
+    6,
+    2048
+  ],
+  "final_entry_unchanged": true,
+  "evaluator": "canonical-reference full-answer ROUGE-L F1 strictly >0.3, reconstructed",
+  "no_outcome_selection_or_refit": true,
+  "pretrained_execution_authorized": false,
+  "test_unseal_authorized": false
+}

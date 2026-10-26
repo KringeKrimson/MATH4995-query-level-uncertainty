@@ -1,0 +1,40 @@
+{
+  "status": "QWEN_PHASE4B_CPU_VALIDATION_PASS",
+  "tests": {
+    "native_random_CPU_Qwen_contract": true,
+    "causal_question_context_and_suffix_sensitivity": true,
+    "synthetic_full37x6x2048_science": true,
+    "active_gamma_tied_head": true,
+    "final_row_invariance": true,
+    "prompt_bytes_and_offsets": true,
+    "evaluator_caps_EOS_parity": true,
+    "native_FP16_separate": true,
+    "checkpoint_resume_corruption_and_encryption": true,
+    "unicode_physical_line_regression": true,
+    "no_GPU_flag_guards": true,
+    "resource_failure_gates": true,
+    "paired10000_bootstrap_independent_replay": true,
+    "pretrained_model_loaded": false,
+    "GPU_executed": false,
+    "small_fixture_bootstrap_interval": [
+      -0.05555555555555547,
+      0.125
+    ]
+  },
+  "reservation": {
+    "deterministic_order_replayed": true,
+    "unique_IDs_hashes_components": 2100,
+    "all_partition_and_Phi_intersections_zero": true,
+    "all2100_frozen_token_plans_recomputed": true,
+    "private_file_mode": "0600",
+    "test_inputs_tokenizer_only": true,
+    "test_model_outcomes_accessed": false
+  },
+  "source_sha256": {
+    "capstone/phase4b/adapter.py": "a13bfc67e75b81c6a450080c8a65059fd37069a846283b7ce568021d43d3dc25",
+    "capstone/phase4b/workflow.py": "f57578c530830d88f6281e7c8f399efedb7e60c2eebced34402e461e8127b70f",
+    "capstone/phase4b/statistics.py": "27c4a15cfd4ec162d6828ab4c9c6c04b035f4ef5d64eb39176a3f4446022af8f",
+    "capstone/phase4b/analyze_development.py": "453aee4785580df902d73909f4a86b7abe6ba6f1c809059cba5de84ef80db404",
+    "capstone/phase4b/validate_cpu.py": "6e2a5f155b21fd20bc53db55340d5a8088a02293376ebc298aa93ea1a3d6b4b0"
+  }
+}

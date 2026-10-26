@@ -1,0 +1,51 @@
+{
+  "status": "QWEN_RESERVATION_PASS",
+  "manifest_sha256": "7b9d0eca9b1b8ee8f38276672bcafa5fb87cfe2395bd67ff9e5116bee7c7aaca",
+  "counts": {
+    "source_rows": 87622,
+    "metadata_eligible": 87622,
+    "after_conflicting_ID_quarantine": 87622,
+    "after_exact_text_representatives": 87378,
+    "after_Qwen_tokenizer_eligibility": 87378,
+    "after_historical_component_exclusion": 86541,
+    "after_debug32_component_exclusion": 86539,
+    "after_Phi3000_component_exclusion": 83461,
+    "after_public_CPU_fixtures_component_exclusion": 83461,
+    "one_representative_per_clean_component": 81547
+  },
+  "rejected": {},
+  "partition_counts": {
+    "development": 100,
+    "sealed_test": 2000
+  },
+  "intersections": {
+    "development_test_IDs": 0,
+    "development_test_hashes": 0,
+    "development_test_components": 0,
+    "reserved_vs_exposure_groups": {
+      "historical": {
+        "components": 0,
+        "IDs": 0,
+        "canonical_hashes": 0
+      },
+      "debug32": {
+        "components": 0,
+        "IDs": 0,
+        "canonical_hashes": 0
+      },
+      "Phi3000": {
+        "components": 0,
+        "IDs": 0,
+        "canonical_hashes": 0
+      },
+      "public_CPU_fixtures": {
+        "components": 0,
+        "IDs": 0,
+        "canonical_hashes": 0
+      }
+    }
+  },
+  "seconds": 190.9778307499946,
+  "source_and_exposure_inventory_reverified": true,
+  "model_outcomes_accessed": false
+}
