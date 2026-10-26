@@ -1,0 +1,18 @@
+{
+  "source_commit": "40a3c9b35aec125aaf325cdee7c4a17950399269",
+  "bundle_sha256": "a58792ca20b1425cbd54c2197f2a1f1cad969a21ecf3d2003eee01ddb36599dc",
+  "bundle_bytes": 14820779,
+  "data_sha256": "5f7af8ea1385f57d5ebc58c9bdcabcbd72cda9744d58eadb9c1f4b178fe59a31",
+  "cohort_sha256": "7b9d0eca9b1b8ee8f38276672bcafa5fb87cfe2395bd67ff9e5116bee7c7aaca",
+  "analysis_lock_sha256": "38415af7fe32a76a61807e79702096cfe8cb2f04700dc17d77b94e4bc98d4826",
+  "queries": 100,
+  "test_payload_included": false,
+  "private_key_included": false,
+  "model_weights_included": false,
+  "uploaded_to_Kaggle": false,
+  "GPU_executed": false,
+  "status": "QWEN_DEV100_NOTEBOOK_PREPARED_CPU_COMPILE_PASS",
+  "notebook_sha256": "f12d88a5ad74976109e99e4f54e31b62b14e2fa6eff971b48902d73dcd710562",
+  "code_cells": 6,
+  "launch_switch": false
+}
