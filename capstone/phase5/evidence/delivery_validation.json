@@ -1,0 +1,23 @@
+{
+  "status": "FOCUSED_INVESTIGATION_DELIVERY_PASS",
+  "date_hong_kong": "2026-11-10",
+  "presentation_date": "2026-11-24",
+  "prior_protected_hashes_verified": 233,
+  "analysis_and_spec_and_validator_hashes_match": true,
+  "aggregate_threshold_rows": 24,
+  "aggregate_lambda_rows": 24,
+  "ranking_rows": 4,
+  "figures_visually_inspected": [
+    "risk_coverage",
+    "threshold_transfer",
+    "final_mass"
+  ],
+  "document_links_exist": true,
+  "original_primary_results_unchanged": true,
+  "new_pretrained_inference": false,
+  "new_confirmatory_claims": false,
+  "private_per_query_arrays_outside_Git": true,
+  "recommended_next_step": "freeze bounded addition; write and rehearse",
+  "SVG_geometry_unchanged_after_whitespace_cleanup": true,
+  "plot_code_sha256": "ff45fc5af389a3d92f2910f097544783689430a72c7ad45e265d4fecc791fced"
+}

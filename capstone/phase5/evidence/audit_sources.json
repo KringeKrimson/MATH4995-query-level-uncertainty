@@ -1,0 +1,26 @@
+{
+  "status": "PAPER_CODE_PRIOR_DECISION_AUDIT_PASS",
+  "date_hong_kong": "2026-11-10",
+  "starting_commit": "3de24035b77219860e553ba4d6ebe10c525f9844",
+  "authors_revision": "5c15b32a6f9f36688098d0a749cb68bad11e9f23",
+  "authors_relevant_files_identical": true,
+  "conference_PDF_sha256": "d6c22bd0579325467b467a50875485d872746aa27bb51e4657c85e3317d0ae7e",
+  "conference_PDF_pages": 20,
+  "visually_inspected_relevant_pages": [
+    9,
+    17,
+    18,
+    19
+  ],
+  "original_documents_sha256": {
+    "../REPRODUCIBILITY_AUDIT.md": "b06c4041cd08d4063dcbabd456333095033425ef213cb8b0137be2b1cb3c8bae",
+    "../RESEARCH_EXTENSION_EVALUATION.md": "45113d247aee5fd6ced26cb579774a31abbae09e078cc1a2f297bc936dd7f7a7",
+    "../RESEARCH_DIRECTIONS_EXPANDED.md": "df13927eb48d6325c826b462dc12d89083affa2f60a41385745fb0015571fd52",
+    "capstone/phase4a/MECHANISTIC_FINDINGS.md": "4681cd3ed3de9028918b6c05594425f323ee972fb3bae7c6181773500a00f038",
+    "capstone/phase4d/REPORT.md": "7a13f7312e414c519cd6e5ba84b800195383c967311e0b898fdcf32c599a8341"
+  },
+  "current_authority": "2026-11-10 user request; completed Phase3.3 and4D primary findings stay frozen",
+  "new_GPU_inference": false,
+  "new_private_key_access": false,
+  "bibliography_status": "focused primary-source review; no verified priority claim"
+}

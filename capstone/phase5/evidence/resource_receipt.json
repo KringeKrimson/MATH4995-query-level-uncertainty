@@ -1,0 +1,8 @@
+{
+  "status": "CPU_ONLY_MEASURED_EXECUTION",
+  "analysis_seconds": 0.6690738329998567,
+  "peak_process_memory_MiB": 176.109375,
+  "pretrained_model_loaded": false,
+  "GPU_minutes": 0,
+  "python": "3.11.3"
+}

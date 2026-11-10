@@ -1,0 +1,17 @@
+model,target,threshold_source,evaluated_score,accepted,errors,coverage,risk
+Phi,strict_alias_em,R0,R0,477,214,0.2385,0.44863731656184486
+Phi,maximum_alias_rouge,R0,R0,477,149,0.2385,0.31236897274633124
+Phi,strict_alias_em,R0,R2,756,356,0.378,0.4708994708994709
+Phi,maximum_alias_rouge,R0,R2,756,257,0.378,0.33994708994708994
+Phi,strict_alias_em,R2,R0,289,122,0.1445,0.42214532871972316
+Phi,maximum_alias_rouge,R2,R0,289,88,0.1445,0.3044982698961938
+Phi,strict_alias_em,R2,R2,489,214,0.2445,0.4376278118609407
+Phi,maximum_alias_rouge,R2,R2,489,148,0.2445,0.30265848670756645
+Qwen,strict_alias_em,R0,R0,413,220,0.2065,0.5326876513317191
+Qwen,maximum_alias_rouge,R0,R0,413,157,0.2065,0.3801452784503632
+Qwen,strict_alias_em,R0,R2,1054,644,0.527,0.6110056925996205
+Qwen,maximum_alias_rouge,R0,R2,1054,500,0.527,0.47438330170777987
+Qwen,strict_alias_em,R2,R0,303,155,0.1515,0.5115511551155115
+Qwen,maximum_alias_rouge,R2,R0,303,110,0.1515,0.36303630363036304
+Qwen,strict_alias_em,R2,R2,411,217,0.2055,0.5279805352798054
+Qwen,maximum_alias_rouge,R2,R2,411,156,0.2055,0.3795620437956204

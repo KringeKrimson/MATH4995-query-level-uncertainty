@@ -1,0 +1,39 @@
+{
+  "version": "MATH4995-extension-selection-v1",
+  "date_hong_kong": "2026-11-10",
+  "presentation": "2026-11-24",
+  "status": "POST_HOC_EXPLORATORY_BOTH_PREVIOUSLY_UNSEALED_TESTS",
+  "note": "Written before computing these new diagnostics, not a prospective preregistration and not a restored holdout.",
+  "primary_recommendation_before_new_computation": "B: discrimination versus numerical threshold interchangeability",
+  "complementary_bounded_analysis": "A: independently vary final-row mass with original conditional nonfinal and token weights fixed",
+  "models": ["Phi", "Qwen"],
+  "variants": ["R0", "R2"],
+  "evaluation_examples_per_model": 2000,
+  "development_examples": {"Phi": 500, "Qwen": 100},
+  "correctness_target": "unchanged canonical-reference full-answer ROUGE-L F1 > 0.3",
+  "supplementary_targets": ["strict_alias_em", "maximum_alias_rouge"],
+  "thresholds": {
+    "coverage_targets": [0.25, 0.5, 0.75],
+    "construction": "ceil(c*n_dev)-th largest development score, include >= tau; retain ties and report actual coverage",
+    "directions": ["R0-to-R0", "R0-to-R2", "R2-to-R0", "R2-to-R2"],
+    "labels_used_in_threshold_construction": false,
+    "controls": "same-variant transfer, opposite-variant numerical reuse, and target-variant development quantile reanchoring",
+    "interpretation": "coverage-targeted thresholds only; no risk guarantee or correctness calibration"
+  },
+  "ranking": {
+    "fixed_coverage_points": [0.1, 0.25, 0.5, 0.75, 1.0],
+    "AURC": "mean cumulative accepted errors/k over k=1..n; explicit right-step finite-sample convention",
+    "AUGRC": "trapezoid integral of cumulative errors/n versus k/n including (0,0); check exact AUROC/prevalence redundancy on tie-free scores",
+    "ties": "existing per-model SHA256 seed and question-ID rule"
+  },
+  "lambda": {
+    "grid": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.7213349068959932, 0.8, 0.9, 1],
+    "formula": "S_v(lambda) = lambda*F + (1-lambda)*J_v; F is unit-mass final-row token mean, J is original nonfinal conditional weighted mean at alpha1",
+    "unchanged": "all saved probabilities, labels, token weights and relative nonfinal-layer weights",
+    "no_winner_selection": true
+  },
+  "calibration_screen_only": "raw Brier, NLL with fixed1e-12 clipping, signed mean score-label gap and binary-event10 equal-width ECE; no fitted calibrator, no new primary calibration study",
+  "uncertainty": "no new confirmatory intervals or significance claims; report evaluation accepted counts and small-development limitations",
+  "stopping": "at most these two CPU analyses, no additional model/task/alpha/center/evaluator/threshold search, no GPU, no new annotation or prospective cohort",
+  "protected": "all prior scientific code, locks, labels, cohorts, scores and reports unchanged; private per-query artifacts remain ignored"
+}

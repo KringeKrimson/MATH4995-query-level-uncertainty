@@ -1,0 +1,24 @@
+{
+  "status": "INDEPENDENT_CPU_VALIDATION_PASS",
+  "inferential_status": "POST_HOC_EXPLORATORY_BOTH_PREVIOUSLY_UNSEALED_TESTS",
+  "synthetic_fixtures": [
+    "hand-computed_AURC_AUGRC_AUROC",
+    "monotone_rank_invariance_fixed_threshold_failure",
+    "empty_acceptance_undefined_risk",
+    "ties_retained",
+    "nonmonotone_lambda_ranking",
+    "arbitrarily_small_scores_large_AUC_change",
+    "top_label_ECE_event_ECE_distinction"
+  ],
+  "actual_records": 4600,
+  "max_pairwise_AUROC_error": 0.0,
+  "max_harmonic_AURC_error": 1.6653345369377348e-16,
+  "max_policy_error": 0.0,
+  "max_scalar_mixture_error": 0.0,
+  "all48_lambda_AUROCs_and_selections_replayed": true,
+  "max_lambda_pairwise_AUROC_error": 0.0,
+  "independent_validator_sha256": "3924ddc42664f480e6231a6e183ff28338003aff9d7fd1a1eca894545e9222cf",
+  "all_prior_input_hashes_unchanged": true,
+  "new_pretrained_inference": false,
+  "new_confirmatory_claim": false
+}
