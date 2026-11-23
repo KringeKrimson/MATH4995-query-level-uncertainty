@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite this capstone for its independent studies and Chen et al. for the Internal Confidence method."
+title: "Internal Confidence under Readout Normalization"
+type: software
+authors:
+  - family-names: Rai
+    given-names: Sushobhan
+repository-code: https://github.com/KringeKrimson/MATH4995-query-level-uncertainty
+references:
+  - type: conference-paper
+    title: "Query-Level Uncertainty in Large Language Models"
+    authors:
+      - family-names: Chen
+        given-names: Lihu
+      - family-names: de Melo
+        given-names: Gerard
+      - family-names: Suchanek
+        given-names: Fabian M.
+      - family-names: Varoquaux
+        given-names: Gaël
+    year: 2026
+    conference:
+      name: International Conference on Learning Representations
+    url: https://arxiv.org/abs/2506.09669

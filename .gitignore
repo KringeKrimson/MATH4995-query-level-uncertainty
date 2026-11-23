@@ -196,3 +196,8 @@ cython_debug/
 outputs/
 .hf-cache/
 .DS_Store
+
+# Local presentation and course-report materials
+/presentation/
+/report/author.private.tex
+/report/neurips_2026.sty
