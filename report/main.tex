@@ -1,0 +1,233 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{build/generated/}}
+\newcommand{\IC}{\mathrm{IC}}
+\newcommand{\RMS}{\operatorname{RMSNorm}}
+\newcommand{\Rzero}{\mathrm{R0}}
+\newcommand{\Rtwo}{\mathrm{R2}}
+\newcommand*{\CourseStudentID}{}
+\ifdefined\PrivateCourseCopy
+  \InputIfFileExists{author.private.tex}{}{%
+    \PackageError{course-report}{Missing author.private.tex}{Copy the example and fill it in locally.}}
+\fi
+\title{Internal Confidence under Readout Normalization\\
+  \large A Reproduction Audit and Held-Out Study}
+\author{Sushobhan Rai\\
+  MATH4995 Individual Capstone Project\\
+  The Hong Kong University of Science and Technology\\
+  Fall 2026%
+  \ifx\CourseStudentID\empty\else\\Student ID \CourseStudentID\fi}
+% TODO before Canvas: verify the private title block and incorporate mentor feedback.
+% Keep discussion of unavailable historical settings and exploratory policies in the final draft.
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Internal Confidence estimates whether a language model can answer a question before generating an answer. It combines YES/NO readouts from several layers and token positions, using the model's own output head. This project first audited the published implementation and replayed its released scores. It then tested whether applying the pretrained final RMSNorm to intermediate states changes weighted Internal Confidence. Two prospectively reserved 2,000-query TriviaQA studies kept answers, lexical correctness labels, the final returned state and aggregation fixed within each model. The paired AUROC differences between normalized and raw readouts were \(+0.00174\) for Phi-3-mini and \(+0.00189\) for Qwen2.5-3B. Both 95\% intervals were inside the prespecified \(\pm 0.01\) practical margin. The shared final row receives about 72.1\% of the layer weight and attenuates differences in the score. Ranking stability does not follow algebraically. A later exploratory analysis found that reusing the raw-readout threshold with normalized scores materially increased coverage in both studies. A small change in ranking leaves open whether the original acceptance threshold will transfer.
+\end{abstract}
+
+\section{Introduction}
+A language model can produce a fluent response to a question whose answer it cannot reliably supply. A system that can estimate confidence before generation has a choice: answer directly, consult a source, request additional computation, or abstain. The usefulness of that choice depends on when the signal is available and on what the score predicts. Answer-level confidence methods operate after a candidate answer exists. Query-level confidence uses an assessment computed from the question and can therefore inform a decision before the candidate answer is generated \citep{chen2026ic}.
+
+\citet{chen2026ic} proposed Internal Confidence, a training-free query-level score based on the model's own YES/NO predictions at several hidden states. The model's output head ordinarily sees the final state after final normalization. Earlier residual-stream states pass through a different sequence of transformations. Applying the same head to those states directly is a specific readout convention. That choice can affect hidden-state scale and the relative ordering of scores, even though the answer-generating model is fixed. The central question here is how much the convention matters to the weighted score used to rank questions by predicted correctness.
+
+This report makes three contributions. First, it documents what can be reconstructed and replayed from the original release, with specific limits on cohort and metric comparability. Second, it compares raw and final-RMSNorm readouts within two held-out experiments using a shared forward pass and fixed labels. Third, it derives the contribution of the final layer and uses a post-hoc policy experiment to assess whether the same numerical threshold selects similar fractions of questions. The held-out comparisons concern the reconstructed lexical target. The later policy experiment is exploratory.
+
+\section{Background and related work}
+\paragraph{Reading intermediate states.}
+A pretrained output head gives a common vocabulary space in which to compare states across depths. The tuned-lens work of \citet{belrose2023lens} instead learns translators before projecting earlier states, demonstrating that raw intermediate decoding can be unreliable for next-token prediction. The aim here is narrower. The intervention reuses a single pretrained transformation and examines a two-logit confidence readout, with no learned translator and no claim that intermediate vectors should have the same semantics as final vectors. RMSNorm rescales a vector by its root mean square magnitude and learned coordinatewise gains \citep{zhang2019rmsnorm}. Applying that transformation at readout can change both the scale of the two-logit margin and its direction relative to the output-head rows.
+
+\paragraph{Ranking, calibration and selective prediction.}
+AUROC is a measure of discrimination. It estimates the probability that a randomly selected positive receives a higher score than a randomly selected negative, with ties counted as half. Calibration asks whether predictions at a numerical score have a corresponding empirical rate of correctness \citep{guo2017calibration}. Selective prediction further asks what fraction is accepted and how often the accepted answers are wrong \citep{geifman2017selective,traub2024selective}. These quantities need separate checks. A strictly increasing transformation of scores leaves all rankings unchanged but can move many observations across an unchanged numerical cutoff. The two-way probability of YES in a self-assessment prompt is a model readout, with no automatic correspondence to a probability of lexical correctness.
+
+\section{Reproduction audit}
+\label{sec:audit}
+The upstream Python package and evaluation scripts were preserved at commit \texttt{5c15b32}. The original method defines the YES/NO projection, weighted aggregation and final-layer/final-token baseline. The release supports offline replay using stored layer--token arrays and labels. The earlier project audit recovered all 27 reported per-task AUROCs for top-right, naive averaging and weighted IC at published precision. It also recovered 45 per-task AUROCs for conventional query-level baselines from stored scores. These checks validate calculations on released records. No answers or hidden states were regenerated for that exercise.
+
+The code and artifacts revealed three boundaries. First, the closed question tag in the available API gives two retained suffix tokens in the audited Phi prompt, while the released evaluation takes the last three positions of the stored matrices. A separate ten-query GSM8K run exercised both conventions on the same inputs. The held-out capstone experiments pin one reference-position reconstruction. Historical demonstration examples, the full generation pipeline and the precise historical ROUGE-L implementation were unavailable.
+
+Second, the Phi--SciQ IC file contains 1,250 records. Its 1,000-record exclusion leaves 250 evaluated queries, compared with 9,000 for the conventional baseline artifacts. A match in rounded AUROC therefore does not establish that those methods were compared on identical questions. Third, the released ECE implementation uses top-label confidence and ten bins for the two-class vector \([1-s,s]\), where \(s\) is IC. This is not the same as binning the positive event score \(s\) against the correctness label. The replay matched 25 of 27 published variant ECE values under the examined calculation. The two Phi top-right values differed. The release's PRR code normalizes AUROC using random draws with no recorded seed and differs from a prediction--rejection curve calculation. No exact PRR reconstruction is claimed.
+
+The paper explored layer--token decision centers and locality \citep{chen2026ic}. In the supplementary TruthfulQA experiment, the paper reports centers selected on 100 labeled examples. The released Table~1 evaluator separates a trailing development slice and uses the final corner directly. The extensions use the final layer and final retained token throughout. No estimate of a fitted center's generalization or selection uncertainty is reported. The held-out bootstrap estimates AUROC uncertainty for a fixed scoring rule. Timing advantages over answer-level methods and benefits of adaptive retrieval, deeper reasoning and model cascades remain results of the original paper. They were outside the new experiment.
+
+\section{Methods}
+\subsection{Internal Confidence and the readout intervention}
+Let \(h_{\ell t}(x)\in\mathbb{R}^{d}\) be the returned state at layer entry \(\ell\) and retained token position \(t\) of the self-assessment prompt for query \(x\). Write \(W_y,W_n\) and \(c_y,c_n\) for the pretrained YES and NO output-head rows and their biases where present. For a readout \(g_v\) the two logits define a margin and a two-class softmax probability:
+\begin{align}
+m^{(v)}_{\ell t}(x)
+  &= (W_y-W_n)g_v(h_{\ell t}(x))+(c_y-c_n),\\
+p^{(v)}_{\ell t}(x)
+  &= \frac{\exp(z_y)}{\exp(z_y)+\exp(z_n)}
+   = \sigma\!\left(m^{(v)}_{\ell t}(x)\right).
+\end{align}
+The verdict tokens are pinned to exact tokenizer IDs. This calculation uses the two verdict logits and does not normalize across the rest of the vocabulary. One readout at the final entry and final retained position gives the shared top-right baseline. Uniform weight over the grid gives the naive average.
+
+Use zero-based entries \(\ell\in\{0,\dots,L\}\) and positions \(t\in\{0,\dots,T-1\}\). The separable locality weights are
+\begin{align}
+ a_\ell &= \frac{\exp[-\alpha(L-\ell)^2]}
+                {\sum_{i=0}^{L}\exp[-\alpha(L-i)^2]},&
+ b_t &= \frac{\exp[-\alpha(T-1-t)^2]}
+             {\sum_{j=0}^{T-1}\exp[-\alpha(T-1-j)^2]},\\
+ \IC_v(x) &= \sum_{\ell=0}^{L}\sum_{t=0}^{T-1}a_\ell b_t p^{(v)}_{\ell t}(x).
+ \label{eq:ic}
+\end{align}
+Both studies use \(\alpha=1\). The normalized products sum to one. They give larger mass to cells close to the final corner on both axes. The axes are hidden-state entries and retained token positions. Entry zero is the embedding output.
+
+R0 applies the output head to the stored states. R2 applies the frozen model's final RMSNorm independently at each selected nonfinal cell:
+\begin{equation}
+ g_{\Rtwo}(h_{\ell t}) =
+ \begin{cases}
+ \displaystyle\frac{\gamma\odot h_{\ell t}}
+  {\sqrt{d^{-1}\sum_{i=1}^{d}h_{\ell t,i}^2+\epsilon}} & \ell<L,\\[0.6em]
+ h_{Lt} & \ell=L .
+ \end{cases}
+ \label{eq:r2}
+\end{equation}
+Here \(\gamma\) and \(\epsilon\) are the pretrained final norm gain and model epsilon. The final returned entry is already normalized. It is shared unchanged, including its logits and probabilities. The intervention takes place after the assessment forward pass. It changes neither decoder-block computation nor answer generation. Both variants use the same prompt, states, head and weights. Mathematical comparisons concern these counterfactual readouts of one cache. The native FP16 R0 computation is retained separately as a numerical diagnostic.
+
+Phi additionally records R1, which removes vector magnitude without applying the learned gain, and R3, which divides raw cell margins by positive, layer-specific temperatures from an unlabeled reference partition. R3 preserves the margin ordering within each cell in exact arithmetic. The sigmoid and finite precision can change ties after scaling. These variants are secondary descriptive controls. The held-out primary comparison is weighted R2 versus weighted R0 in both models.
+
+\subsection{Cohorts, answers and labels}
+Both experiments use the pinned official TriviaQA \texttt{unfiltered.nocontext} train source for independent evaluation \citep{joshi2017triviaqa}. Reservation uses deterministic hash order after exclusions and duplicate-component grouping. Pilot questions, prompt examples and inspected author records were excluded. The Qwen reservation also excluded the Phi reservations and linked duplicate components. Eligibility checks and partitioning were completed before using correctness outcomes. Phi reserved 500 reference, 500 development and 2,000 held-out queries. Qwen reserved 100 development and 2,000 held-out queries. Model-specific token eligibility and deduplication reduce overlap and do not eliminate all topical or semantic dependence.
+
+The two models generate one answer per query with fixed examples, greedy decoding and a 128-token continuation limit. The self-assessment prompt contains the question and fixed demonstration content, with no generated answer or reference for the evaluation query. Phi retains three final positions using the reference-position reconstruction and collects 33 returned entries. Qwen uses its native ChatML template and retains six positions with 37 returned entries. The selected final returned states have the question in their causal context. Model-specific prompt serialization and extraction windows limit direct comparisons across models.
+
+The primary target is one if full-answer, canonical-reference ROUGE-L F1 is strictly greater than 0.3. The scorer uses the pinned tokenization procedure without stemming or rounding before thresholding. ROUGE-L uses a longest common subsequence \citep{lin2004rouge}. The target is lexical and can miss valid paraphrases or favor answers with word overlap. The audit records strict official-alias exact match and maximum-alias ROUGE-L as secondary diagnostics. They can disagree in either direction with individual primary labels. No human semantic adjudication was used. Within each experiment the primary target and answer are identical for both readouts, and any length-capped outputs remain in the fixed cohort.
+
+\subsection{Primary estimand and held-out checks}
+The primary outcome is the within-cohort difference
+\(\Delta_{\mathrm{AUC}}=\operatorname{AUROC}(\IC_{\Rtwo})-
+\operatorname{AUROC}(\IC_{\Rzero})\),
+with lexical correctness as the positive class. The percentile interval resamples queries within the observed positive and negative classes, using the same sampled indices for both readouts in each of 10,000 replicates. The analysis uses NumPy PCG64 seed 4995 and the 2.5\% and 97.5\% linear quantiles. Class counts are fixed by construction. An interval entirely inside \([-0.01,0.01]\) supports a practically small effect for that model and protocol. Separate intervals are reported for the two experiments. The Phi--Qwen comparison is a replication of a pattern under different implementations and populations, with no pooled architecture effect.
+
+Gates checked exact membership, chunk and archive hashes, pinned source and model identity, expected hidden-state shape and probability ranges, and preservation of the shared final row. The held-out outcomes were encrypted before durable capture and analyzed after integrity validation and local unsealing. Independent CPU calculations verified the stored projections and aggregates and replayed the paired bootstrap. Each model used one visible Tesla T4 for inference. Saved-job time includes setup and protected output capture in addition to inference. The appendix links the aggregate sources and resource receipts.
+
+\section{Held-out results}
+\label{sec:results}
+\subsection{Weighted AUROC}
+Table~\ref{tab:primary} gives the primary results. Both intervals lie inside the practical bounds in Figure~\ref{fig:primary}. Phi's interval includes zero and reaches close to the upper practical boundary. Qwen's interval excludes zero and supports a small positive difference under the fixed protocol. The point estimates are similar. Different cohorts and uncertainty intervals preclude attributing their differences to architecture. Lexical accuracy was \(940/2{,}000=47.00\%\) for Phi and \(742/2{,}000=37.10\%\) for Qwen. These rates describe the two cohorts and were unchanged by normalization.
+
+\begin{table}[htbp]
+ \centering
+ \caption{Prespecified held-out contrast. Each row uses one paired 2,000-query cohort. Differences and confidence intervals are in AUROC units.}
+ \label{tab:primary}
+ \input{build/generated/primary_table.tex}
+\end{table}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.83\linewidth]{primary.pdf}
+ \caption{Held-out weighted-AUROC differences and paired 95\% bootstrap intervals. Shading marks the prespecified practical margin of \(\pm0.01\). Each interval uses its own study's queries and labels.}
+ \label{fig:primary}
+\end{figure}
+
+For historical context, the authors' Table~1 reports Phi--TriviaQA AUROCs of 64.9, 64.1 and 64.7 on the 0--100 scale for top-right, naive averaging and weighted IC. The same-variant replay recovers those rounded values on 9,000 released scores. In the independent Phi holdout, the raw-readout controls are 0.63403 for top-right and 0.64747 for naive averaging, with 0.63753 for weighted IC. The ordering differs between the two settings. Cohort, prompt and evaluator changes prevent attributing the difference to aggregation alone. The controlled primary result compares only R0 and R2 on the same questions.
+
+\subsection{Why the shared final row matters}
+Define the final-row mean \(F(x)=\sum_t b_t p_{Lt}(x)\) and the renormalized intermediate mean \(J_v(x)=(1-a_L)^{-1}\sum_{\ell<L,t}a_\ell b_t p^{(v)}_{\ell t}(x)\). Splitting off the final row in Equation~\ref{eq:ic} gives
+\begin{align}
+ \IC_v(x)&=\lambda F(x)+(1-\lambda)J_v(x),\qquad \lambda=a_L,\\
+ \IC_{\Rtwo}(x)-\IC_{\Rzero}(x)
+  &=(1-\lambda)\bigl[J_{\Rtwo}(x)-J_{\Rzero}(x)\bigr].
+ \label{eq:attenuation}
+\end{align}
+The term involving \(F\) cancels because both variants share that row. At the frozen weights, \(\lambda\simeq0.721335\) in both experiments. Hence the absolute weighted score change is about 27.87\% of the intermediate-only change for each query. The mean absolute intermediate and weighted changes were 0.4381 and 0.1221 in Phi, and 0.1928 and 0.0537 in Qwen. Those differences are on the score scale. Whether two queries reverse their order depends on both the perturbation and their original separation, so this identity cannot establish an AUROC bound without information about pairwise margins.
+
+The intermediate-only AUROC fell from 0.64262 to 0.61674 for Phi and from 0.66743 to 0.66640 for Qwen. In the empirical top-quarter sets of 500 questions, the fraction replaced between variants was 13.2\% for weighted IC and 31.6\% for intermediate-only Phi. It was 2.8\% and 11.0\% respectively for Qwen. This uses one minus the intersection size divided by 500 and a fixed, label-free tie break. The Phi intermediate-only analysis was post-hoc. Qwen's intermediate and selection diagnostics were predeclared and descriptive. No additional confirmatory test is inferred from them.
+
+\subsection{Changes below the aggregate}
+\label{sec:cells}
+Figure~\ref{fig:cells} displays the Qwen mean YES readouts over the retained grid. The visible differences lie below the final returned entry. For each cell the plotted quantity is a mean across questions, so it describes score magnitude at that location. The AUROC of a cell instead depends on the relative scores for positive and negative queries. Equal cell means can conceal different rankings. A large mean shift can also preserve rankings if every score shifts by the same amount. This distinction is one reason to present both the hidden-state readout and the paired outcome.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=\linewidth]{../capstone/phase4d/evidence/readout_heatmaps.pdf}
+ \caption{Qwen held-out descriptive readouts from the validated Phase 4D capture. Each pixel is an average over the 2,000 queries at one returned entry and retained token position. The R2 minus R0 panel marks differences in mean probability. The final row is shared by construction.}
+ \label{fig:cells}
+\end{figure}
+
+For example, a positive scalar temperature at a single cell preserves ordering of the real-valued margin \(m\): \(m_i<m_j\) implies \(m_i/T<m_j/T\) for \(T>0\). The exact sigmoid is also strictly increasing, so the same would hold for that cell's real-valued probability. Float32 computations can round distinct values to a common probability. In Phi, the raw readout used 7,734 exact endpoint probabilities out of 198,000 cells, compared with 1,255 for R2. The positive-temperature R3 comparison preserved margin-cell AUROC and changed some probability-cell AUROCs by altering ties. Qwen showed a different endpoint pattern: one exact endpoint for R0 and 4,018 for R2 out of 444,000 cells per variant. Saturation is therefore a measured numerical property of the specific model and readout. The analysis retained all such cells. Aggregating a set of individually rank-preserving transformations also need not preserve ranks of the query-level score, since the relative magnitudes of each cell's contribution can change.
+
+The alternative locality values in the post-hoc Phi analysis provide another boundary check. Raising \(\alpha\) from 0.5 to 2 increased final-row mass from about 57.0\% to 88.1\% and reduced top-quarter churn between R0 and R2 from 17.6\% to 7.0\%. The observed AUROC changes were small and nonmonotonic across the tested values \(\{0.5,1,2\}\). This analysis illustrates sensitivity to the distribution of fixed weights. It was not used to select a locality for the held-out experiments. Uniform averaging is also a descriptive control, since changing to uniform weights changes the distribution over both nonfinal entries and token positions as well as the anchor.
+
+\subsection{Sensitivity of the lexical target}
+Strict official-alias exact match reduced the number of positives from 940 to 759 on Phi and from 742 to 610 on Qwen. The exact-match labels disagreed with the primary labels on 229 and 188 queries, respectively. Neither exact-match set is a strict subset of the primary positives. An answer can match an official alias exactly while sharing too few words with the canonical reference to pass ROUGE-L. Conversely, an answer can have sufficient overlap while adding details or formatting that prevent an exact match. Allowing the highest ROUGE-L score over aliases increased the positive counts to 1,029 and 837. These differences describe the evaluator's behavior. The disputed answers were not assigned semantic labels.
+
+Generation behavior also affects a full-answer lexical target. In Phi, 28 of 2,000 continuations reached the 128-token cap, and all 28 had negative primary labels. No Qwen continuation reached its cap. Longer answers can have the correct phrase and still receive a lower F1 because the candidate length affects the precision term. The frozen protocol retained capped outputs and used the full decoded continuation in both studies. Estimating the effect of answer extraction, a different length budget or human adjudication would require a new evaluation. These diagnostics support keeping the held-out conclusion tied to the declared lexical target.
+
+\section{Exploratory threshold transfer}
+\label{sec:policy}
+The held-out data had already been unsealed when this analysis was designed. It reuses the scores and labels without new inference. The numerical cutoff for a readout is the \(\lceil 0.25n_{\mathrm{dev}}\rceil\)-th highest score on the model's development partition. This uses scores alone. A held-out query is accepted if its score meets or exceeds the cutoff. The intended operating point is 25\% development coverage. It implies neither exact test coverage nor a prescribed error rate.
+
+Figure~\ref{fig:coverage} compares the raw policy, transfer of its cutoff to R2, and a new R2 cutoff constructed from development R2 scores. Transfer increased acceptance from 23.85\% to 37.80\% in Phi and from 20.65\% to 52.70\% in Qwen. With the R2 development cutoff, evaluation coverage returned to 24.45\% and 20.55\%, respectively. The same evaluation cohort was used for all three policies within each model. Table~\ref{tab:threshold} gives the cutoffs and counts.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.91\linewidth]{coverage.pdf}
+ \caption{Post-hoc threshold transfer. The hatched bars reuse the raw-readout development cutoff with normalized scores. The dashed line marks 25\% target coverage on development data. Each evaluation panel contains 2,000 queries.}
+ \label{fig:coverage}
+\end{figure}
+
+\begin{table}[htbp]
+ \centering
+ \caption{Exploratory cutoffs targeting 25\% development coverage and corresponding evaluation counts. The exact values were used for decisions. Cutoffs are rounded here.}
+ \label{tab:threshold}
+ \input{build/generated/coverage_table.tex}
+\end{table}
+
+R2 weighted IC exceeded R0 on every query in these two evaluation samples. Thus, for any fixed threshold on these samples, the R0 accepted set is a subset of the R2 accepted set. This accounts for the one-sided movement in counts, without showing that the effect will always occur. Even after re-estimating cutoffs, comparing the R0 and R2 policies changes 118 individual decisions in Phi and six in Qwen. Similar coverage can conceal changes in which questions are accepted.
+
+Fixed-coverage comparison asks a different question by accepting exactly the \(k\) highest-scoring queries. Its empirical risk is the fraction of accepted answers with a negative lexical label. At \(k=500\), the counts of errors for R0 and R2 were 187 and 179 for Phi, and 221 and 219 for Qwen. Area under the risk--coverage curve (AURC) averages the risk at each accepted count \(k=1,\dots,n\). Under this right-step convention, AURC was 0.4253 versus 0.4243 for Phi and 0.5057 versus 0.5038 for Qwen. These are descriptive comparisons. No practical AURC margin or selective-risk guarantee was established.
+
+Calibration was screened separately after unsealing. Different thresholds across models can arise from their score distributions and do not establish that one model is systematically more or less confident than its actual accuracy. A calibration claim would require a defined correctness target, an approach fitted independently of the test data and separate validation.
+
+\section{Discussion and limitations}
+\paragraph{What replicated.}
+For the two model-and-cohort combinations, the paired intervals support small weighted-AUROC differences from applying full final RMSNorm to the selected nonfinal readouts. The deterministic damping factor explains why large changes in intermediate probabilities can coexist with smaller changes in the aggregate. It does not explain the exact placement or width of either interval. Both depend on the realized query orderings and the evaluation cohorts. The result is a property of the specified intervention and end-weighted aggregation. The paper's earlier locality experiments were concerned with finding useful cells and weights. This study holds them fixed to isolate the change in the readout.
+
+\paragraph{What remained sensitive.}
+Useful scores can change their location and spread without greatly changing their discrimination. The threshold-transfer results show why evaluating a new readout with only an AUROC table misses an operational consequence. In these samples, a cutoff estimated on the new scale largely recovered the original rate of acceptance. Development is finite, especially the 100-query Qwen partition. A coverage target is operational and does not control future semantic error. Choosing a cutoff for an explicit risk target would require representative data and an independent validation design.
+
+\paragraph{Scope.}
+The two held-out comparisons concern two small instruct models and one dataset source. On-distribution training exposure is unknown, prompt serialization differs and deduplication is operational. The lexical outcome is an imperfect proxy for the question a user cares about. A different evaluator, task, model family or layer-window convention could change the observed sensitivity. The study does not recover the exact historical Table 1 cohort or the authors' full extraction and scoring environment. The test results are kept separate from pilot debugging and later policy analyses. Expanding generalization or making a semantic calibration claim requires new evidence.
+
+\section{Conclusion}
+This capstone checked the released Internal Confidence computations, documented reproduction limits, and tested a controlled change to the readout on two prospective held-out cohorts. Applying final RMSNorm to nonfinal cells had a practically small effect on weighted AUROC in both experiments, even where the intermediate readouts and selected sets changed. A shared, heavily weighted final row yields an exact score attenuation identity. Threshold transfer is an empirical decision question. The exploratory results show that a readout change can move many queries across an existing cutoff, even when the ranking metric barely changes.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\section{Reproducibility and evidence locations}
+Both held-out runs used Python 3.11, PyTorch 2.6.0 and Transformers 4.49.0. The scientific readout used float32 margins and sigmoid, followed by float64 aggregation. The Phi and Qwen final-norm epsilon values were $10^{-5}$ and $10^{-6}$, respectively. The Phi job took 32 minutes 10 seconds and peaked at 7.563 GiB of recorded reserved memory. The Qwen job took 21 minutes 36 seconds and peaked at 7.490 GiB. These measured times include job overhead. The memory measurements are PyTorch reservations, with no pooling across GPUs.
+
+The pinned model and tokenizer revisions, exact prompts and data reservation seeds are in the Phi methods and Qwen protocol. All paths below are relative to the research repository.
+
+\begin{table}[h]
+ \centering
+ \caption{Result provenance within the research repository.}
+ \begin{tabular}{>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.65\linewidth}}
+ \toprule
+ Claim or display & Source\\
+ \midrule
+ Released metric replay and limitations & \path{docs/REPOSITORY_AUDIT.md} and \path{capstone/phase5/AUDIT_AND_LITERATURE.md}\\
+ Phi held-out study & \path{capstone/phase33/REPORT.md} and \path{capstone/phase33/METHODS_AND_PROVENANCE.md}\\
+ Qwen held-out study & \path{capstone/phase4d/REPORT.md} and \path{capstone/phase4b/PROTOCOL_v1.0.md}\\
+ AUROC table and interval figure & \path{capstone/phase4d/evidence/study_comparison.csv}, held-out rows\\
+ Attenuation and ranking diagnostics & the same held-out aggregate rows and \path{capstone/phase4a/MECHANISTIC_FINDINGS.md}\\
+ Qwen cell plot and diagnostic counts & \path{capstone/phase4d/evidence/readout_heatmaps.pdf} and the two held-out reports\\
+ Threshold table and coverage figure & \path{capstone/phase5/evidence/threshold_transfer.csv}, target .25\\
+ Matched coverage and AURC & \path{capstone/phase5/evidence/fixed_coverage.csv} and \path{capstone/phase5/evidence/ranking.csv}\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+The report build uses tracked aggregate values. The representative CPU quick start replays ten released matrices without weights. Revalidation of the original per-query inference captures requires the protected data paths and custody checks in the corresponding reports. Private cohort text, keys and decrypted outputs are excluded from report inputs.
+
+\end{document}
