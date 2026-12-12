@@ -17,10 +17,10 @@ The first build fetches the official ZIP, verifies the archive and style SHA-256
 
 If a macOS shell finds an incompatible Perl before the system Perl, put `/usr/bin` ahead of that Perl in `PATH` and retain TeX Live on `PATH`.
 
-The build writes `report/build/main.pdf`. It creates vector PDF figures and LaTeX tables from the frozen [held-out contrasts](../capstone/phase4d/evidence/study_comparison.csv) and [threshold-transfer results](../capstone/phase5/evidence/threshold_transfer.csv). It needs no raw captures, model weights or notebooks. The report appendix lists the sources and evidentiary status of the results.
+The build writes `report/build/main.pdf`. The [main source](main.tex), [appendices](appendix.tex) and [bibliography](references.bib) use the frozen [held-out contrasts](../capstone/phase4d/evidence/study_comparison.csv), [threshold-transfer results](../capstone/phase5/evidence/threshold_transfer.csv) and [Portfolio B tables and figures](../capstone/portfolio_b/evidence/). LaTeX uses the tracked vector figures directly. The report build uses aggregate inputs only. The [revision summary](REVISION_SUMMARY.md) records verification and items for personal review.
 
 ## Private course copy
 
 Copy `report/author.private.tex.example` to `report/author.private.tex`, fill in the ID locally, and run `sh report/build.sh --private`. This writes `report/build/private.pdf`. Review the title block and page count before uploading that file to Canvas. The private author file and build directory are Git-ignored. The default build always writes the ID-free `report/build/main.pdf`.
 
-Before submission, review the draft with course feedback, confirm the title-block details and resolve the commented draft TODOs.
+The revised draft is ready for personal and independent scientific review. For Canvas, build the private copy and verify the cover details in the final single PDF.

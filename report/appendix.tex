@@ -1,0 +1,136 @@
+\section{Upstream audit and availability}
+\label{app:audit}
+
+\paragraph{Scope of the replay.}
+The original code is preserved at upstream commit \texttt{5c15b32}. I replayed nine released configurations, covering Phi-3-mini-4k-instruct, Llama-3.1-8B-Instruct and Qwen2.5-14B-Instruct on TriviaQA, SciQ and GSM8K. Author score arrays and labels were matched query by query before comparing metrics. The evaluator discards the trailing 1,000 records in each file for the evaluated slice. There are normally 9,000 evaluated records for TriviaQA and SciQ and 4,000 for GSM8K. The 250-row Phi--SciQ IC exception is retained with a separate flag. The last three matrix positions are used for Phi, and the last six for Llama and Qwen-14B. After orienting the arrays with layers as rows and positions as columns, the stored top-right score was checked against the final cell.
+
+All 27 variant AUROCs and the 45 entries for five available conventional baselines matched Table~1 at its reported precision. The three Llama naive averages differ slightly between flattening the mean and applying the two successive axis means used upstream. The largest score discrepancy was \(2.22\times10^{-16}\), and the largest AUROC discrepancy was \(5.97\times10^{-7}\). Both paths recover the published rounding. The factorial uses \(\alpha=1\) and final centering. The naive score is a separate replay control.
+
+\paragraph{Interpretation relative to the paper.}
+In the published Phi--TriviaQA row, top-right, naive and weighted AUROC were \(0.649,0.641,0.647\) at reported precision \citep[Table~1]{chen2026ic}. In the new Phi cohort, the reconstructed R0 values were \(0.63403,0.64747,0.63753\). The rank order of these variants differs. The comparison spans different questions, generation and evaluator settings, with an explicit reference-position reconstruction in the new experiment. It does not identify which change accounts for the difference. The Qwen-3B capstone model is distinct from the Qwen-14B release. I did not run fresh Llama inference or reproduce the original paper's speed, retrieval or cascade studies.
+
+\paragraph{Other metrics and executable paths.}
+The released top-label ECE applies ten bins to confidence in the winning class of \([1-I,I]\). The examined replay matched 25 of the 27 variant ECEs, with two Phi corner values remaining different. Event calibration in Appendix~\ref{app:policy} concerns \(I\) against the lexical correctness event. The released PRR calculation normalizes AUROC relative to randomized scores and lacks a recorded random seed. This gives neither an exact historical PRR replay nor a prediction--rejection curve implementation. In the released RAG script an active assignment overwrites a confidence variable with random scores. The project did not recover the complete historical RAG run or use it as an inference check. See \path{docs/REPOSITORY_AUDIT.md} and \path{capstone/phase5/AUDIT_AND_LITERATURE.md}.
+
+\section{Prospective protocols and reproducibility}
+\label{app:protocol}
+
+\subsection{Data, prompts and backend}
+
+The pinned TriviaQA dataset revision is \texttt{0f7faf33a3908546c6fd5b73a660e0f8ff173c2f}. The no-context train-source design samples representatives of exact/near-duplicate connected components, excluding exposed components before reservation. The graph retains train, validation and exposure nodes, including ineligible bridge nodes. Edges connect exact IDs or canonical texts, pairs with word-set Jaccard at least 0.8 and character-length ratio at least 0.8, or pairs with character-five-gram Jaccard at least 0.85. Texts shorter than five characters take exact matches only. One deterministic representative per eligible clean component enters hash-order sampling. Hash order uses the locked reservation seed, canonical question digest and source-ID tiebreaker. Metadata manifests record partition sizes, intersections, hashes and source IDs without exposing the full protected capture. The independent Qwen reservation tests generalization to a second protocol, with no tuning on the Phi test effects.
+
+Both prompt sets share fixed message content across the models within the corresponding answer or assessment task. The short-answer demonstrations are France/Paris and Hamlet/William Shakespeare. The capability demonstrations contrast a familiar fact about China with an inaccessible banknote serial number. They are reconstructions. The held-out assessment user message is \texttt{<Question>: \{question\}}, with the terminal closing question tag omitted for the reference extraction. The final question follows the demonstrations. Exact strings, whitespace and model templates are pinned in \path{capstone/phase3/protocol_v1.json} and \path{capstone/phase4b/PROTOCOL_v1.0.md}.
+
+\begin{table}[htbp]
+\centering
+\caption{Model-specific scientific readout and generation settings. The two variants share these settings within each study. Indices in the window count backward from the final prompt position.}
+\label{tab:models}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Control & Phi-3-mini-4k-instruct & Qwen2.5-3B-Instruct \\
+\midrule
+Template & Native Phi chat & Native ChatML \\
+Selected positions & \(-3,-2,-1\) & \(-6,\ldots,-1\) \\
+Returned entries and width & \(33,\ 3072\) & \(37,\ 2048\) \\
+Final returned entry & \(32\) & \(36\) \\
+YES / NO vocabulary IDs & 3869 / 1939 & 9454 / 2753 \\
+Final RMSNorm \(\epsilon\) & \(10^{-5}\) & \(10^{-6}\) \\
+Output head & Bias-free & Bias-free, tied input embeddings \\
+EOS / pad & 32000, 32001, 32007 / 32000 & 151645, 151643 / 151643 \\
+Saved job duration & 32 min 10 s & 21 min 36 s \\
+Peak PyTorch reserved memory & 7.563 GiB & 7.490 GiB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{raggedright}
+The model and tokenizer revisions coincide within each pair. The \href{https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/tree/f39ac1d28e925b323eae81227eaba4464caced4e}{Phi revision} is \texttt{f39ac1d28e925b323eae81227eaba4464caced4e}, and the \href{https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/tree/aa8e72537993ba99e69dfaafa59ed015b17504d1}{Qwen revision} is \texttt{aa8e72537993ba99e69dfaafa59ed015b17504d1}. \par
+\end{raggedright}
+
+The pinned Qwen template ends with five structural tokens, IDs \(151645,198,151644,77091,198\). The six-position window also retains the final question token. The last three structural positions receive about 99.991\% of the token weight. The terminal question token includes its own token and the preceding question in its causal computation. Subsequent structural positions have the whole question in their causal context. This establishes access in the computation, with actual use of the question left to the model.
+
+Both held-out jobs used Python 3.11, \href{https://github.com/pytorch/pytorch/releases/tag/v2.6.0}{PyTorch 2.6.0} and native Transformers 4.49.0 \citep{wolf2020transformers}. Greedy generation used batch size one, one visible T4, FP16, 128 new tokens, no adaptive retries, and full continuation decoding. The lexical scorer uses \texttt{rouge-score} 0.1.2 with the pinned default tokenizer and \texttt{use\_stemmer=False}. The scientific readout promotes cached FP16 states and head parameters to CPU float32, takes two logits and a float32 sigmoid, and aggregates with float64 weights. Native FP16 readout checks were retained separately. The already normalized final row is invariant in both scientific variants.
+
+\subsection{Custody, scope and secondary readouts}
+
+Sealed outcomes were validated against membership and archive integrity before local unsealing. Independent checks verified the live head and final norm identity, stored state shapes, prompt/token agreement, separate probability and score calculations, and paired bootstrap estimates. The Phi execution used the frozen recovery notebook after a pre-model-load input reader failure. That change repaired JSONL ingestion while preserving input bytes and scientific settings. The Qwen execution used the locked notebook template with the production launch flag. Saved-job times in Table~\ref{tab:models} include environment and output overhead.
+
+Phi additionally evaluated R1, which uses RMS rescaling without learned gains on intermediate entries, and R3, which scales intermediate logits by positive per-layer temperatures fitted on the separate reference500 partition. Under the original descriptive protocol their weighted AUROCs were \(0.64238\) and \(0.64270\) respectively. The primary comparison remained R0/R2. Qwen uses R0/R2 only. The contrast \([\K(I_2)-\K(F)]-[\K(I_0)-\K(F)]\) cancels the shared \(F\) and exactly recovers the original primary effect. The December replay verified the original intervals again using the same captures and is a reproducibility check.
+
+The aggregate-only report builds with \path{sh report/build.sh} from a checkout. Authenticated replay needs the original release artifacts and protected per-query data. The repository guide \path{docs/REPRODUCIBILITY.md} records the historical notebook entry points and access boundary. The ten-matrix saved-array check in the README runs without model weights.
+
+\begin{table}[htbp]
+\centering
+\caption{Evidence locations within the research repository. For claim-level provenance, see the repository claim-to-evidence matrix.}
+\label{tab:evidence}
+\small
+\begin{tabular}{@{}Y{0.25\linewidth}Y{0.68\linewidth}@{}}
+\toprule
+Material & Repository-relative path \\
+\midrule
+Phi protocol and validation & \path{capstone/phase33/METHODS_AND_PROVENANCE.md}, \path{capstone/phase33/evidence/test_summary.json} \\
+Qwen protocol and validation & \path{capstone/phase4b/PROTOCOL_v1.0.md}, \path{capstone/phase4d/evidence/final_validation.json} \\
+Primary contrast & \path{capstone/phase4d/evidence/study_comparison.csv} \\
+December specification and receipts & \path{capstone/portfolio_b/PORTFOLIO_B_IMPLEMENTATION_SPEC.md}, \path{capstone/portfolio_b/evidence/execution_receipt.json}, \path{capstone/portfolio_b/evidence/reproducibility_check.json} \\
+Policy and calibration & \path{capstone/phase5/evidence/threshold_transfer.csv}, \path{capstone/phase5/evidence/calibration_screen.csv} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Matched factorial results and tie arithmetic}
+\label{app:factorial}
+
+\begin{table}[htbp]
+\centering
+\caption{All matched score cells (AUROC) and the main layer contrast. Tr denotes TriviaQA. Rows with R0 or R2 come from the capstone captures. The 250-row released slice is marked by \(\dagger\).}
+\label{tab:allfactorial}
+\small
+\input{build/generated/factorial_table.tex}
+\end{table}
+
+Table~\ref{tab:allfactorial} reports every factorial point estimate. The remaining contrasts compare \(L-P\), \(I-L\), \(F-P\), \(I-P\) and the interaction \(\Gamma\), all on the AUROC scale. Both routes from \(P\) to \(I\) agree algebraically. The forest plot for the supplementary contrasts and all 84 interval rows are archived in \path{capstone/portfolio_b/evidence/}. There are 78 within-readout factorial contrasts and six difference-in-contrast rows across the two capstone readouts. Intervals use query-level counts, including whole exact-string clusters for the two SciQ configurations noted in the main text. Draws without both classes give undefined AUROC.
+
+For Proposition~\ref{prop:ties}, let \(N=n_+n_-\), \(T\) count exact ties under \(P\), and \(M\) be twice the total \(P\) credit. Then \((M-T)/2\) counts strict wins. The loss count is \(N-T-(M-T)/2\). The archived floating values permit reconstruction of \(T\) and \(M\) by nearest-integer conversion, verified against those constraints and the stored rates. For the rows in Table~\ref{tab:ties}, the reconstructed \(T/N\) counts are \(13{,}599{,}520/17{,}622{,}359\), \(1{,}370{,}990/1{,}674{,}375\), and \(611{,}439/777{,}975\), respectively. Subtracting the loss credit bound from the gain and applying the closed form agree as exact rational numbers. The maximum possible net tie contribution is \(t_P/2\). A negative lower bound gives no positive attribution, and a share is relevant only where the total gain is positive. Equality at the lower bound would require all initial strict losses to become wins and all initial strict wins to stay wins. The calculation does not assume these transitions can occur together.
+
+\section{Mechanisms, pair movement and localization}
+\label{app:mechanism}
+
+\paragraph{Locality and numerical interpretation.}
+The factor \(1-\lambda\) in Equation~\eqref{eq:attenuation} is scalar only because both readouts share the final row and use the same normalized layer weights. Similar contraction would follow for any pair of bounded readouts satisfying those conditions. In these captures, the mean-change check uses absolute score differences and an independent recomputation of the sums. Adjusting \(\alpha\) changes the contribution of the shared row. The Phi locality sweep at \(\alpha=0.5,1,2\) and equal weighting was post hoc, with no change to the locked primary \(\alpha\). Earlier states can produce sigmoid values near endpoints. Naive averaging gives those states more mass. This offers context for changes under a less localized score. The source of exact ties in the published arrays remains undetermined.
+
+\paragraph{Pair transitions and accepted identities.}
+The independent check enumerated nine transitions among strict loss, tie and strict win. It reconstructs both variants' AUROC and evaluates \(G,H\) from credit increments, alongside an independent midrank estimate. Full Phi has 77,099 changed cross-class pair credits. Full Qwen has 8,644 strict cross-class reversals. The archived tables separate same-label reversals, ties, gains and losses. At top-quarter coverage, weighted and intermediate-only accepted-set churn, defined as one minus intersection over \(k=500\), was \(13.2\%\) and \(31.6\%\) for Phi and \(2.8\%\) and \(11.0\%\) for Qwen. Qwen's intermediate and top-quarter summaries were predeclared descriptive. The later credit decomposition and comparative interpretation are retrospective.
+
+\paragraph{Localization controls.}
+The omitted mass \(\eta\) in Equation~\eqref{eq:certificate} was \(0.00008910\) for Phi and \(0.00011392\) for Qwen. The last two token positions in the penultimate entry contributed about \(95\%\) and \(94\%\) of the signed mean shifts. Adding all retained signed mean contributions and the omitted signed remainder reproduces the mean changes in Section~\ref{sec:policy}. This is arithmetic on measured score arrays. The guarantee in the main text is over omitted cell probabilities in a box, with the six selected cells fixed. It bypasses any assumption about the attainable combinations of hidden states.
+
+\section{Exact label perturbations}
+\label{app:labels}
+
+For a score \(s\), the rank of one positive equals one plus the number of cases below it, counting tied cases as half. Summing over positives includes \(m\) self terms and one rank-credit unit per positive--positive pair. Their total is \(m(m+1)/2\), independent of how those positives are ordered. The remaining credit is exactly the cross-class credit. This gives the identity in Equation~\eqref{eq:labels}.
+
+Suppose the baseline has \(m_0\) positives and rank-displacement sum \(U\). For any set of \(h\) removed positives with displacements summing to \(u_h\), and \(j\) added negatives with sum \(v_j\), the new numerator is \(U-u_h+v_j\), and the denominator is \((m_0-h+j)(n-m_0+h-j)\). At fixed \(h,j\), the best and worst numerators are independent choices because the eligible sets are disjoint. Sort each eligible list once, use prefix sums, and enumerate counts with \(h+j\) no larger than the budget. Discard all one-class outcomes. Fixed prevalence imposes \(h=j\). The disagreement-only candidate set contains questions where strict alias EM or maximum-alias ROUGE-L changes the baseline label. Under either eligibility rule, larger at-most budgets include the feasible outcomes of smaller budgets. Doubled midranks give integer displacement sums, so comparison of ratios can use exact rational arithmetic.
+
+Independent validation compared four synthetic brute-force fixtures and 384 endpoint witnesses calculated by literal pair credit. At 20 unrestricted variable-prevalence flips the ranges are \([-0.007737,+0.010913]\) and \([-0.00061,+0.00360]\) for Phi and Qwen, respectively. Fixed prevalence first permits a strict reversal at budget 4 for Phi and 18 for Qwen. Maximum-alias rules added 89 Phi and 95 Qwen positives with zero removals. Strict alias EM added 24 and removed 205 for Phi, and added 28 and removed 160 for Qwen. These observed differences define perturbation candidates. They do not measure semantic error.
+
+\clearpage
+\section{Acceptance policies and calibration screens}
+\label{app:policy}
+
+\begin{table}[htbp]
+\centering
+\caption{Point estimates at the 25\% development target. The two cutoffs are separately fitted on development scores. Each policy is then applied to the same 2,000 evaluation queries.}
+\label{tab:cutoffs}
+\small
+\input{build/generated/coverage_table.tex}
+\end{table}
+
+\paragraph{Multiple target coverages.}
+Table~\ref{tab:cutoffs} lists the cutoffs and accepted counts for 25\%. At the 50\% and 75\% targets, the same-cutoff transfer increases were \(28.25\) and \(17.70\) pp for Phi and \(6.60\) and \(1.65\) pp for Qwen. The location of the cutoff matters within each distribution. The full policy archive includes reverse transfer and both independent cutoffs, with ties kept and undefined conditional risk recorded when acceptance is empty. The two-sample resampling uses paired development draws and independently paired evaluation draws. For a continuous IID development score with common deployment distribution, the population tail probability above its \(k\)-th largest value follows \(\mathrm{Beta}(k,n_{\rm dev}+1-k)\). One obtains this by applying the continuous probability integral transform to the upper-tail probabilities and taking their \(k\)-th smallest order statistic. This provides a reference for quantile estimation and assumes score continuity and no distribution shift. The bootstrap calculation uses observed score pairs, under the sampling assumptions of the bootstrap.
+
+\paragraph{Membership and selective error.}
+At the 25\% operating points the excess membership changes beyond net accepted-size changes were 106 for Phi and four for Qwen. The area under the empirical risk--coverage curve (AURC) averages top-\(k\) risk over \(k=1,\ldots,n\), using the right-step convention and frozen tie ordering. Values for Phi were \(0.42530\) and \(0.42428\) for R0 and R2, and for Qwen \(0.50568\) and \(0.50383\). Lower values yield lower average lexical error at these acceptance counts. These are descriptive. A margin for practical equivalence in AURC was not set. A generalized risk--coverage area at fixed accuracy and without ties is algebraically tied to AUROC, so the corresponding archived calculation does not add an independent result.
+
+\paragraph{Event calibration screen.}
+The score can be assessed as a proposed probability of the lexical event by comparing \(I_i\) with its label. Brier score averages \((I_i-y_i)^2\); the ten-bin event ECE averages absolute between-score and event-rate bin gaps weighted by bin counts. For Phi, the event ECE changed from \(0.08761\) to \(0.11726\), with Brier score changing from \(0.24390\) to \(0.25093\). For Qwen the ECE changed from \(0.19530\) to \(0.17996\) and Brier score from \(0.25589\) to \(0.25057\). These same-capture screens are exploratory, under one proxy target and one convention. Their mixed directions reinforce the distinction between score-scale differences and correct probability calibration. No probability map was fitted here. A lower numerical cutoff for one model does not establish underconfidence relative to another model. The two studies differ in tokenization, assessment serialization, extraction and lexical label distribution.

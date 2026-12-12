@@ -47,7 +47,7 @@ def primary_contrast():
                     fmt="o", color=BLUE, capsize=4, zorder=3)
         rows.append(
             f"{model} & {int(row['n']):,} & {r0:.5f} & {r2:.5f} & "
-            f"$ {delta:+.5f} $ & $ {low:+.5f} $ to $ {high:+.5f} $ " + r"\\"
+            f"$ {delta:+.6f} $ & $[{low:+.6f},\\,{high:+.6f}]$ " + r"\\"
         )
     ax.set(yticks=range(len(MODELS)), yticklabels=MODELS, ylim=(1.55, -0.55),
            xlim=(-0.0115, 0.0115), xlabel="Weighted AUROC difference (R2 − R0)")
@@ -102,12 +102,45 @@ Model & R0 & R2 & R0 at R0 & R2 at R0 & R2 at R2 \\"""
     write_table("coverage", "lrrrrr", headings, rows)
 
 
+def factorial():
+    scores = records("portfolio_b/evidence/factorial_scores.csv")
+    effects = records("portfolio_b/evidence/factorial_contrasts.csv")
+    grouped = {}
+    counts = {}
+    for row in scores:
+        key = (row["cohort"], row["readout"])
+        grouped.setdefault(key, {})[row["cell"]] = float(row["auc"])
+        counts[key] = int(row["n"])
+
+    rows = []
+    for row in effects:
+        if row["contrast"] != "I-F" or row["readout"] == "R2-R0":
+            continue
+        key = (row["cohort"], row["readout"])
+        cell = grouped[key]
+        delta = float(row["point"])
+        if set(cell) != set("PFLI") or abs(cell["I"] - cell["F"] - delta) > 1e-12:
+            raise ValueError(f"Inconsistent factorial scores for {key}")
+        model = row["model"].split(" ·", 1)[0]
+        if row["cohort"].startswith("release_"):
+            model = row["label"].split(" ·")[0]
+        task = {"trivia_qa": "Tr", "gsm8k": "GSM8K", "sciq": "SciQ"}[row["task"]]
+        suffix = r"$^\dagger$" if row["anomalous"] == "True" else ""
+        readout = row["readout"] if row["readout"] != "Raw" else "Archive"
+        cells = " & ".join(f"{cell[name]:.5f}" for name in "PFLI")
+        rows.append(f"{model} / {task}{suffix} & {readout} & {counts[key]:,} & "
+                    rf"{cells} & $\mathord{{{delta:+.5f}}}$ " + r"\\")
+    headings = r"Model / task & Readout & \(n\) & \(P\) & \(F\) & \(L\) & \(I\) & \(I-F\) \\"
+    write_table("factorial", "@{}llrrrrrr@{}", headings, rows)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "pdf.fonttype": 42})
     primary_contrast()
     threshold_transfer()
-    print(f"Generated two vector figures and their table rows in {OUT.relative_to(REPORT)}")
+    factorial()
+    print(f"Generated two vector figures and three tables in {OUT.relative_to(REPORT)}")
 
 
 if __name__ == "__main__":
