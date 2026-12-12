@@ -1,8 +1,8 @@
-# Internal Confidence under Readout Normalization
+# Dissecting Internal Confidence in Large Language Models
 
 Sushobhan Rai · MATH4995 Individual Capstone Project · HKUST · Fall 2026
 
-How much does a language model's pre-answer confidence depend on the way we read its hidden states? This project audits the released Internal Confidence method, tests a controlled change to its intermediate readout, and examines what happens when an acceptance threshold is transferred between readouts.
+How much of Internal Confidence's discriminative performance comes from aggregating intermediate layers? How sensitive are its rankings and acceptance decisions to the intermediate readout? This capstone addresses the questions with a release audit, two prospective comparisons, and retrospective analysis of the frozen results.
 
 ## Method and evidence
 
@@ -17,7 +17,9 @@ The capstone checked the released score arrays and documented mismatches in suff
 
 Both intervals lie inside the prespecified ±0.01 practical margin. The Phi interval crosses zero, and the Qwen interval excludes zero. The shared final row carries about 72.1% of the layer weight. Weighted score differences are therefore about 27.9% of the intermediate-only differences. The AUROC result is empirical because weighting can still change the order of questions. [Held-out aggregates](capstone/phase4d/evidence/study_comparison.csv) · [Phi report](capstone/phase33/REPORT.md) · [Qwen report](capstone/phase4d/REPORT.md)
 
-A later **exploratory** analysis used thresholds that targeted 25% coverage on development scores. Reusing the R0 threshold with R2 changed evaluation coverage from 23.85% to 37.80% for Phi and 20.65% to 52.70% for Qwen. Model- and readout-specific thresholds brought coverage back to 24.45% and 20.55%, respectively. Similar AUROC did not preserve those numerical operating points. [Threshold data](capstone/phase5/evidence/threshold_transfer.csv) · [Policy analysis](capstone/phase5/EXPLORATORY_FINDINGS.md)
+The **retrospective Portfolio B analysis** matched the token window while isolating the incremental effect of aggregating more layers. Among eight regularly sized released configurations, the change in AUROC ranged from −0.01440 to +0.03629. Pair-credit analysis on the new Phi and Qwen cohorts found different degrees of ranking movement despite similar net AUROC changes. [Results and figures](capstone/portfolio_b/evidence/) · [Scientific scope and limits](docs/FINAL_RESEARCH_FREEZE.md)
+
+The **exploratory** policy analysis used thresholds that targeted 25% coverage on development scores. Reusing the R0 threshold with R2 changed evaluation coverage from 23.85% to 37.80% for Phi and 20.65% to 52.70% for Qwen. Model- and readout-specific thresholds brought coverage back to 24.45% and 20.55%, respectively. Similar AUROC did not preserve those numerical operating points. [Threshold data](capstone/phase5/evidence/threshold_transfer.csv) · [Policy analysis](capstone/phase5/EXPLORATORY_FINDINGS.md)
 
 ## CPU quick start
 
@@ -38,9 +40,9 @@ Expect **10 saved matrices** to pass independent aggregation and query-alignment
 |---|---|
 | [`ql_uncertainty/`](ql_uncertainty/), [`eval_ql_uncertainty/`](eval_ql_uncertainty/) | Upstream implementation, evaluation and bundled artifacts |
 | [`docs/upstream/`](docs/upstream/) | Original README and its figures |
-| [`capstone/`](capstone/) | Capstone experiments, notebooks, aggregate evidence, locks and validation receipts |
-| [`docs/`](docs/) | Scientific audit, reproducibility and attribution |
-| [`report/`](report/) | NeurIPS-style HKUST report source and build instructions |
+| [`capstone/`](capstone/README.md) | Chronological index to experiment source, protocols, aggregate evidence and validation receipts |
+| [`docs/`](docs/) | [Research freeze](docs/FINAL_RESEARCH_FREEZE.md), [claim evidence](docs/CLAIM_EVIDENCE_MATRIX.md), [reproduction guide](docs/REPRODUCIBILITY.md) and [repository audit](docs/REPOSITORY_CLEANUP.md) |
+| [`report/`](report/README.md) | Editable NeurIPS-style final report, bibliography and PDF build instructions |
 
 The held-out studies use disjoint reservations from the official TriviaQA train source and a fixed canonical-reference ROUGE-L F1 target greater than 0.3. This is one lexical evaluator and can miss valid answers. The experiments share conditions **within** each model. The Phi and Qwen cohorts, tokenization and extraction windows differ. Neither the score replay nor the new experiments recover all original paper procedures. One Kaggle T4 was used per new held-out run. Protected per-query captures and model weights are outside Git. [Provenance and permissions](docs/PROVENANCE.md)
 

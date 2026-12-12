@@ -1,6 +1,6 @@
 # Public release checklist
 
-**BLOCKED · 23 November 2026 (Hong Kong).** Keep the current GitHub repository private. A visibility change requires explicit approval after the audit, on or after 24 November 2026.
+**BLOCKED · reviewed 12 December 2026 (Hong Kong).** Keep the current GitHub repository private. A visibility change requires separate explicit approval after the listed audit gates.
 
 ## Complete or checked
 
@@ -9,6 +9,8 @@
 - [x] Provide a CPU quick start, input and environment guidance, and an aggregate-only report build. [Reproduction](docs/REPRODUCIBILITY.md) · [Report](report/README.md)
 - [x] Screen the starting checkout and all locally reachable refs with Gitleaks, then check artifact and notebook inventories. The 24 generic candidates in each scan were classified as revision/digest values or a phrase in instructions. No credentials, student ID or private key were confirmed in the screened tree/history. Notebook versions had zero saved code output. No COMP4901B material was found in those refs.
 - [x] Keep private raw outputs, model caches, presentation exports and student identification outside the release branch. Its largest starting-history blob is about 1.77 MB of upstream RAG data. No model weights or restricted archives were found in the tracked tree.
+
+The December [repository cleanup](docs/REPOSITORY_CLEANUP.md) includes the incremental scan of the Portfolio B archive and freeze documentation. The results preserve the existing release gates.
 
 ## Blocking checks
 
