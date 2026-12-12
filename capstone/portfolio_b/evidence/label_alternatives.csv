@@ -1,0 +1,13 @@
+tier,cohort,label,anomalous,model,task,comparison,evaluator,budget,n,positives,added,removed,auc_old,auc_new,delta,delta_exact
+Capstone-capture retrospective,capture_phi,Phi · TriviaQA,False,Phi,trivia_qa,I2-I0,strict_alias_em,229,2000,759,24,205,0.6428641953288977,0.6474176654255833,0.004553470096685596,4289/941919
+Capstone-capture retrospective,capture_phi,Phi · TriviaQA,False,Phi,trivia_qa,I2-I0,max_alias_rouge,89,2000,1029,89,0,0.645129553954876,0.6478338282495579,0.0027042742946818276,386/142737
+Capstone-capture retrospective,capture_phi,Phi · TriviaQA,False,Phi,trivia_qa,I0-F,strict_alias_em,229,2000,759,24,205,0.6506164542811006,0.6428641953288977,-0.007752258952202896,-2434/313973
+Capstone-capture retrospective,capture_phi,Phi · TriviaQA,False,Phi,trivia_qa,I0-F,max_alias_rouge,89,2000,1029,89,0,0.6512296841643822,0.645129553954876,-0.006100130209506195,-6095/999159
+Capstone-capture retrospective,capture_phi,Phi · TriviaQA,False,Phi,trivia_qa,I2-F,strict_alias_em,229,2000,759,24,205,0.6506164542811006,0.6474176654255833,-0.0031987888555173004,-131/40953
+Capstone-capture retrospective,capture_phi,Phi · TriviaQA,False,Phi,trivia_qa,I2-F,max_alias_rouge,89,2000,1029,89,0,0.6512296841643822,0.6478338282495579,-0.0033958559148243674,-1131/333053
+Capstone-capture retrospective,capture_qwen3,Qwen-3B · TriviaQA,False,Qwen-3B,trivia_qa,I2-I0,strict_alias_em,188,2000,610,28,160,0.6465054841372804,0.648981011911782,0.00247552777450171,2099/847900
+Capstone-capture retrospective,capture_qwen3,Qwen-3B · TriviaQA,False,Qwen-3B,trivia_qa,I2-I0,max_alias_rouge,95,2000,837,95,0,0.6633741888228338,0.6651370256340716,0.0017628368112377764,572/324477
+Capstone-capture retrospective,capture_qwen3,Qwen-3B · TriviaQA,False,Qwen-3B,trivia_qa,I0-F,strict_alias_em,188,2000,610,28,160,0.6453095883948579,0.6465054841372804,0.0011958957424224555,507/423950
+Capstone-capture retrospective,capture_qwen3,Qwen-3B · TriviaQA,False,Qwen-3B,trivia_qa,I0-F,max_alias_rouge,95,2000,837,95,0,0.6627516485503339,0.6633741888228338,0.000622540272500054,202/324477
+Capstone-capture retrospective,capture_qwen3,Qwen-3B · TriviaQA,False,Qwen-3B,trivia_qa,I2-F,strict_alias_em,188,2000,610,28,160,0.6453095883948579,0.648981011911782,0.0036714235169241654,3113/847900
+Capstone-capture retrospective,capture_qwen3,Qwen-3B · TriviaQA,False,Qwen-3B,trivia_qa,I2-F,max_alias_rouge,95,2000,837,95,0,0.6627516485503339,0.6651370256340716,0.0023853770837378306,86/36053

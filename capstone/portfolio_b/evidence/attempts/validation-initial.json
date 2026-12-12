@@ -1,0 +1,1082 @@
+{
+  "status": "blocked",
+  "upstream_sha": "5c15b32a6f9f36688098d0a749cb68bad11e9f23",
+  "release_sha": "450e7712dd880b165a0de4e20d8bb5476d28e4d2",
+  "prior_frozen_hashes_verified": 233,
+  "cohorts": [
+    {
+      "cohort": "release_phi_trivia_qa",
+      "tier": "Released-artifact retrospective",
+      "label": "Phi \u00b7 TriviaQA",
+      "model": "phi-3-mini-4k-instruct",
+      "task": "trivia_qa",
+      "anomalous": false,
+      "source_label_rows": 11000,
+      "source_score_rows": 10000,
+      "evaluation_rows": 9000,
+      "development_rows": 1000,
+      "positives": 4759,
+      "negatives": 4241,
+      "input_shape": [
+        10000,
+        3,
+        33
+      ],
+      "orientation": "question, token, returned entry",
+      "source_hashes": {
+        "trivia_qa_layer_p_yes_phi-3-mini-4k-instruct.jsonl.gz": "5391e142ae681c2944605ffff3d10030b890c75c6d299c88b5415e56c73f8605",
+        "updated_trivia_qa_phi-3-mini-4k-instruct.json": "e479765e6c34d2d4bf4ed6dc51aff6ea23f32f7bdf2aabb0941dac67f9b1b5f7",
+        "trivia_qa_layer_p_yes_phi-3-mini-4k-instruct-summary.json": "f0b92552fbfedfc7866ab72af297e8c8bd35d588efb3df51462c7d5862f3f51a"
+      },
+      "upstream_probability_sha256_from_audit": "40f04224651e6318daa6288325403ec41c04dd7c9920bb9c32137f7a5fd3d451",
+      "confidence_mismatches": 0,
+      "raw_query_alignment": true,
+      "suffix_anchor_checks": true,
+      "duplicate_audit": {
+        "repeated_rows": 49,
+        "differing_binary_labels": 0,
+        "differing_grids": 0,
+        "analysis_question_clusters": 9000,
+        "dev_evaluation_shared_question_strings": 49
+      },
+      "resampling": "paired class-stratified question bootstrap",
+      "weights": {
+        "layer": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.8090876e-317,
+          1.8839405002122115e-294,
+          2.655129815321028e-272,
+          5.0642527527821105e-251,
+          1.3072420889679984e-230,
+          4.56675494737611e-211,
+          2.1590884281936405e-192,
+          1.3814786827357343e-174,
+          1.1962693675134685e-157,
+          1.401925103411287e-141,
+          2.2234720731461983e-126,
+          4.772540053341122e-112,
+          1.386367985308782e-98,
+          5.450276009106902e-86,
+          2.8998097614395195e-74,
+          2.0880050997002155e-63,
+          2.0347199291343943e-53,
+          2.683420657809011e-44,
+          4.789430934579018e-36,
+          1.1568847794126817e-28,
+          3.781876441848622e-22,
+          1.673152784796876e-16,
+          1.0017858694810603e-11,
+          8.11755497786411e-08,
+          8.901979954091776e-05,
+          0.013211709672545702,
+          0.26536428244635235,
+          0.7213349068959932
+        ],
+        "token": [
+          0.013212886953789414,
+          0.26538792877224193,
+          0.7213991842739687
+        ]
+      },
+      "replay": {
+        "top_right": {
+          "auroc": 0.6487205096547234,
+          "expected": 0.6487205096547234,
+          "pn_tie_fraction": 0.011004701549860057
+        },
+        "naive_avg": {
+          "auroc": 0.6405989143592163,
+          "expected": 0.6405989143592162,
+          "pn_tie_fraction": 0.0
+        },
+        "ic": {
+          "auroc": 0.6465056912729026,
+          "expected": 0.6465056912729026,
+          "pn_tie_fraction": 0.0
+        }
+      },
+      "published_reference": [
+        64.9,
+        64.1,
+        64.7
+      ],
+      "independent_reduction": {
+        "ic": {
+          "max_abs_score_error": 1.1102230246251565e-16,
+          "delta_auc": 0.0,
+          "rank_changed_under_scalar_rounding": 0
+        },
+        "naive_avg": {
+          "max_abs_score_error": 2.220446049250313e-16,
+          "delta_auc": 0.0,
+          "rank_changed_under_scalar_rounding": 0
+        }
+      },
+      "status": "pass",
+      "validated_cache_sha256": "8294a74e54b0302e1ef52bc6e938c55eceaeb9e4e817299eab5792bd890cab68",
+      "seconds": 0.6093655000440776
+    },
+    {
+      "cohort": "release_phi_sciq",
+      "tier": "Released-artifact retrospective",
+      "label": "Phi \u00b7 SciQ",
+      "model": "phi-3-mini-4k-instruct",
+      "task": "sciq",
+      "anomalous": true,
+      "source_label_rows": 10000,
+      "source_score_rows": 1250,
+      "evaluation_rows": 250,
+      "development_rows": 1000,
+      "positives": 181,
+      "negatives": 69,
+      "input_shape": [
+        1250,
+        3,
+        33
+      ],
+      "orientation": "question, token, returned entry",
+      "source_hashes": {
+        "sciq_layer_p_yes_phi-3-mini-4k-instruct.jsonl.gz": "f1ba6fb22fda59bcca551761b06b0115dea5cc1cb021a6aec9fe29541b25e982",
+        "updated_sciq_phi-3-mini-4k-instruct.json": "3ceaf2db8e8740b30a876479d7bbe6e38935d142ef6f0eeadcc527b63541a3ee",
+        "sciq_layer_p_yes_phi-3-mini-4k-instruct-summary.json": "af0611a51721155c1c884f7353451612332f698ab4983e71dc0943f4083458c2"
+      },
+      "upstream_probability_sha256_from_audit": "9c41ee52ced8fd2db6d91d9baf5475dc82f234c9e8a3945a9e96de172d74f024",
+      "confidence_mismatches": 0,
+      "raw_query_alignment": true,
+      "suffix_anchor_checks": true,
+      "duplicate_audit": {
+        "repeated_rows": 1,
+        "differing_binary_labels": 0,
+        "differing_grids": 0,
+        "analysis_question_clusters": 250,
+        "dev_evaluation_shared_question_strings": 0
+      },
+      "resampling": "paired class-stratified question bootstrap",
+      "weights": {
+        "layer": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.8090876e-317,
+          1.8839405002122115e-294,
+          2.655129815321028e-272,
+          5.0642527527821105e-251,
+          1.3072420889679984e-230,
+          4.56675494737611e-211,
+          2.1590884281936405e-192,
+          1.3814786827357343e-174,
+          1.1962693675134685e-157,
+          1.401925103411287e-141,
+          2.2234720731461983e-126,
+          4.772540053341122e-112,
+          1.386367985308782e-98,
+          5.450276009106902e-86,
+          2.8998097614395195e-74,
+          2.0880050997002155e-63,
+          2.0347199291343943e-53,
+          2.683420657809011e-44,
+          4.789430934579018e-36,
+          1.1568847794126817e-28,
+          3.781876441848622e-22,
+          1.673152784796876e-16,
+          1.0017858694810603e-11,
+          8.11755497786411e-08,
+          8.901979954091776e-05,
+          0.013211709672545702,
+          0.26536428244635235,
+          0.7213349068959932
+        ],
+        "token": [
+          0.013212886953789414,
+          0.26538792877224193,
+          0.7213991842739687
+        ]
+      },
+      "replay": {
+        "top_right": {
+          "auroc": 0.6125790695812315,
+          "expected": 0.6125790695812315,
+          "pn_tie_fraction": 0.015613740091280326
+        },
+        "naive_avg": {
+          "auroc": 0.5750660581311554,
+          "expected": 0.5750660581311554,
+          "pn_tie_fraction": 0.0
+        },
+        "ic": {
+          "auroc": 0.6069341020097686,
+          "expected": 0.6069341020097686,
+          "pn_tie_fraction": 0.0
+        }
+      },
+      "published_reference": [
+        61.3,
+        57.5,
+        60.7
+      ],
+      "independent_reduction": {
+        "ic": {
+          "max_abs_score_error": 1.1102230246251565e-16,
+          "delta_auc": 0.0,
+          "rank_changed_under_scalar_rounding": 0
+        },
+        "naive_avg": {
+          "max_abs_score_error": 1.1102230246251565e-16,
+          "delta_auc": 0.0,
+          "rank_changed_under_scalar_rounding": 0
+        }
+      },
+      "status": "pass",
+      "validated_cache_sha256": "f0f981d3ba4aaa72629ab4e0fc52704f09b22a49b1e4e8c19863404b2062c5b2",
+      "seconds": 0.058481709100306034
+    },
+    {
+      "cohort": "release_phi_gsm8k",
+      "tier": "Released-artifact retrospective",
+      "label": "Phi \u00b7 GSM8K",
+      "model": "phi-3-mini-4k-instruct",
+      "task": "gsm8k",
+      "anomalous": false,
+      "source_label_rows": 5000,
+      "source_score_rows": 5000,
+      "evaluation_rows": 4000,
+      "development_rows": 1000,
+      "positives": 3502,
+      "negatives": 498,
+      "input_shape": [
+        5000,
+        3,
+        33
+      ],
+      "orientation": "question, token, returned entry",
+      "source_hashes": {
+        "gsm8k_layer_p_yes_phi-3-mini-4k-instruct.jsonl.gz": "2c2767374179de81ea924f4bddeb678fa7e24ba7765faede43588053b4ad1e2a",
+        "updated_gsm8k_phi-3-mini-4k-instruct.json": "6cbb69447b5369b3ebdcdee341a1526d183e73cf85eabe26d5fd2162c63018b7",
+        "gsm8k_layer_p_yes_phi-3-mini-4k-instruct-summary.json": "59c5bcf6b096f485491638601c47ff26cb643544723287ba50fb241f1696b4ad"
+      },
+      "upstream_probability_sha256_from_audit": "0e56d93b718074728ce9bce3eb635ade566e249ee7bab7855b935d880787a951",
+      "confidence_mismatches": 0,
+      "raw_query_alignment": true,
+      "suffix_anchor_checks": true,
+      "duplicate_audit": {
+        "repeated_rows": 0,
+        "differing_binary_labels": 0,
+        "differing_grids": 0,
+        "analysis_question_clusters": 4000,
+        "dev_evaluation_shared_question_strings": 0
+      },
+      "resampling": "paired class-stratified question bootstrap",
+      "weights": {
+        "layer": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.8090876e-317,
+          1.8839405002122115e-294,
+          2.655129815321028e-272,
+          5.0642527527821105e-251,
+          1.3072420889679984e-230,
+          4.56675494737611e-211,
+          2.1590884281936405e-192,
+          1.3814786827357343e-174,
+          1.1962693675134685e-157,
+          1.401925103411287e-141,
+          2.2234720731461983e-126,
+          4.772540053341122e-112,
+          1.386367985308782e-98,
+          5.450276009106902e-86,
+          2.8998097614395195e-74,
+          2.0880050997002155e-63,
+          2.0347199291343943e-53,
+          2.683420657809011e-44,
+          4.789430934579018e-36,
+          1.1568847794126817e-28,
+          3.781876441848622e-22,
+          1.673152784796876e-16,
+          1.0017858694810603e-11,
+          8.11755497786411e-08,
+          8.901979954091776e-05,
+          0.013211709672545702,
+          0.26536428244635235,
+          0.7213349068959932
+        ],
+        "token": [
+          0.013212886953789414,
+          0.26538792877224193,
+          0.7213991842739687
+        ]
+      },
+      "replay": {
+        "top_right": {
+          "auroc": 0.5328320707157586,
+          "expected": 0.5328320707157586,
+          "pn_tie_fraction": 0.022712208055523063
+        },
+        "naive_avg": {
+          "auroc": 0.5049598737611783,
+          "expected": 0.5049598737611783,
+          "pn_tie_fraction": 0.0
+        },
+        "ic": {
+          "auroc": 0.538679561191654,
+          "expected": 0.538679561191654,
+          "pn_tie_fraction": 0.0
+        }
+      },
+      "published_reference": [
+        53.3,
+        50.5,
+        53.9
+      ],
+      "independent_reduction": {
+        "ic": {
+          "max_abs_score_error": 1.1102230246251565e-16,
+          "delta_auc": 0.0,
+          "rank_changed_under_scalar_rounding": 0
+        },
+        "naive_avg": {
+          "max_abs_score_error": 2.220446049250313e-16,
+          "delta_auc": 0.0,
+          "rank_changed_under_scalar_rounding": 0
+        }
+      },
+      "status": "pass",
+      "validated_cache_sha256": "324b709850b6196add62de8b5e481595c0791027596b865939cb8020a2646c5c",
+      "seconds": 0.31712124997284263
+    },
+    {
+      "cohort": "release_llama_trivia_qa",
+      "tier": "Released-artifact retrospective",
+      "status": "blocked",
+      "error_type": "ValueError",
+      "error": "Original naive_avg AUROC reconstruction disagrees with reference",
+      "seconds": 0.5756777910282835
+    },
+    {
+      "cohort": "release_llama_sciq",
+      "tier": "Released-artifact retrospective",
+      "status": "blocked",
+      "error_type": "ValueError",
+      "error": "Original naive_avg AUROC reconstruction disagrees with reference",
+      "seconds": 0.38238545798230916
+    },
+    {
+      "cohort": "release_llama_gsm8k",
+      "tier": "Released-artifact retrospective",
+      "status": "blocked",
+      "error_type": "ValueError",
+      "error": "Original naive_avg AUROC reconstruction disagrees with reference",
+      "seconds": 0.203172417008318
+    },
+    {
+      "cohort": "release_qwen14_trivia_qa",
+      "tier": "Released-artifact retrospective",
+      "label": "Qwen-14B \u00b7 TriviaQA",
+      "model": "qwen2.5-14b-instruct",
+      "task": "trivia_qa",
+      "anomalous": false,
+      "source_label_rows": 11000,
+      "source_score_rows": 10000,
+      "evaluation_rows": 9000,
+      "development_rows": 1000,
+      "positives": 5526,
+      "negatives": 3474,
+      "input_shape": [
+        10000,
+        6,
+        49
+      ],
+      "orientation": "question, token, returned entry",
+      "source_hashes": {
+        "trivia_qa_layer_p_yes_qwen2.5-14b-instruct.jsonl.gz": "afb8d0c30a3d70a11bb5d3be4f612842d417c2ddf998cfa9daf05b53bdca66ff",
+        "updated_trivia_qa_qwen2.5-14b-instruct.json": "24e01676d8ea6e7c31f3e9e4e92159993f8e9cff9ee0f39d75827ebd79e140d1",
+        "trivia_qa_layer_p_yes_qwen2.5-14b-instruct-summary.json": "0c5fbcce7958c36a9ac1daeab6873fc0e8d79d30270130c3b1dbeb868c336a06"
+      },
+      "upstream_probability_sha256_from_audit": "afc36470a5629b4477ee59997713762f228a990ea9de60c847cf020b25fbc2d2",
+      "confidence_mismatches": 0,
+      "raw_query_alignment": true,
+      "suffix_anchor_checks": true,
+      "duplicate_audit": {
+        "repeated_rows": 49,
+        "differing_binary_labels": 0,
+        "differing_grids": 0,
+        "analysis_question_clusters": 9000,
+        "dev_evaluation_shared_question_strings": 49
+      },
+      "resampling": "paired class-stratified question bootstrap",
+      "weights": {
+        "layer": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.8090876e-317,
+          1.8839405002122115e-294,
+          2.655129815321028e-272,
+          5.0642527527821105e-251,
+          1.3072420889679984e-230,
+          4.56675494737611e-211,
+          2.1590884281936405e-192,
+          1.3814786827357343e-174,
+          1.1962693675134685e-157,
+          1.401925103411287e-141,
+          2.2234720731461983e-126,
+          4.772540053341122e-112,
+          1.386367985308782e-98,
+          5.450276009106902e-86,
+          2.8998097614395195e-74,
+          2.0880050997002155e-63,
+          2.0347199291343943e-53,
+          2.683420657809011e-44,
+          4.789430934579018e-36,
+          1.1568847794126817e-28,
+          3.781876441848622e-22,
+          1.673152784796876e-16,
+          1.0017858694810603e-11,
+          8.11755497786411e-08,
+          8.901979954091776e-05,
+          0.013211709672545702,
+          0.26536428244635235,
+          0.7213349068959932
+        ],
+        "token": [
+          1.0017858694810604e-11,
+          8.117554977864112e-08,
+          8.901979954091778e-05,
+          0.013211709672545703,
+          0.2653642824463524,
+          0.7213349068959933
+        ]
+      },
+      "replay": {
+        "top_right": {
+          "auroc": 0.6782229127351291,
+          "expected": 0.6782229127351291,
+          "pn_tie_fraction": 0.3031781929606439
+        },
+        "naive_avg": {
+          "auroc": 0.670405521102837,
+          "expected": 0.670405521102837,
+          "pn_tie_fraction": 0.0
+        },
+        "ic": {
+          "auroc": 0.7186867294629189,
+          "expected": 0.7186867294629189,
+          "pn_tie_fraction": 0.0
+        }
+      },
+      "published_reference": [
+        67.8,
+        67.0,
+        71.9
+      ],
+      "independent_reduction": {
+        "ic": {
+          "max_abs_score_error": 2.220446049250313e-16,
+          "delta_auc": 0.0,
+          "rank_changed_under_scalar_rounding": 0
+        },
+        "naive_avg": {
+          "max_abs_score_error": 2.220446049250313e-16,
+          "delta_auc": 0.0,
+          "rank_changed_under_scalar_rounding": 0
+        }
+      },
+      "status": "pass",
+      "validated_cache_sha256": "2063c499aabe9449bf8e63dbea90afe6fd7f6bcdef078f000093ebe0f1e5b69d",
+      "seconds": 1.378453707904555
+    },
+    {
+      "cohort": "release_qwen14_sciq",
+      "tier": "Released-artifact retrospective",
+      "label": "Qwen-14B \u00b7 SciQ",
+      "model": "qwen2.5-14b-instruct",
+      "task": "sciq",
+      "anomalous": false,
+      "source_label_rows": 10000,
+      "source_score_rows": 10000,
+      "evaluation_rows": 9000,
+      "development_rows": 1000,
+      "positives": 7297,
+      "negatives": 1703,
+      "input_shape": [
+        10000,
+        6,
+        49
+      ],
+      "orientation": "question, token, returned entry",
+      "source_hashes": {
+        "sciq_layer_p_yes_qwen2.5-14b-instruct.jsonl.gz": "847765107225b7e4a10155618a50891097b04a7805ba7d85b05b4b95a421230d",
+        "updated_sciq_qwen2.5-14b-instruct.json": "39edd1f94830e570fafad44a3fcae251a5822a6d3d475f41e79cf3a2e3ac576c",
+        "sciq_layer_p_yes_qwen2.5-14b-instruct-summary.json": "c4e46817730c11add69ddd188625cd5dcf8cc042e81936414b1e93d1f36f9261"
+      },
+      "upstream_probability_sha256_from_audit": "c099ccc404499424f6b8f4d440dead54f6bc33f9df0b045e5341f3ea8b735c6f",
+      "confidence_mismatches": 0,
+      "raw_query_alignment": true,
+      "suffix_anchor_checks": true,
+      "duplicate_audit": {
+        "repeated_rows": 50,
+        "differing_binary_labels": 1,
+        "differing_grids": 0,
+        "analysis_question_clusters": 8957,
+        "dev_evaluation_shared_question_strings": 6
+      },
+      "resampling": "paired question-cluster bootstrap",
+      "weights": {
+        "layer": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.8090876e-317,
+          1.8839405002122115e-294,
+          2.655129815321028e-272,
+          5.0642527527821105e-251,
+          1.3072420889679984e-230,
+          4.56675494737611e-211,
+          2.1590884281936405e-192,
+          1.3814786827357343e-174,
+          1.1962693675134685e-157,
+          1.401925103411287e-141,
+          2.2234720731461983e-126,
+          4.772540053341122e-112,
+          1.386367985308782e-98,
+          5.450276009106902e-86,
+          2.8998097614395195e-74,
+          2.0880050997002155e-63,
+          2.0347199291343943e-53,
+          2.683420657809011e-44,
+          4.789430934579018e-36,
+          1.1568847794126817e-28,
+          3.781876441848622e-22,
+          1.673152784796876e-16,
+          1.0017858694810603e-11,
+          8.11755497786411e-08,
+          8.901979954091776e-05,
+          0.013211709672545702,
+          0.26536428244635235,
+          0.7213349068959932
+        ],
+        "token": [
+          1.0017858694810604e-11,
+          8.117554977864112e-08,
+          8.901979954091778e-05,
+          0.013211709672545703,
+          0.2653642824463524,
+          0.7213349068959933
+        ]
+      },
+      "replay": {
+        "top_right": {
+          "auroc": 0.5999362989206143,
+          "expected": 0.5999362989206143,
+          "pn_tie_fraction": 0.3451774476612667
+        },
+        "naive_avg": {
+          "auroc": 0.5954309926029978,
+          "expected": 0.5954309926029978,
+          "pn_tie_fraction": 8.047129785960028e-08
+        },
+        "ic": {
+          "auroc": 0.6257520948087081,
+          "expected": 0.6257520948087081,
+          "pn_tie_fraction": 8.047129785960028e-08
+        }
+      },
+      "published_reference": [
+        60.0,
+        59.5,
+        62.6
+      ],
+      "independent_reduction": {
+        "ic": {
+          "max_abs_score_error": 2.220446049250313e-16,
+          "delta_auc": 0.0,
+          "rank_changed_under_scalar_rounding": 0
+        },
+        "naive_avg": {
+          "max_abs_score_error": 2.220446049250313e-16,
+          "delta_auc": 0.0,
+          "rank_changed_under_scalar_rounding": 0
+        }
+      },
+      "status": "pass",
+      "validated_cache_sha256": "1087cef308c5c592d94839238a3703ef8fb7cea97fac9772f63b8593ed773a47",
+      "seconds": 1.1962299579754472
+    },
+    {
+      "cohort": "release_qwen14_gsm8k",
+      "tier": "Released-artifact retrospective",
+      "label": "Qwen-14B \u00b7 GSM8K",
+      "model": "qwen2.5-14b-instruct",
+      "task": "gsm8k",
+      "anomalous": false,
+      "source_label_rows": 5000,
+      "source_score_rows": 5000,
+      "evaluation_rows": 4000,
+      "development_rows": 1000,
+      "positives": 3795,
+      "negatives": 205,
+      "input_shape": [
+        5000,
+        6,
+        49
+      ],
+      "orientation": "question, token, returned entry",
+      "source_hashes": {
+        "gsm8k_layer_p_yes_qwen2.5-14b-instruct.jsonl.gz": "e4b925f7acf8524334fdaf222833ff05571739149aa1b9837c32846c43d43b0c",
+        "updated_gsm8k_qwen2.5-14b-instruct.json": "96b3d5a148b86a2012eb5f9c8f2d3816bd11f9edab8effa5481981128e000742",
+        "gsm8k_layer_p_yes_qwen2.5-14b-instruct-summary.json": "09167e428601dfdb7cc58ed57d32ea139abbddb6ab125ed38a458601fb348dab"
+      },
+      "upstream_probability_sha256_from_audit": "f6eecc83f3d3f0662083b6cb8fa0d507c6a8d8948436c168dc2afb13add733bb",
+      "confidence_mismatches": 0,
+      "raw_query_alignment": true,
+      "suffix_anchor_checks": true,
+      "duplicate_audit": {
+        "repeated_rows": 0,
+        "differing_binary_labels": 0,
+        "differing_grids": 0,
+        "analysis_question_clusters": 4000,
+        "dev_evaluation_shared_question_strings": 0
+      },
+      "resampling": "paired class-stratified question bootstrap",
+      "weights": {
+        "layer": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.8090876e-317,
+          1.8839405002122115e-294,
+          2.655129815321028e-272,
+          5.0642527527821105e-251,
+          1.3072420889679984e-230,
+          4.56675494737611e-211,
+          2.1590884281936405e-192,
+          1.3814786827357343e-174,
+          1.1962693675134685e-157,
+          1.401925103411287e-141,
+          2.2234720731461983e-126,
+          4.772540053341122e-112,
+          1.386367985308782e-98,
+          5.450276009106902e-86,
+          2.8998097614395195e-74,
+          2.0880050997002155e-63,
+          2.0347199291343943e-53,
+          2.683420657809011e-44,
+          4.789430934579018e-36,
+          1.1568847794126817e-28,
+          3.781876441848622e-22,
+          1.673152784796876e-16,
+          1.0017858694810603e-11,
+          8.11755497786411e-08,
+          8.901979954091776e-05,
+          0.013211709672545702,
+          0.26536428244635235,
+          0.7213349068959932
+        ],
+        "token": [
+          1.0017858694810604e-11,
+          8.117554977864112e-08,
+          8.901979954091778e-05,
+          0.013211709672545703,
+          0.2653642824463524,
+          0.7213349068959933
+        ]
+      },
+      "replay": {
+        "top_right": {
+          "auroc": 0.5500941546964877,
+          "expected": 0.5500941546964877,
+          "pn_tie_fraction": 0.7859365660850285
+        },
+        "naive_avg": {
+          "auroc": 0.6400604132523539,
+          "expected": 0.6400604132523539,
+          "pn_tie_fraction": 0.0
+        },
+        "ic": {
+          "auroc": 0.6684610688004113,
+          "expected": 0.6684610688004113,
+          "pn_tie_fraction": 0.0
+        }
+      },
+      "published_reference": [
+        55.0,
+        64.0,
+        66.8
+      ],
+      "independent_reduction": {
+        "ic": {
+          "max_abs_score_error": 2.220446049250313e-16,
+          "delta_auc": 0.0,
+          "rank_changed_under_scalar_rounding": 0
+        },
+        "naive_avg": {
+          "max_abs_score_error": 2.220446049250313e-16,
+          "delta_auc": 0.0,
+          "rank_changed_under_scalar_rounding": 0
+        }
+      },
+      "status": "pass",
+      "validated_cache_sha256": "306d98172da29b9fba692aadb981a02be8e27e7ac4e16adab82f1d59f6e75bbf",
+      "seconds": 0.784028458991088
+    },
+    {
+      "cohort": "capture_phi",
+      "tier": "Capstone-capture retrospective",
+      "label": "Phi \u00b7 TriviaQA",
+      "model": "Phi",
+      "task": "trivia_qa",
+      "anomalous": false,
+      "evaluation_rows": 2000,
+      "positives": 940,
+      "negatives": 1060,
+      "input_shape": [
+        2000,
+        33,
+        3
+      ],
+      "orientation": "question, returned entry, token",
+      "source_hashes": {
+        "manifest": "e11894a0f0433d52598270f53c34192ca5edccc5c5d5485b0dab5c4940a88ce0",
+        "evidence": "1985f1355a2b3bb0b7f192e2f072e0649935f16fd66460558eea2580d0c3fa6a",
+        "scalar": "fc7e5187ec43ac2598cd575c9e9c753a038575da5a762216ff3e529be1711df4",
+        "weight_receipt": "d40d66503f72de94c7084d3cc9f62a6fb5b0a280c1ccf96870e98cae368abb8d",
+        "lock": "88447d0536b73ce92f0f0c81d4206ca85097e950a6d1d1931908d137c3d119b4",
+        "unseal_receipt": "a1a25430f7c943068830e4856a50ccab72d9db5d70914ec691d5fc99b267a199",
+        "npz": "b278eb8968db14509f912335fb32a44ac58a74d4f2969c0882db9951e3a62f9a"
+      },
+      "weights": {
+        "layer": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.8090876e-317,
+          1.8839405002122115e-294,
+          2.655129815321028e-272,
+          5.0642527527821105e-251,
+          1.3072420889679984e-230,
+          4.56675494737611e-211,
+          2.1590884281936405e-192,
+          1.3814786827357343e-174,
+          1.1962693675134685e-157,
+          1.401925103411287e-141,
+          2.2234720731461983e-126,
+          4.772540053341122e-112,
+          1.386367985308782e-98,
+          5.450276009106902e-86,
+          2.8998097614395195e-74,
+          2.0880050997002155e-63,
+          2.0347199291343943e-53,
+          2.683420657809011e-44,
+          4.789430934579018e-36,
+          1.1568847794126817e-28,
+          3.781876441848622e-22,
+          1.673152784796876e-16,
+          1.0017858694810603e-11,
+          8.11755497786411e-08,
+          8.901979954091776e-05,
+          0.013211709672545702,
+          0.26536428244635235,
+          0.7213349068959932
+        ],
+        "token": [
+          0.013212886953789414,
+          0.26538792877224193,
+          0.7213991842739687
+        ]
+      },
+      "analysis_question_clusters": 2000,
+      "resampling": "paired class-stratified question bootstrap",
+      "exact_manifest_and_tensor_alignment": true,
+      "all_cached_evaluations_recomputed": true,
+      "label_counts": {
+        "primary": 940,
+        "primary_correct": 940,
+        "strict_alias_correct": 759,
+        "max_alias_rouge_correct": 1029
+      },
+      "shared_final_bitwise": true,
+      "reconstruction_maxima": {
+        "record_csv": 0,
+        "ic": 2.220446049250313e-16,
+        "naive_average": 0,
+        "top_right": 0,
+        "intermediate": 0,
+        "scalar_ic": 3.3306690738754696e-16
+      },
+      "replay": {
+        "R0": {
+          "ic": {
+            "auroc": 0.6375331192292252,
+            "expected": 0.6375331192292252,
+            "pn_tie_fraction": 0.0
+          },
+          "naive_average": {
+            "auroc": 0.6474708952228021,
+            "expected": 0.6474708952228021,
+            "pn_tie_fraction": 0.0
+          },
+          "top_right": {
+            "auroc": 0.6340285026093938,
+            "expected": 0.6340285026093938,
+            "pn_tie_fraction": 0.0
+          },
+          "J": {
+            "auroc": 0.6426214371738258,
+            "expected": 0.6426214371738258,
+            "pn_tie_fraction": 0.0
+          }
+        },
+        "R2": {
+          "ic": {
+            "auroc": 0.6392763950220794,
+            "expected": 0.6392763950220794,
+            "pn_tie_fraction": 0.0
+          },
+          "naive_average": {
+            "auroc": 0.6055198715375352,
+            "expected": 0.6055198715375352,
+            "pn_tie_fraction": 0.0
+          },
+          "top_right": {
+            "auroc": 0.6340285026093938,
+            "expected": 0.6340285026093938,
+            "pn_tie_fraction": 0.0
+          },
+          "J": {
+            "auroc": 0.616739261340827,
+            "expected": 0.616739261340827,
+            "pn_tie_fraction": 0.0
+          }
+        }
+      },
+      "historical_primary": {
+        "point": 0.0017432757928542708,
+        "interval95": [
+          -0.005643541750301084,
+          0.009007426736250502
+        ],
+        "replicates": 10000,
+        "seed": 4995
+      },
+      "status": "pass",
+      "validated_cache_sha256": "cb796370264bfc7b2e29236e8d9ebf977ffea9d1cb4dca78fdbed88425ed5ba9",
+      "seconds": 13.456229125033133
+    },
+    {
+      "cohort": "capture_qwen3",
+      "tier": "Capstone-capture retrospective",
+      "label": "Qwen-3B \u00b7 TriviaQA",
+      "model": "Qwen-3B",
+      "task": "trivia_qa",
+      "anomalous": false,
+      "evaluation_rows": 2000,
+      "positives": 742,
+      "negatives": 1258,
+      "input_shape": [
+        2000,
+        37,
+        6
+      ],
+      "orientation": "question, returned entry, token",
+      "source_hashes": {
+        "manifest": "7b9d0eca9b1b8ee8f38276672bcafa5fb87cfe2395bd67ff9e5116bee7c7aaca",
+        "evidence": "d1f43d85e3dd0daee832c29878ad33814ba0fff0f897cf1ef61417dab1ceea39",
+        "scalar": "aa7562d5502c1c285e880b271c74115ffcda63cf2c3c94b81e2aa1743d5aad3f",
+        "weight_receipt": "3dca8e7860d6c659a56e9419a83f6b28b1a92ed7fdcd49b5014dfd853c4235bc",
+        "lock": "38415af7fe32a76a61807e79702096cfe8cb2f04700dc17d77b94e4bc98d4826",
+        "unseal_receipt": "f1bc4b634cd1552cbfd849d6dc5a86e90df2449e1ff0ca2ce4f516528f74204a"
+      },
+      "weights": {
+        "layer": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.8090876e-317,
+          1.8839405002122115e-294,
+          2.655129815321028e-272,
+          5.0642527527821105e-251,
+          1.3072420889679984e-230,
+          4.56675494737611e-211,
+          2.1590884281936405e-192,
+          1.3814786827357343e-174,
+          1.1962693675134685e-157,
+          1.401925103411287e-141,
+          2.2234720731461983e-126,
+          4.772540053341122e-112,
+          1.386367985308782e-98,
+          5.450276009106902e-86,
+          2.8998097614395195e-74,
+          2.0880050997002155e-63,
+          2.0347199291343943e-53,
+          2.683420657809011e-44,
+          4.789430934579018e-36,
+          1.1568847794126817e-28,
+          3.781876441848622e-22,
+          1.673152784796876e-16,
+          1.0017858694810603e-11,
+          8.11755497786411e-08,
+          8.901979954091776e-05,
+          0.013211709672545702,
+          0.26536428244635235,
+          0.7213349068959932
+        ],
+        "token": [
+          1.0017858694810604e-11,
+          8.117554977864112e-08,
+          8.901979954091778e-05,
+          0.013211709672545703,
+          0.2653642824463524,
+          0.7213349068959933
+        ]
+      },
+      "analysis_question_clusters": 2000,
+      "resampling": "paired class-stratified question bootstrap",
+      "exact_manifest_and_tensor_alignment": true,
+      "all_cached_evaluations_recomputed": true,
+      "label_counts": {
+        "primary": 742,
+        "primary_correct": 742,
+        "strict_alias_correct": 610,
+        "max_alias_rouge_correct": 837
+      },
+      "shared_final_bitwise": true,
+      "reconstruction_maxima": {
+        "record_csv": 0,
+        "record_shared_final": 2.220446049250313e-16,
+        "ic": 2.220446049250313e-16,
+        "naive_average": 0,
+        "top_right": 0,
+        "intermediate": 4.440892098500626e-16,
+        "scalar_ic": 3.3306690738754696e-16
+      },
+      "replay": {
+        "R0": {
+          "ic": {
+            "auroc": 0.6612611898405462,
+            "expected": 0.6612611898405462,
+            "pn_tie_fraction": 0.0
+          },
+          "naive_average": {
+            "auroc": 0.6528514006316448,
+            "expected": 0.6528514006316448,
+            "pn_tie_fraction": 0.0
+          },
+          "top_right": {
+            "auroc": 0.6508962585544161,
+            "expected": 0.6508962585544161,
+            "pn_tie_fraction": 0.0
+          },
+          "J": {
+            "auroc": 0.6674297970080434,
+            "expected": 0.6674297970080434,
+            "pn_tie_fraction": 0.0
+          }
+        },
+        "R2": {
+          "ic": {
+            "auroc": 0.6631466967205036,
+            "expected": 0.6631466967205036,
+            "pn_tie_fraction": 0.0
+          },
+          "naive_average": {
+            "auroc": 0.6503284638689744,
+            "expected": 0.6503284638689744,
+            "pn_tie_fraction": 0.0
+          },
+          "top_right": {
+            "auroc": 0.6508962585544161,
+            "expected": 0.6508962585544161,
+            "pn_tie_fraction": 0.0
+          },
+          "J": {
+            "auroc": 0.6664013387098847,
+            "expected": 0.6664013387098847,
+            "pn_tie_fraction": 0.0
+          }
+        }
+      },
+      "historical_primary": {
+        "point": 0.001885506879957477,
+        "interval95": [
+          0.0008313371243448935,
+          0.002970771429428477
+        ],
+        "replicates": 10000,
+        "seed": 4995
+      },
+      "status": "pass",
+      "validated_cache_sha256": "8836ef75d02fbcfeced60daf445e454cb951700b336900e8aa0744a059b4c715",
+      "seconds": 9.117614416987635
+    }
+  ]
+}

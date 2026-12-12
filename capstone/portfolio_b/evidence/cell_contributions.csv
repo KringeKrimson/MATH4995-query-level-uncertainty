@@ -1,0 +1,15 @@
+tier,cohort,label,anomalous,model,task,cell,entry,token,entry_offset,token_offset,mean_signed,mean_absolute
+Capstone-capture retrospective,capture_phi,Phi · TriviaQA,False,Phi,trivia_qa,Entry 30 · token 0,30,0,-2,-2,5.0089518445436336e-05,5.011762918032761e-05
+Capstone-capture retrospective,capture_phi,Phi · TriviaQA,False,Phi,trivia_qa,Entry 30 · token 1,30,1,-2,-1,0.0018254107389583088,0.001835777718481809
+Capstone-capture retrospective,capture_phi,Phi · TriviaQA,False,Phi,trivia_qa,Entry 30 · token 2,30,2,-2,0,0.002964178080437117,0.002980937180177747
+Capstone-capture retrospective,capture_phi,Phi · TriviaQA,False,Phi,trivia_qa,Entry 31 · token 0,31,0,-1,-2,0.001015320304087106,0.0010161335385709014
+Capstone-capture retrospective,capture_phi,Phi · TriviaQA,False,Phi,trivia_qa,Entry 31 · token 1,31,1,-1,-1,0.04205596494956261,0.042058790640239145
+Capstone-capture retrospective,capture_phi,Phi · TriviaQA,False,Phi,trivia_qa,Entry 31 · token 2,31,2,-1,0,0.07415263351118596,0.0744871126374436
+Capstone-capture retrospective,capture_phi,Phi · TriviaQA,False,Phi,trivia_qa,Omitted remainder,,,,,2.2987772052491645e-05,2.3031439811123305e-05
+Capstone-capture retrospective,capture_qwen3,Qwen-3B · TriviaQA,False,Qwen-3B,trivia_qa,Entry 34 · token 3,34,3,-2,-2,3.641394055912449e-05,3.641394055912449e-05
+Capstone-capture retrospective,capture_qwen3,Qwen-3B · TriviaQA,False,Qwen-3B,trivia_qa,Entry 34 · token 4,34,4,-2,-1,0.0017056210038045498,0.0017056210038045498
+Capstone-capture retrospective,capture_qwen3,Qwen-3B · TriviaQA,False,Qwen-3B,trivia_qa,Entry 34 · token 5,34,5,-2,0,0.0011915133421284822,0.0011915133421284822
+Capstone-capture retrospective,capture_qwen3,Qwen-3B · TriviaQA,False,Qwen-3B,trivia_qa,Entry 35 · token 3,35,3,-1,-2,0.00035326489074470434,0.00035326489074470434
+Capstone-capture retrospective,capture_qwen3,Qwen-3B · TriviaQA,False,Qwen-3B,trivia_qa,Entry 35 · token 4,35,4,-1,-1,0.03523789672970627,0.03523789672970627
+Capstone-capture retrospective,capture_qwen3,Qwen-3B · TriviaQA,False,Qwen-3B,trivia_qa,Entry 35 · token 5,35,5,-1,0,0.015180537177186612,0.015180537177186612
+Capstone-capture retrospective,capture_qwen3,Qwen-3B · TriviaQA,False,Qwen-3B,trivia_qa,Omitted remainder,,,,,1.6845299547317867e-05,1.6845299547317867e-05

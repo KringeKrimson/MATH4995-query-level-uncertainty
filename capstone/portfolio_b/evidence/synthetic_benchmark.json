@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "synthetic": {
+    "factorial": true,
+    "constant_grid": true,
+    "all_nine_transitions": true,
+    "tie_fixture": true,
+    "materialized_draws_each_stratum_and_cluster": 25
+  },
+  "benchmark": {
+    "synthetic_draws": 384,
+    "grouped_n": 9000,
+    "grouped_scores": 4,
+    "grouped_seconds": 0.3769448749953881,
+    "grouped_seconds_per_10k_extrapolated": 9.816272786338232,
+    "pair_n": 2000,
+    "pair_masks": 3,
+    "pair_seconds": 0.037964583025313914,
+    "pair_seconds_per_10k_extrapolated": 0.9886610162842165,
+    "batch": 128
+  }
+}

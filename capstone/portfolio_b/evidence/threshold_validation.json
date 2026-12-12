@@ -1,0 +1,40 @@
+{
+  "status": "pass",
+  "synthetic": {
+    "whole_tie": true,
+    "empty_acceptance": true,
+    "membership_decomposition": true
+  },
+  "cohorts": [
+    {
+      "tier": "Capstone-capture retrospective",
+      "cohort": "capture_phi",
+      "label": "Phi \u00b7 TriviaQA",
+      "anomalous": false,
+      "model": "Phi",
+      "task": "trivia_qa",
+      "archived_policy_cells": 12,
+      "all_three_targets": true,
+      "unique_and_disjoint_dev_eval": true,
+      "same_evaluation_draws_for_both_modes": true,
+      "membership_identity_every_draw": true
+    },
+    {
+      "tier": "Capstone-capture retrospective",
+      "cohort": "capture_qwen3",
+      "label": "Qwen-3B \u00b7 TriviaQA",
+      "anomalous": false,
+      "model": "Qwen-3B",
+      "task": "trivia_qa",
+      "archived_policy_cells": 12,
+      "all_three_targets": true,
+      "unique_and_disjoint_dev_eval": true,
+      "same_evaluation_draws_for_both_modes": true,
+      "membership_identity_every_draw": true
+    }
+  ],
+  "development_seed": 4996,
+  "evaluation_seed": 4997,
+  "draws": 10000,
+  "seconds": 4.939797000028193
+}

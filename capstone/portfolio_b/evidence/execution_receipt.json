@@ -1,0 +1,138 @@
+{
+  "status": "pass",
+  "finalized_hong_kong": "2026-12-12T19:15:23+08:00",
+  "execution_scope": "CPU-only analysis of frozen released and capstone captures",
+  "exploratory": true,
+  "gpu_inference": false,
+  "fresh_common_cohort": false,
+  "stage_status": {
+    "validate": "pass",
+    "factorial": "pass",
+    "pairs": "pass",
+    "localize": "pass",
+    "labels": "pass",
+    "thresholds": "pass"
+  },
+  "expected_output_rows_verified": {
+    "factorial_scores.csv": 52,
+    "factorial_contrasts.csv": 84,
+    "pair_transitions.csv": 54,
+    "pair_movement.csv": 6,
+    "localization.csv": 2,
+    "cell_contributions.csv": 14
+  },
+  "figures": {
+    "figures/cell_contributions.pdf": "single-page PDF",
+    "figures/cell_contributions.png": [
+      2244,
+      1496
+    ],
+    "figures/factorial_additional.pdf": "single-page PDF",
+    "figures/factorial_additional.png": [
+      3036,
+      1826
+    ],
+    "figures/factorial_primary.pdf": "single-page PDF",
+    "figures/factorial_primary.png": [
+      2596,
+      1826
+    ],
+    "figures/label_sensitivity.pdf": "single-page PDF",
+    "figures/label_sensitivity.png": [
+      2266,
+      1011
+    ],
+    "figures/pair_movement.pdf": "single-page PDF",
+    "figures/pair_movement.png": [
+      2376,
+      1056
+    ],
+    "figures/threshold_uncertainty.pdf": "single-page PDF",
+    "figures/threshold_uncertainty.png": [
+      1936,
+      803
+    ]
+  },
+  "workspace_git_revision": "4e3a2e56661f3515b964b1d43c846b63c968313f",
+  "code_sha256": {
+    "core.py": "b242d2d77125ce72f8ca2cb5a1efad3b695502e172e10744041ddb7ccd2aca07",
+    "figures.py": "c04c7c304dbc1615e82d3fb5170942ef8e00e5e5e3502b08147e2973fc3f3782",
+    "inputs.py": "ab7ccd07c49a4ab0406acc3b8322b36526f50dbf94c0f9f49aaa83ed046758a7",
+    "label_sensitivity.py": "6fe1508cbdc3b4312b9e11b0d28becee5dfeda72b87e39ed26b7f55bf2ce9d66",
+    "run.py": "57f8c5cc969f00502f9f746369994954a6f4a76232e3a3f5fe06313b5ec683f9",
+    "statistics.py": "711179a6a8f2440a16ce399d49372667a7fdaf3eded62ba49178f2ec7bb10c60",
+    "thresholds.py": "a047aa4056c29a812facd70d6e672822f620cd051d6c27afbb76b118f15dc837"
+  },
+  "specification_sha256": "323b6da7bfa7bd9bfdb7092fa358c10ae842facc5cf75026fbc33fc209147257",
+  "immutable_files_verified": 8470,
+  "changed_immutable_files": 0,
+  "source_ledger_sha256": "c40136440d5159320581bcf54856f22fe203c7f6e1907da43f7b0fbd045563ab",
+  "result_sha256": {
+    "EXECUTION_SUMMARY.md": "c831ef22ba960a2d572ad9b5f9bef56bd7bd6232ecb54f08323949deec1a4efb",
+    "cell_contributions.csv": "ca42283ddaac2ec681df625e4d42132eceb002737494eb766a35dc0bd4e4b4d8",
+    "factorial_contrasts.csv": "f0981d328613f28c30684d7721a4fea8348c08cb587c73dd81d9745f4ed0ccdb",
+    "factorial_scores.csv": "dddd5eea31f416a3b2270d62292c37809a58dd0b9933b41fb41b2a9dcf73f9e9",
+    "factorial_validation.json": "14c81865dbabe56923d4b0ddf6eb586cfda256f9fdeee72ff17476ff9f22a7a2",
+    "figures/cell_contributions.pdf": "e4595ec1a34d8ef350b9b3bc229c6bdd00d8d7207d90ac64fdd80ab9bd9534d3",
+    "figures/cell_contributions.png": "e589c96182ec0ea1232171425b2fdef733ac7723bfbacedda3b0248d1158a7db",
+    "figures/factorial_additional.pdf": "7bdcd96e536aacea32c45a0752bd075076b512fc2736f4159f1e4251065e8b83",
+    "figures/factorial_additional.png": "588dda4306343c29082e92285594a88f310d479a163605c207125a000129f763",
+    "figures/factorial_primary.pdf": "db800a77aaa7cf34ee3469cf6c80a97c0da26ee828d9cce384db59b9320ed0af",
+    "figures/factorial_primary.png": "fad688843d8909eddb2936d6d622d395565cf1d9d8f1fedd5c67e52de96e2f41",
+    "figures/label_sensitivity.pdf": "26964c6f82fccb56d0f82b5a470177aa2c0dee4a51dd4fe0e9e2c6054b70ceba",
+    "figures/label_sensitivity.png": "24528839bd4e14571b7911be6cc4a854f5f7ec693ac4dfab39344473e3377c0a",
+    "figures/pair_movement.pdf": "c242e95e866df334d5fc52519103720c511ef5b74dbc26d69e58ad7e36444e37",
+    "figures/pair_movement.png": "dec43a3a3be0c7d93fb6977ccd7c8a4cc48a35932325409450558e424852af19",
+    "figures/threshold_uncertainty.pdf": "56007768f212613d5ec1bdd74bd666414d3cdce439aabebfb5cce99cf4b29236",
+    "figures/threshold_uncertainty.png": "f3887fe2db55f3494f9eadc1cedbb951c8737d34286cd744fe6736aa0aab1b4d",
+    "label_alternatives.csv": "55c7dc65904e3a5009f995cf26da7d9130ee671d8636f41ecb237cefe2c7e691",
+    "label_sensitivity.csv": "95c530bdb64894501c49e098f99216e9128e572b640be3eb0836f7a24becdba3",
+    "label_sensitivity_milestones.csv": "7decac604de7f99568dde2bfb731781dfd05e4bd42625594c017f23ba93749f1",
+    "label_sensitivity_selected.csv": "74da2decd4904b91e57bc94c8761c1ce884bf88436d2c23dba96ae95ab743e39",
+    "label_validation.json": "fb9f46f6ad31921d82c126341029236ce75cdfdd1e39dd154768bb81f911c5c7",
+    "localization.csv": "2391697f57d77ae5e9674d5ef128137368b88efaf324a2f11bb49f8ed95b7be9",
+    "localization_validation.json": "e4a4c492d280c04caa980b7fb04955197023704ddcb7097478ef521c2eb1a9a8",
+    "pair_movement.csv": "c3d950ab3639f0a6abfc3bc15440cfffd299c9058debd4e1613f41819934fb8e",
+    "pair_transitions.csv": "7e9212ab38cf2e86c5abb768ecda04d8d796eddf257afead69673a7eb698a7f4",
+    "pair_validation.json": "09f2fbe2f3d76b845cc6387b6eb5f881305bf7f103efcbca7eefcded9e566621",
+    "reproducibility_check.json": "11017e83f86681fc94c411d2404723ffaff87b8d0f460ebad2d942a375f9a1e3",
+    "synthetic_benchmark.json": "ed7be26e7ce13c07d886d69e8c74483d581f740ef26eafc2d0d67250ec4dc043",
+    "threshold_cutoffs.csv": "4cc3474cb78f9d2ecf1de469c9e1c3536256341c9116aa7cf275dcbec991078e",
+    "threshold_uncertainty.csv": "e2c56dc3391850e1f9dd944b028314bbf9fc88ec52864a7b51f4437fd2f60e0c",
+    "threshold_validation.json": "37acb421f3f3b8d1b1216088ad1146a36b6faec2532e56ca689ad2f89aa55c85",
+    "validation.json": "e5648d5fcb8431f527dfda6832f26fe0a8d8fa5180bfa17dd3b2961a62a24cf5"
+  },
+  "software": {
+    "python": "3.11.3",
+    "packages": {
+      "numpy": "1.26.4",
+      "torch": "2.6.0",
+      "matplotlib": "3.9.4",
+      "rouge-score": "0.1.2",
+      "pillow": "13.0.0"
+    },
+    "system": "macOS-27.2.1-arm64-arm-64bit",
+    "blas": {
+      "name": "openblas64",
+      "found": true,
+      "version": "0.3.23.dev",
+      "detection method": "pkgconfig",
+      "include directory": "/opt/arm64-builds/include",
+      "lib directory": "/opt/arm64-builds/lib",
+      "openblas configuration": "USE_64BITINT=1 DYNAMIC_ARCH=1 DYNAMIC_OLDER= NO_CBLAS= NO_LAPACK= NO_LAPACKE= NO_AFFINITY=1 USE_OPENMP= SANDYBRIDGE MAX_THREADS=3",
+      "pc file directory": "/usr/local/lib/pkgconfig"
+    },
+    "openblas_num_threads": "3"
+  },
+  "resampling": {
+    "rng": "PCG64",
+    "draws": 10000,
+    "paired_seed": 4995,
+    "auc_batch": 128,
+    "threshold_development_seed": 4996,
+    "threshold_evaluation_seed": 4997,
+    "interval": "pointwise percentile, np.quantile linear"
+  },
+  "final_verification_seconds": 9.043039207928814,
+  "public_results_omit_question_level_inputs": true
+}

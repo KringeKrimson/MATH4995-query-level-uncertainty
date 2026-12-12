@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "synthetic": {
+    "brute_force_fixtures": 4,
+    "both_prevalence_modes": true,
+    "exact_rational_agreement": true
+  },
+  "verified_pair_count_witnesses": 384,
+  "exact_nesting": true,
+  "alternative_label_inclusion": true,
+  "seconds": 2.5964494589716196
+}

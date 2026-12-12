@@ -1,0 +1,40 @@
+{
+  "status": "pass",
+  "fixtures": {
+    "sharp_endpoints": true,
+    "equality": true,
+    "negative": true,
+    "rejected_nonshared_final": true
+  },
+  "checks": [
+    {
+      "tier": "Capstone-capture retrospective",
+      "cohort": "capture_phi",
+      "label": "Phi \u00b7 TriviaQA",
+      "anomalous": false,
+      "model": "Phi",
+      "task": "trivia_qa",
+      "status": "pass",
+      "all_queries_certified": true,
+      "max_identity_error": 2.42861286636753e-16,
+      "mean_signed_conservation_error": 2.7755575615628914e-17,
+      "scalar_omitted_weight": 8.91009851087224e-05,
+      "exact_final_row_preserved": true
+    },
+    {
+      "tier": "Capstone-capture retrospective",
+      "cohort": "capture_qwen3",
+      "label": "Qwen-3B \u00b7 TriviaQA",
+      "anomalous": false,
+      "model": "Qwen-3B",
+      "task": "trivia_qa",
+      "status": "pass",
+      "all_queries_certified": true,
+      "max_identity_error": 1.3877787807814457e-16,
+      "mean_signed_conservation_error": 0.0,
+      "scalar_omitted_weight": 0.0001139223804341093,
+      "exact_final_row_preserved": true
+    }
+  ],
+  "seconds": 0.6206432499457151
+}

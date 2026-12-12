@@ -1,0 +1,106 @@
+{
+  "status": "pass",
+  "replay_directory": "portfolio-b-verification",
+  "aggregate_tables": 12,
+  "figure_files": 12,
+  "analytical_receipts_match_excluding_timings_and_container_hashes": 6,
+  "files": {
+    "cell_contributions.csv": {
+      "same_bytes": true,
+      "sha256": "ca42283ddaac2ec681df625e4d42132eceb002737494eb766a35dc0bd4e4b4d8"
+    },
+    "factorial_contrasts.csv": {
+      "same_bytes": true,
+      "sha256": "f0981d328613f28c30684d7721a4fea8348c08cb587c73dd81d9745f4ed0ccdb"
+    },
+    "factorial_scores.csv": {
+      "same_bytes": true,
+      "sha256": "dddd5eea31f416a3b2270d62292c37809a58dd0b9933b41fb41b2a9dcf73f9e9"
+    },
+    "label_alternatives.csv": {
+      "same_bytes": true,
+      "sha256": "55c7dc65904e3a5009f995cf26da7d9130ee671d8636f41ecb237cefe2c7e691"
+    },
+    "label_sensitivity.csv": {
+      "same_bytes": true,
+      "sha256": "95c530bdb64894501c49e098f99216e9128e572b640be3eb0836f7a24becdba3"
+    },
+    "label_sensitivity_milestones.csv": {
+      "same_bytes": true,
+      "sha256": "7decac604de7f99568dde2bfb731781dfd05e4bd42625594c017f23ba93749f1"
+    },
+    "label_sensitivity_selected.csv": {
+      "same_bytes": true,
+      "sha256": "74da2decd4904b91e57bc94c8761c1ce884bf88436d2c23dba96ae95ab743e39"
+    },
+    "localization.csv": {
+      "same_bytes": true,
+      "sha256": "2391697f57d77ae5e9674d5ef128137368b88efaf324a2f11bb49f8ed95b7be9"
+    },
+    "pair_movement.csv": {
+      "same_bytes": true,
+      "sha256": "c3d950ab3639f0a6abfc3bc15440cfffd299c9058debd4e1613f41819934fb8e"
+    },
+    "pair_transitions.csv": {
+      "same_bytes": true,
+      "sha256": "7e9212ab38cf2e86c5abb768ecda04d8d796eddf257afead69673a7eb698a7f4"
+    },
+    "threshold_cutoffs.csv": {
+      "same_bytes": true,
+      "sha256": "4cc3474cb78f9d2ecf1de469c9e1c3536256341c9116aa7cf275dcbec991078e"
+    },
+    "threshold_uncertainty.csv": {
+      "same_bytes": true,
+      "sha256": "e2c56dc3391850e1f9dd944b028314bbf9fc88ec52864a7b51f4437fd2f60e0c"
+    },
+    "figures/cell_contributions.pdf": {
+      "same_bytes": true,
+      "sha256": "e4595ec1a34d8ef350b9b3bc229c6bdd00d8d7207d90ac64fdd80ab9bd9534d3"
+    },
+    "figures/cell_contributions.png": {
+      "same_bytes": true,
+      "sha256": "e589c96182ec0ea1232171425b2fdef733ac7723bfbacedda3b0248d1158a7db"
+    },
+    "figures/factorial_additional.pdf": {
+      "same_bytes": true,
+      "sha256": "7bdcd96e536aacea32c45a0752bd075076b512fc2736f4159f1e4251065e8b83"
+    },
+    "figures/factorial_additional.png": {
+      "same_bytes": true,
+      "sha256": "588dda4306343c29082e92285594a88f310d479a163605c207125a000129f763"
+    },
+    "figures/factorial_primary.pdf": {
+      "same_bytes": true,
+      "sha256": "db800a77aaa7cf34ee3469cf6c80a97c0da26ee828d9cce384db59b9320ed0af"
+    },
+    "figures/factorial_primary.png": {
+      "same_bytes": true,
+      "sha256": "fad688843d8909eddb2936d6d622d395565cf1d9d8f1fedd5c67e52de96e2f41"
+    },
+    "figures/label_sensitivity.pdf": {
+      "same_bytes": true,
+      "sha256": "26964c6f82fccb56d0f82b5a470177aa2c0dee4a51dd4fe0e9e2c6054b70ceba"
+    },
+    "figures/label_sensitivity.png": {
+      "same_bytes": true,
+      "sha256": "24528839bd4e14571b7911be6cc4a854f5f7ec693ac4dfab39344473e3377c0a"
+    },
+    "figures/pair_movement.pdf": {
+      "same_bytes": true,
+      "sha256": "c242e95e866df334d5fc52519103720c511ef5b74dbc26d69e58ad7e36444e37"
+    },
+    "figures/pair_movement.png": {
+      "same_bytes": true,
+      "sha256": "dec43a3a3be0c7d93fb6977ccd7c8a4cc48a35932325409450558e424852af19"
+    },
+    "figures/threshold_uncertainty.pdf": {
+      "same_bytes": true,
+      "sha256": "56007768f212613d5ec1bdd74bd666414d3cdce439aabebfb5cce99cf4b29236"
+    },
+    "figures/threshold_uncertainty.png": {
+      "same_bytes": true,
+      "sha256": "f3887fe2db55f3494f9eadc1cedbb951c8737d34286cd744fe6736aa0aab1b4d"
+    }
+  },
+  "finalization_recovery": "The installed NumPy exposes its BLAS report through show_config(mode=\"dicts\"). Corrected the provenance export call and reran finalization. No data or estimand changed."
+}
