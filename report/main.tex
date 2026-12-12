@@ -3,7 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,microtype,needspace}
 \usepackage[hidelinks]{hyperref}
-\graphicspath{{build/generated/}{../capstone/portfolio_b/evidence/figures/}}
+\graphicspath{{build/generated/publication/}}
 \newcommand{\RMS}{\operatorname{RMSNorm}}
 \newcommand{\ind}{\mathbf{1}}
 \newcommand{\K}{\mathcal{A}}
@@ -86,7 +86,7 @@ The pinned release provides saved score matrices, correctness labels and evaluat
 
 There is also a cohort discrepancy. The released Phi--SciQ IC file contains 1,250 rows, so removing the final 1,000 as in the released evaluation leaves 250. Its conventional score files leave 9,000. I report the 250-row configuration separately in the ablation. Matching rounded published values establishes a scoped replay of the release. It leaves common query membership unresolved and cannot recover the original end-to-end evaluation. Appendix~\ref{app:audit} details the replay and its calibration and metric checks.
 
-\begin{table}[tb]
+\begin{table}[htbp]
 \centering
 \caption{Evidence chronology. The original held-out contrast was locked separately for each model before access to test outcomes. Later use of the same captured queries provides additional measurements on those cohorts.}
 \label{tab:chron}
@@ -156,10 +156,10 @@ An interaction means that the layer increment depends on which position aggregat
 
 Across the eight regularly sized released configurations, \(\K(I)-\K(F)\) ranged from \(-0.01440\) to \(+0.03629\). Five point estimates were positive, and five pointwise intervals were contained within the exploratory \(\pm0.01\) band. Llama--TriviaQA gave the largest increment, \(+0.03629\) with interval \([+0.03038,+0.04227]\). Llama--SciQ gave \(-0.01440\) with interval \([-0.02439,-0.00442]\), where the negative direction was clearer than its practical magnitude. The 250-row Phi--SciQ result appears separately in Figure~\ref{fig:factorial}. Differences across these rows reflect the entire model/task/protocol combination.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{factorial_primary.pdf}
-\caption{Retrospective matched aggregation. Left, adding layer aggregation at fixed token weights (\(I-F\) in AUROC). Right, adding token aggregation at fixed final layer (\(F-P\)). The horizontal scales differ. Intervals are paired and pointwise. The small Phi--SciQ release is marked separately. The shaded band at left is the exploratory \(\pm0.01\) yardstick.}
+\includegraphics{factorial.pdf}
+\caption{Retrospective matched aggregation. (a) Adding layers at fixed token weights (\(I-F\)). (b) Adding tokens at the final layer (\(F-P\)). Points and whiskers show AUROC differences and paired pointwise 95\% intervals. The horizontal scales differ. The gray band marks the exploratory \(\pm0.01\) yardstick. The anomalous Phi--SciQ release has 250 queries. The released SciQ cohorts with repeats resample whole question clusters. Exact ties receive half credit.}
 \label{fig:factorial}
 \end{figure}
 
@@ -208,7 +208,7 @@ The lower bounds in Table~\ref{tab:ties} imply that resolving strict errors alon
 
 The original prospectively evaluated comparisons are in Table~\ref{tab:primary}. Both paired intervals for weighted AUROC lie inside the respective predeclared \(\pm0.01\) margin. The Phi interval crosses zero, leaving the direction unresolved. The Qwen interval excludes zero and supports a small positive difference under its protocol. There is no combined estimate. The two studies ask whether the same readout intervention yields a practically small net effect under their respective scoring rules.
 
-\begin{table}[tb]
+\begin{table}[!htbp]
 \centering
 \caption{Original prospective held-out results under canonical-reference ROUGE-L F1 \(>0.3\). The interval is for the paired weighted-AUROC difference.}
 \label{tab:primary}
@@ -235,10 +235,10 @@ Pair ordering depends on margins. If \(d_i=I_{2i}-I_{0i}\) is the score shift of
 
 For a positive--negative pair, let \(c_v\in\{0,1/2,1\}\) denote its credit under readout \(v\). Write \(q=c_2-c_0\) and average uniformly over pairs. Define \(G=\mathbb E\max(q,0)\) and \(H=\mathbb E\max(-q,0)\). The net AUROC effect is \(G-H\). Gross credit movement \(G+H=\mathbb E|q|\) measures the scale of gains and losses together. The changed-pair fraction \(\Pr(q\ne0)\) counts ties created or resolved at full frequency, while gross credit gives such transitions half weight.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{pair_movement.pdf}
-\caption{Pair-credit movement on the captured Phi and Qwen-3B test cohorts, measured retrospectively. Bars and whiskers show additions and losses with their paired intervals. Diamonds give the net point change. Full weighted IC (\(I\)) and intermediate-only aggregation (\(J\)) illustrate different amounts of cancellation.}
+\includegraphics{pair_movement.pdf}
+\caption{Retrospective R2--R0 pair-credit change on the (a) Phi and (b) Qwen-3B TriviaQA captures. Bars show credit lost to the left and gained to the right, with individual paired 95\% question-bootstrap intervals. Diamonds give the net point change. The two panels share a horizontal scale in percentage points of total possible cross-class credit.}
 \label{fig:pairs}
 \end{figure}
 
@@ -278,10 +278,10 @@ A separate question is how much a small, deliberately chosen relabeling could ch
 \end{equation}
 The within-positive rank correction \(m(m+1)/2\) cancels. At a fixed number of removals and additions, the denominator is fixed. The extrema follow by sorting rank displacements within eligible positives and negatives. Removing the smallest displacements and adding the largest gives the upper end, and reversing that choice gives the lower end. Enumerating all feasible removal/addition counts within the budget gives the exact at-most-budget envelope. Appendix~\ref{app:labels} derives the identity and states the eligibility rules.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{label_sensitivity.pdf}
-\caption{Exact finite-cohort envelopes for weighted-AUROC difference with variable prevalence, up to 100 label flips. The unrestricted envelope permits any eligible query. The narrower disagreement-only analysis permits labels to change where the lexical evaluators disagree. These are attainable point values for fixed scores.}
+\includegraphics{label_sensitivity.pdf}
+\caption{Retrospective exact finite-cohort envelopes for R2--R0 weighted AUROC in (a) Phi and (b) Qwen-3B. Bounds allow up to the indicated number of flips with variable prevalence. Solid lines permit any query, and dashed lines restrict flips to evaluator disagreements. Scores stay fixed. Both panels share the vertical scale and the gray \(\pm0.01\) exploratory band.}
 \label{fig:labels}
 \end{figure}
 
@@ -316,10 +316,10 @@ The score shifts were positive for every captured query, so the acceptance sets 
 
 For a target fraction \(c\), set \(k=\lceil c n_{\mathrm{dev}}\rceil\) and take the \(k\)-th largest development score as the cutoff. Accept scores at or above it, including ties. I use the separate development split in each model, with the primary illustration at \(c=0.25\). The study compares R0 at its own cutoff, R2 at the R0 cutoff, and R2 at an independently estimated R2 cutoff. Baselines and comparisons use the same evaluation questions. Threshold fitting uses development scores only.
 
-\begin{figure}[tb]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{threshold_uncertainty.pdf}
-\caption{Retrospective shared-cutoff coverage change at the 25\% development target. The two interval regimes treat the development cutoff as fixed or re-estimate it in each paired bootstrap draw. Points agree because the observed threshold and evaluation set are the same.}
+\includegraphics{threshold_uncertainty.pdf}
+\caption{Retrospective evaluation coverage increase when R2 uses the R0 cutoff at the 25\% development target. Whiskers give paired 95\% intervals with the observed cutoff held fixed or re-estimated on each development resample. Point estimates coincide within each model because both use the same observed cutoff and evaluation set.}
 \label{fig:threshold}
 \end{figure}
 
@@ -331,22 +331,21 @@ The observed evaluation coverage for the three policies at the 25\% target was \
 
 Risk here is the lexical error fraction among accepted questions. For a matched-coverage comparison, choose the same number of highest-scored evaluation queries for each readout. At 500 queries, observed errors changed from 187 to 179 for Phi and 221 to 219 for Qwen. This describes selection with fixed size, rather than the coverage effect of deploying a fixed numerical threshold. Reanchoring controls a score quantile. It does not fit a map to a probability of correctness or certify a risk level. Appendix~\ref{app:policy} reports other targets and the descriptive risk--coverage and event-calibration results.
 
-\clearpage
 \section{Discussion and conclusion}
 
 \paragraph{What the evidence establishes.}
 The matched ablation separates the gain from aggregating tokens from the conditional gain of adding layers. The latter is substantial in some released configurations, small in several others, and negative in one regularly sized configuration. The paired held-out studies answer a different question about changing the intermediate readout under the fixed IC weights. Under the primary lexical target the weighted AUROC differences were practically small by the locked criterion. The unchanged final row explains a deterministic contraction at the score level. The pair analysis establishes empirically how that contraction translates to ranking behavior on the two cohorts. Reusing the same cutoff can produce large coverage changes even with little net change in discrimination.
 
+\Needspace{11\baselineskip}
 \paragraph{Limits and prospective questions.}
 The two initial model studies controlled readout within model and used distinct reservations. They do not isolate architecture, prompt serialization or the number of retained positions across models. The released artifacts cover more settings with heterogeneous provenance, including one anomalous cohort. The train-source reservation controls overlap with records used in this project. Unknown exposure of TriviaQA questions during model pretraining remains possible. The paired bootstrap quantifies uncertainty conditional on the cohort design, evaluator and score protocol. Alternative lexical labels and exact relabeling envelopes expose parts of the target dependence and leave semantic correctness unresolved. The retrospective analyses reuse already inspected outcomes, and no family-wise claim is made for their intervals. The model-specific development quantiles also have sampling error. Event calibration of existing scores can be assessed against the available lexical labels. Fitting and validating a new calibration map would require its own independent design.
 
 A common-cohort protocol could hold question membership fixed across models and report model-conditional answering outcomes. It would still need to account for model-specific templates and correctness rates. Semantic adjudication and precision-controlled examination of the original ties would address different uncertainties. Deployment would additionally require measuring selective utility, costs and cutoff behavior on future data. The present evidence supports treating layer value, net discrimination, ranking movement and threshold stability as distinct properties of IC.
 
-\clearpage
 \bibliographystyle{plainnat}
 \bibliography{references}
 
-\clearpage
+\Needspace{10\baselineskip}
 \appendix
 \input{appendix}
 

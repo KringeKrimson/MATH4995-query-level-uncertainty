@@ -9,4 +9,5 @@ esac
 report_python=${PYTHON:-python3}
 "$report_python" fetch_style.py
 "$report_python" build_evidence.py
+"$report_python" publication_figures.py
 latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build "$entry"

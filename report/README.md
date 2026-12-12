@@ -17,7 +17,9 @@ The first build fetches the official ZIP, verifies the archive and style SHA-256
 
 If a macOS shell finds an incompatible Perl before the system Perl, put `/usr/bin` ahead of that Perl in `PATH` and retain TeX Live on `PATH`.
 
-The build writes `report/build/main.pdf`. The [main source](main.tex), [appendices](appendix.tex) and [bibliography](references.bib) use the frozen [held-out contrasts](../capstone/phase4d/evidence/study_comparison.csv), [threshold-transfer results](../capstone/phase5/evidence/threshold_transfer.csv) and [Portfolio B tables and figures](../capstone/portfolio_b/evidence/). LaTeX uses the tracked vector figures directly. The report build uses aggregate inputs only. The [revision summary](REVISION_SUMMARY.md) records verification and items for personal review.
+The build writes `report/build/main.pdf`. The [main source](main.tex), [appendices](appendix.tex) and [bibliography](references.bib) use the frozen [held-out contrasts](../capstone/phase4d/evidence/study_comparison.csv), [threshold-transfer results](../capstone/phase5/evidence/threshold_transfer.csv) and [Portfolio B tables and figures](../capstone/portfolio_b/evidence/). The build renders four publication-specific vector figures into `report/build/generated/publication/` at the NeurIPS text width of 5.5 inches. [Plot code](publication_figures.py) · [Shared style](publication.mplstyle)
+
+The archived Portfolio B figures and checksums remain at their original paths. The report build uses frozen aggregate inputs only. The [revision summary](REVISION_SUMMARY.md) records verification and items for personal review.
 
 ## Private course copy
 

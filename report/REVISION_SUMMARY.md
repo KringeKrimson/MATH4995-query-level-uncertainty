@@ -6,8 +6,21 @@ The report follows the approved [architecture](../docs/FINAL_REPORT_ARCHITECTURE
 
 - The matched aggregation ablation replaces the earlier narrow emphasis on R0 versus R2. The report retains the large positive Llama–TriviaQA increment, the negative Llama–SciQ result and the smaller or unresolved increments elsewhere.
 - Both mathematical propositions appear in the main text with assumptions, proofs and numerical applications. The report distinguishes per-score attenuation, net AUROC change, gross pair movement, relabeling sensitivity and policy coverage.
-- Four validated Portfolio B vector figures appear unchanged. The main table gives the original paired AUROC estimates and intervals. The appendices retain complete factorial point estimates, replay caveats, protocol and custody details, exact label optimization and secondary evaluation results.
+- Four publication-specific vector figures use the validated Portfolio B aggregates. The main table gives the original paired AUROC estimates and intervals. The appendices retain complete factorial point estimates, replay caveats, protocol and custody details, exact label optimization and secondary evaluation results.
 - The [claim-to-evidence matrix](../docs/CLAIM_EVIDENCE_MATRIX.md) remains the provenance index. The December analyses use either released scores or previously unsealed captures. Each report section labels that evidence accordingly.
+
+## Publication figure revision
+
+The report renders the four figures at their final 5.5-inch width. Embedded axis labels are 9 pt, tick and legend text 8.5 pt, and panel headings 9.5 pt. The PDF uses embedded STIX fonts and vector paths. The archived figure files and all 24 recorded aggregate and figure hashes were verified.
+
+| Figure | Previous axis labels | Revision |
+|---|---:|---|
+| Matched factorial | 4.19 pt | Separate row groups and distinctly labeled scales for the two forest plots |
+| Pair-credit movement | 4.58 pt | Hatched losses, solid gains and open net diamonds on a common scale |
+| Label sensitivity | 4.81 pt | Solid and dashed exact envelopes over a shared margin band and vertical scale |
+| Threshold uncertainty | 5.62 pt | Compact paired interval plot with square and open circle markers |
+
+Method notes moved into the captions. Figure coordinates were checked against the aggregate CSVs, including all 808 displayed label-envelope bounds. The pages and figures were inspected at reading size and the figure encodings were checked in grayscale. The experimental analysis was frozen throughout.
 
 ## Verification and course format
 
