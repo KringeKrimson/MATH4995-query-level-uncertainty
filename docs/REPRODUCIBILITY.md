@@ -1,6 +1,6 @@
 # Reproducing the results
 
-Run the [CPU quick start](../README.md#cpu-quick-start) from the repository root. Python 3.11 and torch 2.6.0 were used for local smoke validation. Upstream's historical `pyproject.toml` does not install the capstone dependencies. Per-run notebook cells and lock files specify relevant Linux/GPU pins. Use a separate environment for jobs with different requirements.
+Run the [CPU quick start](../README.md#reproduce-the-work) from the repository root. Python 3.11 and torch 2.6.0 were used for local smoke validation. Upstream's historical `pyproject.toml` does not install the capstone dependencies. Per-run notebook cells and lock files specify relevant Linux/GPU pins. Use a separate environment for jobs with different requirements. The [experiment index](../experiments/README.md) maps each computation to its frozen implementation, inputs and receipts.
 
 ## Choose the required level of evidence
 
@@ -25,10 +25,9 @@ Use a disposable checkout for historical CPU validators that write validation re
 
 ## Portfolio B archive
 
-The [scope and claim map](FINAL_RESEARCH_FREEZE.md) distinguish the December retrospective study from the original held-out tests. For review without private inputs, use the [frozen aggregate tables, figures and receipts](../capstone/portfolio_b/evidence/) at archival commit ¤7cb1b20¤. The [replay check](../capstone/portfolio_b/evidence/reproducibility_check.json) records identical aggregate tables and figures across the two completed runs. The report build consumes these files directly.
+The [scope and claim map](FINAL_RESEARCH_FREEZE.md) distinguish the December retrospective study from the original held-out tests. For review without private inputs, use the [frozen aggregate tables, figures and receipts](../capstone/portfolio_b/evidence/) at archival commit `7cb1b20`. The [replay check](../capstone/portfolio_b/evidence/reproducibility_check.json) records identical aggregate tables and figures across the two completed runs. The report build consumes these files directly.
 
-For an authorized computational replay, the [frozen specification](../capstone/portfolio_b/PORTFOLIO_B_IMPLEMENTATION_SPEC.md) records the source gates, software and execution order. The runner resolves the sibling ¤.audit/¤ evidence, the specification at the original workspace root and protected ¤outputs/¤ captures relative to the workspace containing ¤query_level_uncertainty/¤. The [execution receipt](../capstone/portfolio_b/evidence/execution_receipt.json) pins code and data hashes. The original source ledger also pins then-current README and report files. Use the archive-era checkout and matching workspace layout when checking that original ledger verbatim. Keep the independent aggregate and protected replay directories separate.
-
+For an authorized computational replay, the [frozen specification](../capstone/portfolio_b/PORTFOLIO_B_IMPLEMENTATION_SPEC.md) records the source gates, software and execution order. The runner resolves the sibling `.audit/` evidence, the specification at the original workspace root and protected `outputs/` captures relative to the workspace containing `query_level_uncertainty/`. The [execution receipt](../capstone/portfolio_b/evidence/execution_receipt.json) pins code and data hashes. The original source ledger also pins then-current README and report files. Use the archive-era checkout and matching workspace layout when checking that original ledger verbatim. Keep the independent aggregate and protected replay directories separate.
 
 ## Fresh GPU inference
 

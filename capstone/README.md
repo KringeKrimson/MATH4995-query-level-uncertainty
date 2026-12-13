@@ -1,6 +1,6 @@
-# Capstone experiments
+# Capstone development chronology
 
-Start with the [project findings](../README.md) and [reproduction guide](../docs/REPRODUCIBILITY.md). The subdirectories record frozen protocols, implementation, receipts and aggregate results in chronological phases.
+The [experiment index](../experiments/README.md) organizes the finished work by scientific contribution. This chronological index preserves the original identifiers for frozen protocols, implementations, receipts and aggregate results.
 
 | Stage | Evidence |
 |---|---|

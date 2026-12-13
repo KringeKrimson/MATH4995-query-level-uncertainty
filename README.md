@@ -1,29 +1,35 @@
 # Dissecting Internal Confidence in Large Language Models
 
-Sushobhan Rai · MATH4995 Individual Capstone Project · HKUST · Fall 2026
+**Layer Aggregation, Readout Sensitivity and Decision Stability**
 
-How much of Internal Confidence's discriminative performance comes from aggregating intermediate layers? How sensitive are its rankings and acceptance decisions to the intermediate readout? This capstone addresses the questions with a release audit, two prospective comparisons, and retrospective analysis of the frozen results.
+Sushobhan Rai · MATH4995 Individual Capstone Project · The Hong Kong University of Science and Technology · Fall 2026
 
-## Method and evidence
+[Research report (PDF)](report/MATH4995-final-report.pdf) · [Experiments and reproduction](experiments/README.md) · [Results and validation](results/README.md) · [Figures](figures/README.md) · [Cite this work](CITATION.cff)
 
-Lihu Chen, Gerard de Melo, Fabian M. Suchanek and Gaël Varoquaux introduced **Internal Confidence (IC)** at ICLR 2026. The method asks a model to assess whether it can answer a question before generating the answer. It projects selected layer–token states onto the YES and NO output logits and averages the resulting two-way probabilities, with more weight near the final layer and token. [Paper](https://proceedings.iclr.cc/paper_files/paper/2026/file/3a07c3a67cfe50d3236b71fb674c7f30-Paper-Conference.pdf) · [Upstream source](https://github.com/tigerchen52/query_level_uncertainty)
+A language model can use a query-level confidence score to decide whether to answer, retrieve more evidence or abstain before generating a response. How much does that score gain from intermediate layers? How sensitive are its rankings and acceptance decisions to the way those layers are read?
 
-The capstone checked the released score arrays and documented mismatches in suffix handling, the Phi–SciQ cohort, and reported calibration metrics. It then ran fresh, controlled TriviaQA experiments. **R0** applies the pretrained output head directly. **R2** first applies the model's pretrained final RMSNorm to each selected nonfinal state. Both readouts share the already normalized final row, output head, aggregation, generated answers and labels. [Repository audit](docs/REPOSITORY_AUDIT.md)
+Chen, de Melo, Suchanek and Varoquaux introduced **Internal Confidence (IC)** at ICLR 2026. Their method projects hidden states from a self-assessment prompt onto the YES and NO logits and averages the resulting probabilities, giving greater weight to states near the final layer and token. [Original paper](https://proceedings.iclr.cc/paper_files/paper/2026/file/3a07c3a67cfe50d3236b71fb674c7f30-Paper-Conference.pdf) · [Official implementation](https://github.com/tigerchen52/query_level_uncertainty)
 
-| Held-out study | Questions | R0 weighted AUROC | R2 weighted AUROC | R2 − R0, paired 95% CI |
+## Main findings
+
+**The value of layer aggregation depends on the configuration.** The capstone audited the released score arrays and replayed all 27 published AUROC entries for three IC variants. A matched ablation then held token weights fixed. Adding layer aggregation changed AUROC by −0.01440 to +0.03629 across eight regularly sized released configurations. A pair-credit bound shows that originally tied positive–negative pairs account for at least half the net corner-to-full-IC gain in three selected comparisons. [Factorial contrasts](capstone/portfolio_b/evidence/factorial_contrasts.csv) · [Tie-bound derivation](docs/FINAL_RESEARCH_FREEZE.md#proposition-1--lower-bound-on-initially-tied-pair-credit)
+
+![Matched AUROC contrasts for adding layer aggregation and token aggregation, with separate released and capstone cohorts](figures/factorial.png)
+
+**The shared final row attenuates score changes.** Two prospective studies compared raw intermediate readouts (**R0**) with readouts that apply the model's pretrained final RMSNorm (**R2**) to each selected nonfinal state. The model computation, final row, score weights, answers and labels were shared within each study. The final row receives about 72.1% of the layer weight, so exactly the remaining weight multiplies the difference between the intermediate-only scores. Both weighted-AUROC intervals fell inside the prespecified ±0.01 practical margin for canonical-reference ROUGE-L F1 > 0.3. [Held-out results](capstone/phase4d/evidence/study_comparison.csv)
+
+| Held-out TriviaQA cohort | Queries | R0 AUROC | R2 AUROC | R2 − R0 (paired 95% CI) |
 |---|---:|---:|---:|---:|
 | Phi-3-mini-4k-instruct | 2,000 | 0.63753 | 0.63928 | +0.00174 [−0.00564, +0.00901] |
 | Qwen2.5-3B-Instruct | 2,000 | 0.66126 | 0.66315 | +0.00189 [+0.00083, +0.00297] |
 
-Both intervals lie inside the prespecified ±0.01 practical margin. The Phi interval crosses zero, and the Qwen interval excludes zero. The shared final row carries about 72.1% of the layer weight. Weighted score differences are therefore about 27.9% of the intermediate-only differences. The AUROC result is empirical because weighting can still change the order of questions. [Held-out aggregates](capstone/phase4d/evidence/study_comparison.csv) · [Phi report](capstone/phase33/REPORT.md) · [Qwen report](capstone/phase4d/REPORT.md)
+**Small net AUROC effects can coexist with changes in ranking and coverage.** Retrospective pair accounting found gross credit movement of 7.738% for Phi and 0.926% for Qwen. In each captured query, six cells certified the positive score shift under bounded changes to omitted probabilities. Exact relabeling envelopes distinguished robustness to the observed lexical evaluators from sensitivity to adversarial flips. At the 25% development target, reusing the R0 cutoff increased evaluation coverage by 13.95 percentage points for Phi and 32.05 for Qwen. The integrated coverage identity links mean score shifts to acceptance changes across all numerical cutoffs. [Pair movement](capstone/portfolio_b/evidence/pair_movement.csv) · [Localization and label results](results/README.md) · [Coverage identity](docs/FINAL_RESEARCH_FREEZE.md#proposition-2--integrated-empirical-coverage-and-mean-score-shift)
 
-The **retrospective Portfolio B analysis** matched the token window while isolating the incremental effect of aggregating more layers. Among eight regularly sized released configurations, the change in AUROC ranged from −0.01440 to +0.03629. Pair-credit analysis on the new Phi and Qwen cohorts found different degrees of ranking movement despite similar net AUROC changes. [Results and figures](capstone/portfolio_b/evidence/) · [Scientific scope and limits](docs/FINAL_RESEARCH_FREEZE.md)
+![Credit losses, gains and net changes for full IC, intermediate-only and final-row scores in Phi and Qwen](figures/pair-movement.png)
 
-The **exploratory** policy analysis used thresholds that targeted 25% coverage on development scores. Reusing the R0 threshold with R2 changed evaluation coverage from 23.85% to 37.80% for Phi and 20.65% to 52.70% for Qwen. Model- and readout-specific thresholds brought coverage back to 24.45% and 20.55%, respectively. Similar AUROC did not preserve those numerical operating points. [Threshold data](capstone/phase5/evidence/threshold_transfer.csv) · [Policy analysis](capstone/phase5/EXPLORATORY_FINDINGS.md)
+## Reproduce the work
 
-## CPU quick start
-
-From the repository root, with Python 3.11 and a clean virtual environment:
+Run this CPU check from the repository root with Python 3.11. It verifies aggregation and query alignment for ten bundled Phi/GSM8K score matrices. Once the dependencies are installed, it runs offline without weights, GPU or credentials.
 
 ```sh
 python3.11 -m venv .venv
@@ -32,18 +38,23 @@ python -m pip install 'torch==2.6.0' -r capstone/requirements-smoke.txt
 python capstone/replay_reference.py --n 10 --out outputs/reference_replay.json
 ```
 
-Expect **10 saved matrices** to pass independent aggregation and query-alignment checks. This replay requires no model download, GPU or credentials. The [reproduction guide](docs/REPRODUCIBILITY.md) lists dependencies, notebook entry points, environment pins, protected inputs and figure build commands.
+To build the report and publication figures from aggregates, install `report/requirements.txt` and use `sh report/build.sh` with TeX Live. To render just the four figure PDFs, run `python report/publication_figures.py`. Each original held-out study used one NVIDIA T4 in FP16. Saved-job times were 32m 10s for Phi and 21m 36s for Qwen. The detailed guides distinguish checkout-only checks, replay with protected captures and historical GPU execution. [Report build](report/README.md) · [Experiment commands and inputs](experiments/README.md)
 
 ## Repository map
 
-| Path | Contents |
+| Entry point | Contents |
 |---|---|
-| [`ql_uncertainty/`](ql_uncertainty/), [`eval_ql_uncertainty/`](eval_ql_uncertainty/) | Upstream implementation, evaluation and bundled artifacts |
-| [`docs/upstream/`](docs/upstream/) | Original README and its figures |
-| [`capstone/`](capstone/README.md) | Chronological index to experiment source, protocols, aggregate evidence and validation receipts |
-| [`docs/`](docs/) | [Research freeze](docs/FINAL_RESEARCH_FREEZE.md), [claim evidence](docs/CLAIM_EVIDENCE_MATRIX.md), [reproduction guide](docs/REPRODUCIBILITY.md) and [repository audit](docs/REPOSITORY_CLEANUP.md) |
-| [`report/`](report/README.md) | Editable NeurIPS-style final report, bibliography and PDF build instructions |
+| [`report/`](report/README.md) | Report PDF, editable LaTeX, bibliography and build |
+| [`experiments/`](experiments/README.md) | Seven contribution-based routes to methods, code and reproduction |
+| [`results/`](results/README.md), [`figures/`](figures/README.md) | Aggregate tables, validation receipts and publication plots |
+| [`capstone/`](capstone/README.md) | Validated implementations, protocols, notebooks, tests and development chronology |
+| [`docs/`](docs/README.md) | Scientific scope, claim provenance, permissions and repository architecture |
+| [`ql_uncertainty/`](ql_uncertainty/), [`eval_ql_uncertainty/`](eval_ql_uncertainty/) | Pinned upstream code and bundled evaluation material |
 
-The held-out studies use disjoint reservations from the official TriviaQA train source and a fixed canonical-reference ROUGE-L F1 target greater than 0.3. This is one lexical evaluator and can miss valid answers. The experiments share conditions **within** each model. The Phi and Qwen cohorts, tokenization and extraction windows differ. Neither the score replay nor the new experiments recover all original paper procedures. One Kaggle T4 was used per new held-out run. Protected per-query captures and model weights are outside Git. [Provenance and permissions](docs/PROVENANCE.md)
+## Data, limits and attribution
 
-Cite the paper for the original method and [the capstone citation record](CITATION.cff) for this study. The [MIT notice](LICENSE) accompanies the upstream code. See [provenance](docs/PROVENANCE.md) for the separate status of capstone additions and third-party assets. The [release checklist](PUBLIC_RELEASE_CHECKLIST.md) records the visibility gate.
+The held-out studies use disjoint reservations from the official TriviaQA train source. Canonical-reference ROUGE-L measures lexical overlap and leaves semantic correctness unresolved. The model, tokenizer, template and evaluation cohorts differ across studies. The comparisons isolate the readout within each model. The release replay has incomplete historical prompt and evaluator provenance, and the later factorial, ranking, localization, label and threshold analyses reuse observed evidence. [Research scope](docs/FINAL_RESEARCH_FREEZE.md)
+
+The report and plots build from aggregate tables. Protected query-level captures, generated answers, hidden states, private keys and model weights used for the held-out studies remain outside Git. Existing historical fixtures and upstream files are subject to their own distribution terms. [Data and permissions](docs/PROVENANCE.md) · [Release checklist](PUBLIC_RELEASE_CHECKLIST.md)
+
+Credit to Chen et al. for IC and the original evaluation, and to the authors of TriviaQA and the model releases used here. The [archived upstream README](docs/upstream/README.md) and [original MIT notice](LICENSE) accompany the upstream code. Licensing for original capstone materials is pending the author's decision. Cite Chen et al. for IC and [this capstone](CITATION.cff) for the analyses and extensions described here.

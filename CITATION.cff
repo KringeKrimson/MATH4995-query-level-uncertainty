@@ -1,11 +1,21 @@
 cff-version: 1.2.0
-message: "Please cite this capstone for its independent studies and Chen et al. for the Internal Confidence method."
-title: "Internal Confidence under Readout Normalization"
+message: "Please cite this capstone for its original analyses and Chen et al. for Internal Confidence."
+title: "Dissecting Internal Confidence in Large Language Models: Layer Aggregation, Readout Sensitivity and Decision Stability"
 type: software
 authors:
   - family-names: Rai
     given-names: Sushobhan
+    affiliation: The Hong Kong University of Science and Technology
 repository-code: https://github.com/KringeKrimson/MATH4995-query-level-uncertainty
+preferred-citation:
+  type: report
+  title: "Dissecting Internal Confidence in Large Language Models: Layer Aggregation, Readout Sensitivity and Decision Stability"
+  authors:
+    - family-names: Rai
+      given-names: Sushobhan
+  institution:
+    name: The Hong Kong University of Science and Technology
+  year: 2026
 references:
   - type: conference-paper
     title: "Query-Level Uncertainty in Large Language Models"
@@ -21,4 +31,4 @@ references:
     year: 2026
     conference:
       name: International Conference on Learning Representations
-    url: https://arxiv.org/abs/2506.09669
+    url: https://proceedings.iclr.cc/paper_files/paper/2026/file/3a07c3a67cfe50d3236b71fb674c7f30-Paper-Conference.pdf

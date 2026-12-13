@@ -2,6 +2,8 @@
 
 **Course submission** — Tuesday, 22 December 2026, 23:59 Hong Kong time, via Canvas. Weight 20%. The target is 8–12 pages excluding references and appendices. The draft uses the official NeurIPS 2026 preprint style with an HKUST course title block.
 
+[Read the completed research report (PDF)](MATH4995-final-report.pdf). This copy is generated from the tracked source and aggregate tables. The Canvas title block is configured locally using the private build below.
+
 ## Build
 
 Use Python 3.11 and a TeX Live installation with `latexmk`, `pdflatex`, BibTeX and the standard packages in [`main.tex`](main.tex). From the repository root:

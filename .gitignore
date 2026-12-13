@@ -201,3 +201,8 @@ outputs/
 /presentation/
 /report/author.private.tex
 /report/neurips_2026.sty
+
+# Local secrets and challenge credentials
+/.env.*
+!/.env.example
+/.kaggle/

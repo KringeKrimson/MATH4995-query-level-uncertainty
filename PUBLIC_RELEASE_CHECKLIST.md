@@ -1,37 +1,20 @@
-# Public release checklist
+# Release checklist
 
-**BLOCKED · reviewed 12 December 2026 (Hong Kong).** Keep the current GitHub repository private. A visibility change requires separate explicit approval after the listed audit gates.
+**Status: private examination branch.** A separate public snapshot is the proposed release route. [Repository architecture](docs/REPOSITORY_ARCHITECTURE.md)
 
-## Complete or checked
+## Local preparation
 
-- [x] Separate the upstream method, saved-score replay, independent held-out inference and post-hoc capstone analyses. [Scientific audit](docs/REPOSITORY_AUDIT.md)
-- [x] Preserve upstream code, attribution, experimental locks and the original evidence. [Provenance](docs/PROVENANCE.md)
-- [x] Provide a CPU quick start, input and environment guidance, and an aggregate-only report build. [Reproduction](docs/REPRODUCIBILITY.md) · [Report](report/README.md)
-- [x] Screen the starting checkout and all locally reachable refs with Gitleaks, then check artifact and notebook inventories. The 24 generic candidates in each scan were classified as revision/digest values or a phrase in instructions. No credentials, student ID or private key were confirmed in the screened tree/history. Notebook versions had zero saved code output. No COMP4901B material was found in those refs.
-- [x] Keep private raw outputs, model caches, presentation exports and student identification outside the release branch. Its largest starting-history blob is about 1.77 MB of upstream RAG data. No model weights or restricted archives were found in the tracked tree.
+- [x] Preserve the upstream source commit, original README, evaluation files and [MIT notice](LICENSE).
+- [x] Index the report, aggregate results, verification receipts and replay scripts by research contribution.
+- [x] Build the ID-free report from tracked aggregates and keep the private title block, protected outputs, model files and credentials outside Git.
+- [x] Check reachable history and tracked files for secrets and disclosure risks. The [architecture audit](docs/REPOSITORY_ARCHITECTURE.md#release-audit) and [prior inventory](docs/REPOSITORY_CLEANUP.md) record the scope and findings.
 
-The December [repository cleanup](docs/REPOSITORY_CLEANUP.md) includes the incremental scan of the Portfolio B archive and freeze documentation. The results preserve the existing release gates.
+## Gates for a future public snapshot
 
-## Blocking checks
+- [ ] Approve the publication of original capstone materials, including the report, figures, results and any code presented for reuse. Choose terms for each category. The upstream MIT notice applies to upstream material. Keep distinct notices when they apply.
+- [ ] Confirm redistribution rights for any included third-party data or example. The pinned TriviaQA card says the University of Washington does not own the rights to the questions and documents. The reviewed metadata for the authors' score release did not establish a redistribution grant. Prefer provider links and pinned hashes for these sources. Include the OpenAI MIT notice if GSM8K copies are cleared for inclusion. [Asset-level provenance](docs/PROVENANCE.md)
+- [ ] Review and exclude unapproved pilot excerpts, historical logs and notebook receipts, account-linked identifiers, local paths and upstream RAG content. Screen cohort manifests and individual validation receipts for per-record identifiers before allowing them into the export. Keep the existing private history as the examination archive.
+- [ ] Verify owner, repository name, artifact list and permissions. Review all candidate refs, release assets, attachments and metadata. Re-run the privacy scan and checkout-only verification on the exact allow-listed export, with reproduction instructions aligned to its available inputs.
+- [ ] Obtain explicit approval of the repository, exact export and publication action before transferring it. Verify the remote Markdown rendering and upload only approved assets at that point.
 
-- [ ] Resolve redistribution permissions for `capstone/triviaqa*/data/`, `capstone/phase21/evidence/cases.json`, related audit excerpts and the data bundled under `eval_ql_uncertainty/`. The upstream MIT software notice does not establish rights to third-party source content. Confirm terms for original capstone material and preserve applicable upstream notices.
-- [ ] Review local home paths, account-linked Kaggle provenance and the execution screenshot at `capstone/phase4d/evidence/kaggle-complete.png` in tracked source/history. Review public exposure of commit identities and the contact-like text in the upstream RAG artifact. Keep private settings, sensitive run URLs and correspondence out of a public release. [Provenance](docs/PROVENANCE.md)
-- [ ] Agree on a release route. A reviewed clean snapshot in a separate public repository can preserve the current private history and credit the upstream commit. Making the existing repository public requires clearing its complete history. Any history rewrite or force-push needs separate explicit authorization.
-- [ ] Before making any repository public, verify the exact remote target, intended default branch, accessible refs, forks, releases, Actions history/logs and attachments using owner access. Rescan the candidate and verify links and reproduction from a clean checkout. The local scan did not cover GitHub-only assets or refs.
-- [ ] Obtain explicit approval for the selected publication and repository after those checks.
-
-## Visibility change for the existing repository
-
-Use either route only after the existing repository passes the release gate.
-
-**GitHub:** Open the repository → **Settings** → **General** → **Danger Zone** → **Change repository visibility** → **Change visibility** → choose **Public**. Verify the repository, acknowledge the effects and click **Make this repository public**. [GitHub visibility documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility)
-
-**GitHub CLI** with an authenticated account that has admin rights:
-
-```sh
-gh repo view KringeKrimson/MATH4995-query-level-uncertainty --json nameWithOwner,visibility,defaultBranchRef
-gh repo edit KringeKrimson/MATH4995-query-level-uncertainty --visibility public --accept-visibility-change-consequences
-gh repo view KringeKrimson/MATH4995-query-level-uncertainty --json nameWithOwner,visibility
-```
-
-[GitHub CLI flag reference](https://cli.github.com/manual/gh_repo_edit)
+A project-first branch in the current repository is suitable for the existing private examination workflow. A public snapshot can credit the preserved upstream commit and link to inputs without carrying the current archive's protected or uncleared materials.
