@@ -18,7 +18,7 @@ LEGEND = dict(loc="lower center", bbox_to_anchor=(0.5, 0), borderaxespad=0.25)
 
 
 def evidence(table):
-    return records(f"portfolio_b/evidence/{table}.csv")
+    return records(f"retrospective/{table}.csv")
 
 
 def save(fig, name):

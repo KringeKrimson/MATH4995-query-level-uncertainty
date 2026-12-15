@@ -1,17 +1,48 @@
-# Reproducing the results
+# Reproduction and recovery
 
-Run the [CPU quick start](../README.md#reproduce-the-work) from the repository root. Python 3.11 and torch 2.6.0 were used for local smoke validation. Upstream's historical `pyproject.toml` does not install the capstone dependencies. Per-run notebook cells and lock files specify relevant Linux/GPU pins. Use a separate environment for jobs with different requirements. The [experiment index](../experiments/README.md) maps each computation to its frozen implementation, inputs and receipts.
+Python 3.11 and torch 2.6.0 were used for the CPU workflows. Install the [reproduction dependencies](../tests/requirements-reproduction.txt) using the [quick start](../README.md#reproduce-the-work). For report-only work, use the smaller [report environment](../report/README.md). Historical inference pins and inputs are part of the [notebook records](../notebooks/README.md).
 
-## Choose the required level of evidence
+## Checkout-only CPU checks
 
-| Task | Entry point and inputs | Expected output |
-|---|---|---|
-| Verify aggregation on 10 released arrays | `python capstone/replay_reference.py --n 10 --out outputs/reference_replay.json` using the bundled first-20 GSM8K/Phi fixtures | Ten matched scores and top-right probabilities, with an independent check to 1e-12 |
-| Exercise the smoke workflow on CPU | `HF_HUB_OFFLINE=1 python capstone/kaggle/validate_offline.py --out outputs/kaggle_cpu_check` with the already cached Phi tokenizer under `.hf-cache/` | Tiny-model test of both suffix modes, checkpoint and analysis checks. No pretrained model forward pass |
-| Build figures and tables for the report | See [report setup](../report/README.md) | PDF report, main figures and tables using tracked aggregate evidence |
-| Verify and replot the policy analysis | Commands below, with authenticated local access to the protected original result captures | Independent pair-count AUROC, harmonic AURC and threshold validation plus three regenerated plots |
+From the repository root, with the CPU environment activated:
 
-For the policy analysis, use the pinned [analysis requirements](../capstone/phase32/requirements-analysis.txt). The exact protected source paths and hashes are in [the analysis code](../capstone/phase5/analyze.py) and [the receipt](../capstone/phase5/evidence/summary.json). They include the Phi development and held-out CSVs, the Phi probability arrays and Qwen development and held-out scores under `outputs/`. With those captures already present:
+```sh
+PYTHONPATH=src python -m ic_research.reproduction --n 10 --out outputs/reference_replay.json
+PYTHONPATH=src python -m unittest discover -s tests -p 'test_*.py'
+```
+
+The saved-matrix replay compares the original upstream aggregation with an independent calculation over ten bundled GSM8K/Phi examples. Synthetic checks cover the factorial, pair transitions, ties, exact relabeling, localization and threshold behavior. These commands do not need pretrained weights. Use the [report build](../report/README.md) to regenerate plots and tables from tracked aggregates.
+
+## Replay Portfolio B with authorized inputs
+
+The [runner](../src/ic_research/retrospective/run.py) and its six analysis modules retain their archived bytes. The [frozen receipt](../results/retrospective/execution_receipt.json) pins the old source layout and cohort/capture hashes. The local workspace used for the original runs contains sibling `.audit/` evidence and four capture directories under `query_level_uncertainty/outputs/`. A regular checkout includes the numeric results and immutable receipts. Record-level replay requires authorized access to those original inputs.
+
+From the reorganized repository root, set `reference_workspace` to the parent of the original `query_level_uncertainty/` checkout and `replay_workspace` to a **new** scratch path outside the repository. Use the Python 3.11 environment with the packages in the execution receipt.
+
+```sh
+source_checkout="$PWD"
+research_python="$(command -v python)"
+reference_workspace="/path/to/original/MATH4995"
+replay_workspace="/path/to/new/replay-workspace"
+
+"$research_python" archive/restore_workspace.py "$replay_workspace" --portfolio-inputs "$reference_workspace"
+(
+  cd "$replay_workspace/query_level_uncertainty"
+  export PYTHONPATH="$source_checkout/src:$PWD"
+  export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=3
+  export MPLCONFIGDIR="$replay_workspace/mpl"
+  "$research_python" -m ic_research.retrospective.run \
+    --workspace .. --out outputs/structural-replay --stage all --optional
+)
+```
+
+The recovery tool checks out `4e3a2e5`, the source commit in the execution receipt. It places only links to the original input directories inside the private scratch workspace and keeps generated outputs separate. The stage gate rechecks the input hashes before consuming them. Use a fresh replay directory every time. Keep the replay's `private/` contents outside Git. To step through the same pipeline, use `validate`, `factorial`, `pairs`, `localize`, `labels`, `thresholds`, then `finish` with the same workspace and output path.
+
+Compare the completed aggregate CSV and figure hashes with the [independent replay receipt](../results/retrospective/reproducibility_check.json). Timing, workspace/runtime metadata and container hashes are recorded separately.
+
+## Restore an original workflow
+
+For the initial policy scripts, historical GPU notebooks or any command written against `capstone/`, use the [archival recovery instructions](../archive/README.md). For example, after restoring the old layout and making its authorized local inputs available, the original policy commands are:
 
 ```sh
 python capstone/phase5/analyze.py --out outputs/phase5-replay
@@ -19,22 +50,4 @@ python capstone/phase5/validate.py --analysis outputs/phase5-replay
 python capstone/phase5/plot.py --analysis outputs/phase5-replay --out outputs/phase5-replay/figures
 ```
 
-A fresh checkout without protected captures can inspect the tracked [evidence](../capstone/phase5/evidence/) and regenerate the report figures. Independent replay at the per-query level requires those captures. The paper's wider Table 1 replay requires upstream published data as well. [Source inventory and earlier findings](../capstone/phase5/AUDIT_AND_LITERATURE.md)
-
-Use a disposable checkout for historical CPU validators that write validation receipts under `capstone/`. Their local protected fixtures and source refs must match the relevant phase.
-
-## Portfolio B archive
-
-The [scope and claim map](FINAL_RESEARCH_FREEZE.md) distinguish the December retrospective study from the original held-out tests. For review without private inputs, use the [frozen aggregate tables, figures and receipts](../capstone/portfolio_b/evidence/) at archival commit `7cb1b20`. The [replay check](../capstone/portfolio_b/evidence/reproducibility_check.json) records identical aggregate tables and figures across the two completed runs. The report build consumes these files directly.
-
-For an authorized computational replay, the [frozen specification](../capstone/portfolio_b/PORTFOLIO_B_IMPLEMENTATION_SPEC.md) records the source gates, software and execution order. The runner resolves the sibling `.audit/` evidence, the specification at the original workspace root and protected `outputs/` captures relative to the workspace containing `query_level_uncertainty/`. The [execution receipt](../capstone/portfolio_b/evidence/execution_receipt.json) pins code and data hashes. The original source ledger also pins then-current README and report files. Use the archive-era checkout and matching workspace layout when checking that original ledger verbatim. Keep the independent aggregate and protected replay directories separate.
-
-## Fresh GPU inference
-
-- The [Kaggle smoke guide](../capstone/kaggle/BUNDLED_EXECUTION.md) records a verified 10-query dual-mode job. The [Colab notebook](../capstone/colab/MATH4995_phase1_smoke.ipynb) is a historical fallback.
-- **Phi** used the [Phase 3 protocol](../capstone/phase3/protocol_v1.json) and [actual recovery notebook](../capstone/phase33/MATH4995_kaggle_test2000_recovery_v1.1.ipynb). The [frozen methods](../capstone/phase33/METHODS_AND_PROVENANCE.md) specify the reservation, reference-only temperature fit, custody and paired bootstrap. The plaintext JSONL ingestion fix is recorded there. Saved job wall time was 32m 10s. [Resource and validation evidence](../capstone/phase33/REPORT.md)
-- **Qwen** used the [Phase 4B protocol](../capstone/phase4b/protocol_v1.json) and [sealed notebook template](../capstone/phase4c/MATH4995_kaggle_qwen_test2000_sealed_PREPARED_v1.ipynb). Actual execution enabled the launch flag of the locked template. The [run report](../capstone/phase4d/REPORT.md) records the execution, archive, independent validation and 21m 36s saved-job wall time.
-
-Each held-out study used a single Tesla T4, FP16, batch size 1 and greedy generation capped at 128 tokens. Scientific YES/NO readouts used shared float32 arithmetic and independent numerical verification. Exact pinned revisions, prompts, stop tokens, window positions, input manifests and checks are in the protocol links. Both primary intervals used 10,000 paired correctness-stratified bootstrap draws with PCG64 seed 4995.
-
-The notebooks document the original private capture workflow. To run them on reserved cohorts requires equivalent authorized dataset access, protected cohort files, matching reference artifacts where applicable, and researcher-controlled sealing keys and launch approval. Do not copy private keys, private output URLs or captured responses into a checkout intended for release.
+The [policy receipt](../results/threshold-stability/summary.json) lists the frozen inputs. The prior notebooks require matching source bundles, model revisions and permitted cohort access. Recovery of the old source layout is separate from authentication or model execution.

@@ -1,13 +1,13 @@
 # Release checklist
 
-**Status: private examination branch.** A separate public snapshot is the proposed release route. [Repository architecture](docs/REPOSITORY_ARCHITECTURE.md)
+**Status: private examination branch.** A separate public snapshot is the proposed release route. [Repository migration and recovery](docs/MIGRATION.md)
 
 ## Local preparation
 
-- [x] Preserve the upstream source commit, original README, evaluation files and [MIT notice](LICENSE).
+- [x] Preserve the upstream source commit, original README, evaluation files and [MIT notice](upstream/LICENSE).
 - [x] Index the report, aggregate results, verification receipts and replay scripts by research contribution.
 - [x] Build the ID-free report from tracked aggregates and keep the private title block, protected outputs, model files and credentials outside Git.
-- [x] Check reachable history and tracked files for secrets and disclosure risks. The [architecture audit](docs/REPOSITORY_ARCHITECTURE.md#release-audit) and [prior inventory](docs/REPOSITORY_CLEANUP.md) record the scope and findings.
+- [x] Check reachable history and tracked files for secrets and disclosure risks. The [architecture audit](archive/plans/REPOSITORY_ARCHITECTURE.md#release-audit) and [prior inventory](archive/plans/REPOSITORY_CLEANUP.md) record the scope and findings.
 
 ## Gates for a future public snapshot
 

@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import MultipleLocator, PercentFormatter
 
 REPORT = Path(__file__).resolve().parent
-CAPSTONE = REPORT.parent / "capstone"
+RESULTS = REPORT.parent / "results"
 OUT = REPORT / "build" / "generated"
 MODELS = ("Phi", "Qwen")
 POLICIES = (("R0", "R0"), ("R0", "R2"), ("R2", "R2"))
@@ -19,7 +19,7 @@ PRACTICAL_MARGIN = 0.01
 
 
 def records(relative_path):
-    with (CAPSTONE / relative_path).open(newline="", encoding="utf-8") as stream:
+    with (RESULTS / relative_path).open(newline="", encoding="utf-8") as stream:
         return list(csv.DictReader(stream))
 
 
@@ -30,7 +30,7 @@ def write_table(name, columns, headings, rows):
 
 
 def primary_contrast():
-    data = records("phase4d/evidence/study_comparison.csv")
+    data = records("normalization/study_comparison.csv")
     fig, ax = plt.subplots(figsize=(5.4, 1.85), layout="constrained")
     ax.axvspan(-PRACTICAL_MARGIN, PRACTICAL_MARGIN, color="#e9f0f6")
     ax.axvline(0, color="#606b75", linewidth=0.8, linestyle="--")
@@ -61,7 +61,7 @@ def primary_contrast():
 
 
 def threshold_transfer():
-    data = records("phase5/evidence/threshold_transfer.csv")
+    data = records("threshold-stability/threshold_transfer.csv")
     fig, axes = plt.subplots(1, 2, figsize=(5.65, 2.45), sharey=True, layout="constrained")
     rows = []
     for ax, model in zip(axes, MODELS):
@@ -103,8 +103,8 @@ Model & R0 & R2 & R0 at R0 & R2 at R0 & R2 at R2 \\"""
 
 
 def factorial():
-    scores = records("portfolio_b/evidence/factorial_scores.csv")
-    effects = records("portfolio_b/evidence/factorial_contrasts.csv")
+    scores = records("retrospective/factorial_scores.csv")
+    effects = records("retrospective/factorial_contrasts.csv")
     grouped = {}
     counts = {}
     for row in scores:

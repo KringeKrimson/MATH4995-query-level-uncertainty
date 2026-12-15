@@ -4,11 +4,11 @@ Audit snapshot: `df221bbac43cff5481757e82831784bbf2397962`, 23 November 2026 (Ho
 
 | Evidence class | What was completed | Where to inspect it |
 |---|---|---|
-| Upstream method | Query self-assessment, fixed YES/NO output-head readouts at layer–token cells, top-right, naive averaging, and end-centered weighted IC | [Method](../ql_uncertainty/internal_confidence.py), [released evaluation](../eval_ql_uncertainty/run_ic.py) |
-| Saved-score replay | An earlier artifact audit recovered all 27 per-task AUROCs for the three IC variants and 45 conventional baseline AUROCs at published precision. A bounded replay independently checks the aggregation and score alignment | [Current bounded replay](../capstone/replay_reference.py), [original audit summary and citations](../capstone/phase5/AUDIT_AND_LITERATURE.md) |
-| Fresh inference | Dual-mode GSM8K smoke and TriviaQA debugging, then Phi 500 reference / 500 development / 2,000 held-out, and Qwen 100 development / 2,000 held-out | [Phi capture](../capstone/phase33/REPORT.md), [Qwen capture](../capstone/phase4d/REPORT.md) |
-| Mechanistic analysis | Exact shared-final-row decomposition. Phi locality and ranking sweeps were exploratory after unsealing. Qwen intermediate diagnostics were predeclared and descriptive | [Phase 4A](../capstone/phase4a/MECHANISTIC_FINDINGS.md), [cross-study data](../capstone/phase4d/evidence/study_comparison.csv) |
-| Decision stability | Post-hoc transfer and re-estimation of development thresholds, matched-coverage controls, AURC and calibration diagnostics using cached scores | [Phase 5](../capstone/phase5/EXPLORATORY_FINDINGS.md) |
+| Upstream method | Query self-assessment, fixed YES/NO output-head readouts at layer–token cells, top-right, naive averaging, and end-centered weighted IC | [Method](../upstream/ql_uncertainty/internal_confidence.py), [released evaluation](../upstream/eval_ql_uncertainty/run_ic.py) |
+| Saved-score replay | An earlier artifact audit recovered all 27 per-task AUROCs for the three IC variants and 45 conventional baseline AUROCs at published precision. A bounded replay independently checks the aggregation and score alignment | [Current bounded replay](../src/ic_research/reproduction.py), [original audit summary and citations](AUDIT_AND_LITERATURE.md) |
+| Fresh inference | Dual-mode GSM8K smoke and TriviaQA debugging, then Phi 500 reference / 500 development / 2,000 held-out, and Qwen 100 development / 2,000 held-out | [Phi capture](../experiments/normalization/phi/held-out-report.md), [Qwen capture](../experiments/normalization/qwen/held-out-report.md) |
+| Mechanistic analysis | Exact shared-final-row decomposition. Phi locality and ranking sweeps were exploratory after unsealing. Qwen intermediate diagnostics were predeclared and descriptive | [Phase 4A](../archive/normalization/mechanistic-followup/MECHANISTIC_FINDINGS.md), [cross-study data](../results/normalization/study_comparison.csv) |
+| Decision stability | Post-hoc transfer and re-estimation of development thresholds, matched-coverage controls, AURC and calibration diagnostics using cached scores | [Phase 5](../experiments/threshold-stability/findings.md) |
 
 ## Reproduction boundaries
 
@@ -20,7 +20,7 @@ Audit snapshot: `df221bbac43cff5481757e82831784bbf2397962`, 23 November 2026 (Ho
 
 ## Maintenance decisions
 
-The top-level upstream README and its companion figures were archived together. The home README and capstone index now describe the completed studies. Upstream source, its data paths and the MIT notice are retained. Phase directories contain code, locks, receipts, aggregate outputs and their figures side by side because relocating them would break versioned paths or obscure the capture record. The once-prepared notebooks and their actual saved execution versions have separate roles, documented under each phase. The upstream packaging metadata is historical and does not declare all capstone dependencies. Use the pinned requirements and source-tree commands in [the reproduction guide](REPRODUCIBILITY.md).
+The upstream README, software and figures now share the upstream tree. The home README and capstone index now describe the completed studies. Upstream source, its data paths and the MIT notice are retained. Phase directories contain code, locks, receipts, aggregate outputs and their figures side by side because relocating them would break versioned paths or obscure the capture record. The once-prepared notebooks and their actual saved execution versions have separate roles, documented under each phase. The upstream packaging metadata is historical and does not declare all capstone dependencies. Use the pinned requirements and source-tree commands in [the reproduction guide](REPRODUCIBILITY.md).
 
 The current tree and locally reachable history were screened for publication. [The release checklist](../PUBLIC_RELEASE_CHECKLIST.md) records the findings and hold conditions.
 

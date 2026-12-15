@@ -1,6 +1,6 @@
 # Revised draft for review
 
-The report follows the approved [architecture](../docs/FINAL_REPORT_ARCHITECTURE.md) and [research freeze](../docs/FINAL_RESEARCH_FREEZE.md). It starts with the original IC score and a scoped audit of the published release. The matched layer/token comparison frames the aggregation question. The original held-out Phi and Qwen comparisons address readout normalization. Later sections use the captured results to explain rank movement, localize score shifts and test sensitivity to the lexical target and to numerical cutoffs.
+The report follows the approved [architecture](../archive/plans/FINAL_REPORT_ARCHITECTURE.md) and [research freeze](../docs/FINAL_RESEARCH_FREEZE.md). It starts with the original IC score and a scoped audit of the published release. The matched layer/token comparison frames the aggregation question. The original held-out Phi and Qwen comparisons address readout normalization. Later sections use the captured results to explain rank movement, localize score shifts and test sensitivity to the lexical target and to numerical cutoffs.
 
 ## What changed
 
@@ -26,7 +26,7 @@ Method notes moved into the captions. Figure coordinates were checked against th
 
 - NeurIPS 2026 preprint style verified by SHA-256. The report has 11 main-text pages, within HKUST's 8–12-page target. References and appendices follow. The title, abstract, explicit contributions, methodology, labeled displays and limitations are in the single PDF.
 - The report built from the aggregate-only checkout. The private title block was tested using a throwaway identifier. The draft PDF has the author name and leaves the student ID for local entry.
-- Cross-checked the reported effects and counts against the [held-out comparison](../capstone/phase4d/evidence/study_comparison.csv), [Portfolio B tables and receipts](../capstone/portfolio_b/evidence/) and [Phase 5 evidence](../capstone/phase5/evidence/). Independently checked the tie arithmetic as exact fractions and the coverage integral application via the saved score means and cell sums. Figure bytes match the recorded archive hashes.
+- Cross-checked the reported effects and counts against the [held-out comparison](../results/normalization/study_comparison.csv), [Portfolio B tables and receipts](../results/retrospective/) and [Phase 5 evidence](../results/threshold-stability/). Independently checked the tie arithmetic as exact fractions and the coverage integral application via the saved score means and cell sums. Figure bytes match the recorded archive hashes.
 - Rendered the full PDF for inspection. The final compile reports no unresolved citations or references and no overfull boxes. The two original experiment trees and protected evidence remain intact.
 
 ## Items for personal review
